@@ -31,7 +31,11 @@ button:hover{border-color:var(--mu)}button[aria-pressed=true]{background:var(--i
 select,input[type=number]{background:var(--pn);border:1px solid var(--ln);border-radius:10px;min-height:44px;padding:0 10px;font-size:16px}
 input[type=range]{accent-color:var(--b);width:100%}
 .ttl{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap}
-.home{color:var(--dk);font-weight:600;font-size:15px;text-underline-offset:3px;justify-self:start}
+.crumb{display:flex;flex-wrap:wrap;gap:8px;justify-self:start}
+.crumb a{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 14px 0 8px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:10px;color:inherit;font-weight:600;font-size:15px;text-decoration:none}
+.crumb a+a{padding-left:14px}
+.crumb a:hover{border-color:currentColor}
+.crumb img{display:block;border-radius:6px}
 .labsw{display:flex;flex-wrap:wrap;gap:4px;background:#00000024;padding:4px;border-radius:12px}
 .labsw a{color:var(--dk);text-decoration:none;padding:0 14px;border-radius:9px;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
 .labsw a:hover{background:#ffffff33}.labsw a[aria-current=page]{background:var(--dk);color:var(--ink)}
@@ -52,7 +56,7 @@ header p{max-width:62ch;font-size:17px;margin:0}
 </style>
 <header class="band" style="padding-block:clamp(24px,3vw,40px)">
  <div class="in">
-  <a class="home" href="../">All lessons</a>
+  <nav class="crumb" aria-label="Site"><a href="../../"><img src="../../assets/mark.svg" alt="" width="26" height="26">Sights in Sound home</a><a href="../">All lessons</a></nav>
   <div class="ttl"><h1>Bassline lab</h1><nav class="labsw" aria-label="Lessons"><a href="#bassline" aria-current="page">Bass</a><a href="#lead">Lead</a><a href="../chords/">Chords</a><a href="../drums/">Drums</a><a href="../low-end/">Kick and bass</a><a href="../arrangement/">Arrange</a><a href="../mixing/">Mix</a><a href="../translation/">Translate</a><a href="../tip-map/">Tip map</a></nav></div>
   <p>Pick a genre, press play, and hear how the bass and kick share the low end. Every pattern explains why it works, so you always know where to start.</p>
   <div id="chips" role="toolbar" aria-label="Genre"></div>
@@ -316,7 +320,7 @@ footer{border-top:1px solid var(--ln);color:var(--mu);font-size:13px}
 </style>
 <header class="band" style="padding-block:clamp(24px,3vw,40px)">
  <div class="in">
-  <a class="home" href="../">All lessons</a>
+  <nav class="crumb" aria-label="Site"><a href="../../"><img src="../../assets/mark.svg" alt="" width="26" height="26">Sights in Sound home</a><a href="../">All lessons</a></nav>
   <div class="ttl"><h1>Lead lab</h1><nav class="labsw" aria-label="Lessons"><a href="#bassline">Bass</a><a href="#lead" aria-current="page">Lead</a><a href="../chords/">Chords</a><a href="../drums/">Drums</a><a href="../low-end/">Kick and bass</a><a href="../arrangement/">Arrange</a><a href="../mixing/">Mix</a><a href="../translation/">Translate</a><a href="../tip-map/">Tip map</a></nav></div>
   <p>Pick a genre, press play and hear a lead over its chords, bass and drums. Solid notes belong to the chord underneath; outlined notes are colour. Every pattern explains how it was written, so you always know where to start.</p>
   <div class="chips" id="Lchips" role="toolbar" aria-label="Genre"></div>
