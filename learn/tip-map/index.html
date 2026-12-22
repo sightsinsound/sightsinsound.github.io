@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://sightsinsound.com/assets/cover.png">
 <link rel="canonical" href="https://sightsinsound.com/learn/tip-map/">
 <link rel="icon" type="image/png" href="../../assets/icon-256.png">
-<meta name="claude:search" content="A searchable mind map of electronic music production tips. Search or choose a problem such as a muddy low end or a flat drop, or follow a branch from harmony, drums and low end to mixing and mastering, and matching tips appear beside the map. Tips can be pinned for a session, and conflicting advice is shown as two takes. Dark studio look with coloured branches; a tip library, cheat sheet or knowledge map.">
+<meta name="claude:search" content="A searchable mind map of electronic music production tips. Search or choose a problem such as a muddy low end or a flat drop, or follow a branch from harmony, drums and low end to mixing, mastering and improving faster, and matching tips appear beside the map. Tips can be pinned for a session, and conflicting advice is shown as two takes. Dark studio look with coloured branches; a tip library, cheat sheet or knowledge map.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../learn.css">
@@ -23,12 +23,12 @@ main.in{max-width:1360px;padding-inline:max(2.5vw,16px)}
 .find{display:flex;gap:8px;flex-wrap:wrap}
 #q{flex:1 1 260px;min-height:52px;border:0;border-radius:12px;background:var(--dk);color:var(--ink);padding:0 18px;font-size:18px}
 #q::placeholder{color:#a9b4d6}
-header button{min-height:44px;border-radius:10px;border:1px solid #0a123055;background:none;padding:0 11px;font-weight:600;font-size:14px}
+header button{min-height:44px;border-radius:10px;border:1px solid #0a123055;background:none;padding:0 9px;font-weight:600;font-size:14px}
 .find button{min-height:52px;border-radius:12px}
 header button:hover{background:#ffffff40}
 header button[aria-pressed=true]{background:var(--dk);color:var(--ink)}
 header :focus-visible{outline-color:var(--dk)}
-#probs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#probs{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 #probs span{font-weight:600;margin-right:4px}
 main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(360px,1fr);gap:28px;padding-block:22px 48px;align-items:start}
 #map{position:relative;display:grid;grid-template-columns:auto auto minmax(76px,1fr) auto auto;column-gap:clamp(18px,2.2vw,34px);align-items:center}
@@ -111,13 +111,15 @@ const BRANCHES=[
  ['vocals','Vocals','#8fb4ff',[['vproc','Processing'],['vspace','Space and width'],['vmix','Sitting in the mix'],['chops','Chops and stutters']]],
  ['arr','Arrangement','#5cc8f2',[['shape','Structure and pacing'],['build','Breakdown and build'],['drop','Drop'],['trans','Transitions'],['fresh','Keep it interesting']]],
  ['mix','Mixing','#5fd9b5',[['levels','Starting levels'],['ref','Reference and mono'],['eq','EQ and resonance'],['comp','Compression'],['space','Reverb and delay'],['sat','Saturation and energy']]],
- ['master','Mastering','#b5dc6a',[['chain','Chain'],['loud','Loudness'],['check','Final checks']]]
+ ['master','Mastering','#b5dc6a',[['chain','Chain'],['loud','Loudness'],['check','Final checks']]],
+ ['improve','Get better faster','#c7d0e0',[['goals','Direction and goals'],['finish','Finishing tracks'],['practice','Practice and feedback']]]
 ];
-const PROBLEMS=[['s','Blank page'],['b','Boring loop'],['d','Flat drop'],['m','Muddy low end'],['h','Too harsh'],['t','Thin or flat'],['c','Sounds robotic'],['v','Vocal won’t sit'],['q','Too quiet']];
+const PROBLEMS=[['s','Blank page'],['b','Boring loop'],['d','Flat drop'],['m','Muddy low end'],['h','Too harsh'],['t','Thin or flat'],['c','Robotic'],['v','Vocal won’t sit'],['q','Too quiet'],['f','Can’t finish'],['p','Plateau']];
 // Lessons on this site that go with a subtopic or a whole branch
 const LESSONS={harmony:['Chord lab','../chords/'],melody:['Lead lab','../labs/#lead'],bassline:['Bassline lab','../labs/#bassline'],drums:['Drum lab','../drums/'],low:['Kick and bass lab','../low-end/'],arr:['Arrangement map','../arrangement/'],mix:['Mix lab','../mixing/'],loud:['Clipping demo','../mixing/#clipping'],check:['Translation check','../translation/']};
 const Y='https://www.youtube.com/watch?v=';
 const SOURCES={
+ nine:['EDM Tips: nine habits of producers who improve'],
  sys:['EDM Tips: new mixing system',Y+'sfExwIiji7o'],low1:['EDM Tips: rock-solid low end'],bal:['EDM Tips: balanced mix'],emm:['EDM Tips: mixing and mastering'],
  zoo:['Balancing your track (Zookeeper)'],oz:['Ozone 12 mastering',Y+'_UPMNQfWlT4'],fomo:['Mix and master tips (FOMO)'],hatf:['Workflow tips (FOMO)'],
  we:['Westend workflow'],wet:['Westend tech house'],pml:['PML mixing course'],crs:['Music production course'],ses:['Studio session'],
@@ -133,6 +135,7 @@ const TIPS=[
 ['idea','Choose the emotion before the sounds','Decide whether it’s uplifting, melancholic, dreamy or nostalgic. That choice guides key, tempo and sounds. Melodic house usually sits around 120 to 125 BPM.','l8','s'],
 ['idea','Melody first or chords first','Both work. With a melody, write chords that support it. With chords, set the harmonic bed and write the melody around it.','l8','s'],
 ['idea','Sing along to your track','Try singing over the vocals and synths. If you can’t hold a rhythm, the idea may need simplifying.','crs','s'],
+['stages','Start from a project that already works','Duplicate a finished project where the kick, bass and synths sit well together, strip out the MIDI, and write something new. You skip problems you’ve already solved.','nine','sf'],
 ['stages','Stage 1: sketch the idea','No effects and no automation. Just the groove, the bassline, and a vocal, synth or stab.','we','s'],
 ['stages','Stage 2: arrange the main elements','Use a reference track to find the peaks and valleys. Ignore fills for now. Give drop 2 and build 2 something new.','we','b'],
 ['stages','Stage 3: sauce it up','Swap in drums that fit the song. Add fills, percussion, crashes, reverses, glitches, stabs and ad libs. Change something every 4 to 8 bars.','we','b'],
@@ -295,6 +298,7 @@ const TIPS=[
 ['trans','Trim riser tails','A riser that rings too long clouds the next section. Pull back snare rolls that are too hot.','ses','mh'],
 ['fresh','Ear candy on bar 8 or 16','Reverse kick, clap roll, micro effects or a reversed vocal.','crs','b'],
 ['fresh','Stab in the gaps','Fill the space between vocal lines with a synth stab. When two main parts stack, let them take turns.','crs','bv'],
+['fresh','Fewer parts, more automation','Ask what you could remove. Keep the few elements that matter and use automation to keep them interesting, as Boris Brejcha does.','nine','bmf'],
 ['fresh','Automate throughout','Constant small automation can carry a whole song.','glass','bc'],
 ['fresh','Add a background lead','A wide, low-passed lead pushed back in reverb adds harmony without asking for attention.','bd','bt'],
 // MIX
@@ -306,6 +310,7 @@ const TIPS=[
 ['levels','Snare until your head snaps','Raise it until you feel it, then set the hats and percussion the same way.','bal','d'],
 ['levels','Pink noise when you’re stuck','Play pink noise and raise each track alone until it’s barely audible over it. That gives you a basic balance.','emm',''],
 ['levels','The OTT test','Put OTT on the master and crank it. If you still hear every important element, the balance is good. Then take it off.','zoo',''],
+['ref','Take a reference track apart','Ask what creates the energy, how the kick and bass work together, which frequencies the main sounds fill, and how the parts are arranged. Then use the answers in your own track. It also helps mixes translate to other systems.','nine','mp'],
 ['ref','Turn the reference down 12 dB','It has been through a limiter, so lower it with Utility to compare fairly. Leave its own levels alone.','bal',''],
 ['ref','Compare by band','Solo below 100 Hz on both tracks and match the bass by ear. SPAN or Metric AB helps.','bal','m'],
 ['ref','Start in mono, then switch back and forth','Mono shows level and frequency clashes. Moving between mono and stereo keeps your ears from getting confused.','bal','m'],
@@ -347,7 +352,22 @@ const TIPS=[
 ['loud','Small moves only','Keep master EQ to 1 or 2 dB.','crs','h'],
 ['check','Match levels before you judge','Compare before and after at the same volume. It should sound cleaner, punchier and more open, not just louder.','oz','q'],
 ['check','Listen everywhere','Try small speakers, headphones, car and phone. Vocals clear, low end tight, highs not piercing.','oz','h'],
-['check','Check the clap on a phone','Harsh claps show up there first.','fb','h']
+['check','Check the clap on a phone','Harsh claps show up there first.','fb','h'],
+// IMPROVE
+['goals','Pick three tracks you wish you’d made','Be more specific than a genre name. Study all three. The clearer the sound you’re aiming for, the easier each decision gets.','nine','sp'],
+['goals','Stay in one lane while you learn','Experimenting is healthy, but changing style all the time changes what you need to learn, so you keep starting over.','nine','p'],
+['goals','Say what you want in 12 months','“Get better” is too vague. Choose an EP, a label release, an audience, or music you’re proud to share, then work backwards from it.','nine','p'],
+['goals','Know why you make music','Some evenings nothing works. A reason stronger than that frustration brings you back the next day.','nine','p'],
+['goals','Stubborn about the goal, flexible about the route','If something isn’t working, don’t repeat it and hope. Get feedback, question your approach, learn something new, and try again.','nine','p'],
+['finish','Set a deadline for your next three tracks','Use sounds you already know work. Each finished track teaches arranging, transitions, tension, mixing and decision-making.','nine','f'],
+['finish','Good enough to move on? Move on','Three months on the same 8-bar loop teaches less than finishing. Aim to become someone who finishes good tracks consistently, not to make one perfect track.','nine','fb'],
+['finish','Expect the last 20% to take as long as the first 80%','Oliver Heldens says the final stretch takes at least as long as everything before it. Plan for it, or bring in another producer to help.','nine','f'],
+['finish','Speed comes from simpler work','Laidback Luke went from two weeks a track to as little as four hours by using simple tools and ignoring tiny imperfections.','nine','f'],
+['practice','Find your bottleneck','Compare your last three tracks with three professional ones in the same genre. Find the biggest recurring gap: drums, sounds, mix or arrangement. Work on that one thing in your next track.','nine','p'],
+['practice','Practice what you avoid','It’s easy to open Ableton and do the part you already enjoy. The part you skip is usually what’s holding you back.','nine','p'],
+['practice','One tutorial, then open Ableton','Use the technique in your own project before watching another. Knowing about sidechain isn’t the same as being able to use it.','nine','p'],
+['practice','Get fresh ears on it','After weeks on a track you stop hearing its problems. Someone experienced may spot in 30 seconds that the bass is too loud, the energy sags, or the track is already finished.','nine','fp'],
+['practice','Don’t repeat year one ten times','Hours alone don’t make you better. After each track, note what you learned and what you’ll change next time.','nine','p']
 ];
 
 {
