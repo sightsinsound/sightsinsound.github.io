@@ -30,6 +30,19 @@
 .find a{display:grid;gap:2px;padding:14px 0;border-top:1px solid var(--ln);text-decoration:none;height:100%;align-content:start}
 .find a:hover strong{text-decoration:underline;text-underline-offset:3px}
 .find span{color:var(--mu);font-size:15px}
+.plan{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 44px;margin-top:26px;align-items:start}
+@media(max-width:900px){.plan{grid-template-columns:minmax(0,1fr)}}
+.plan fieldset{border:0;padding:0;margin:0 0 24px}.plan legend{padding:0;font-weight:600;font-size:17px}
+.plan legend+p{color:var(--mu);font-size:15px;margin:2px 0 10px}
+.plan input{width:100%;background:var(--pn);border:1px solid var(--ln);border-radius:10px;min-height:46px;padding:0 14px;font-size:16px}
+.three{display:grid;gap:8px}.chips{display:flex;flex-wrap:wrap;gap:8px}
+#out{background:var(--ink);color:var(--bg);border-radius:16px;padding:clamp(20px,2.6vw,30px);display:grid;gap:14px;position:sticky;top:20px}
+@media(max-width:900px){#out{position:static}}
+#out p{margin:0}#out h3{font-size:28px}#out .q{font-weight:600;display:block}
+#out button,#out .btn{background:none;border-color:#0004;color:var(--bg)}#out .btn.go2{background:var(--bg);color:var(--ink)}
+#out :focus-visible{outline-color:var(--bg)}
+.nine{list-style:none;counter-reset:n;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 32px}
+.nine li{border-top:1px solid var(--ln);padding-top:12px}.nine strong{display:block}.nine span{color:var(--mu);font-size:15px}
 </style>
 </head>
 <body>
@@ -62,9 +75,80 @@
   <li><a href="mixing/#levels"><strong>I don't know how loud anything should be</strong><span>Set the kick, then place everything else against it.</span></a></li>
   <li><a href="mixing/#clipping"><strong>My limiter kills the drums when I go loud</strong><span>Shave the peaks first and hear the limiter relax.</span></a></li>
   <li><a href="translation/"><strong>My bass disappears on a phone</strong><span>Add harmonics and hear it come back.</span></a></li>
+  <li><a href="#practice"><strong>I work hard but I'm not improving</strong><span>Pick one weakness, set a date and finish a track.</span></a></li>
+  <li><a href="tip-map/"><strong>I read a tip once and can't find it</strong><span>Search the map or choose what's wrong.</span></a></li>
+  <li><a href="mixing/#checklist"><strong>I never know when a mix is done</strong><span>Work through one list, in order, then stop.</span></a></li>
  </ul>
 </div></section>
+<section class="band" id="practice"><div class="in">
+ <h2>Make the next track teach you something</h2>
+ <p class="lead">Producers who improve quickly work on one weakness at a time and finish what they start. Fill this in before your next track. It is saved in this browser only.</p>
+ <div class="plan"><div>
+  <fieldset><legend>Which three tracks sound like what you want to make?</legend><p>Be specific. Three tracks beat a genre name.</p><div class="three"><input data-r="0" aria-label="Reference track 1" placeholder="Artist and title" autocomplete="off"><input data-r="1" aria-label="Reference track 2" placeholder="Artist and title" autocomplete="off"><input data-r="2" aria-label="Reference track 3" placeholder="Artist and title" autocomplete="off"></div></fieldset>
+  <fieldset><legend>What would make you proud in 12 months?</legend><p>An EP, a label release, a track your favourite DJ plays, or music you love sharing.</p><input id="goal" aria-label="Your 12-month goal" autocomplete="off"></fieldset>
+  <fieldset><legend>What lets your tracks down most often?</legend><p>Compare your last three tracks with those references. Choose the gap that keeps coming back, not the part you enjoy.</p><div class="chips" id="weak"></div></fieldset>
+  <fieldset><legend>When will it be finished?</legend><p>Good enough by the date beats perfect some day.</p><div class="chips" id="due"></div></fieldset>
+ </div>
+ <aside id="out" aria-live="polite"></aside></div>
+ <ol class="nine">
+  <li><strong>Pick a direction</strong><span>Each change of style changes what you need to learn. Stay with one long enough to build on it.</span></li>
+  <li><strong>Name the goal, then work backwards</strong><span>A label release and a self-released EP need different choices from you this month.</span></li>
+  <li><strong>Finish more tracks</strong><span>Each finished track teaches arranging, transitions and decisions that a loop never will.</span></li>
+  <li><strong>Practise the weak part</strong><span>It is tempting to open the project and do what you already do well.</span></li>
+  <li><strong>Simplify</strong><span>Ask what you could remove, and what you keep rebuilding from scratch. Start from an old project with the MIDI stripped out.</span></li>
+  <li><strong>Borrow other ears</strong><span>Someone fresh can hear in 30 seconds what you have missed for weeks. Ask for feedback or collaborate.</span></li>
+  <li><strong>One tutorial, then use it</strong><span>Try the technique in your own project before you watch another. That goes for these lessons too.</span></li>
+  <li><strong>Remember why you do it</strong><span>Some evenings nothing works. A reason that matters to you brings you back the next day.</span></li>
+  <li><strong>Keep the goal, change the route</strong><span>If the same approach gives the same result three times, try a different approach.</span></li>
+ </ol>
+</div></section>
 </main>
-<footer class="band" style="padding-block:24px"><div class="in"><p>Ableton and Live are trademarks of Ableton AG. This site is not affiliated with or endorsed by Ableton.</p></div></footer>
+<footer class="band" style="padding-block:24px"><div class="in"><p>The nine practice lessons are adapted from an EDM Tips video on what its fastest-improving students have in common. Ableton and Live are trademarks of Ableton AG. This site is not affiliated with or endorsed by Ableton or EDM Tips.</p></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id),KEY='practice1';
+const W={
+ drums:['Drums','drums/','Drum and groove lab','Before you write any melody, finish a two-bar groove with ghost notes and uneven velocities.'],
+ bass:['Basslines','labs/#bassline','Bassline lab','Write the rhythm on one note first. Add a second note only once it grooves.'],
+ low:['Kick and bass','low-end/','Kick and bass lab','Choose who owns the sub before you load a sound, then set the recovery time by ear.'],
+ chords:['Chords','chords/','Pad and chord lab','Use four chords and make every voice move by two semitones or less.'],
+ lead:['Melody and hooks','labs/#lead','Lead lab','Write one two-bar idea, repeat it, and change only the ending.'],
+ arr:['Arrangement','arrangement/','Arrangement map','Copy the section lengths of one reference exactly, then fill them with your own parts.'],
+ sound:['Sound choice','tip-map/','Tip map','For each main part, shortlist five sounds while the track plays and cross out the worst until one is left.'],
+ mix:['Mixing','mixing/','Mix lab','Anchor the kick at \u221212 dB and run the checklist once, in order.'],
+ trans:['Sounding good everywhere','translation/','Translation check','Bounce it early and check it, with a reference, on three systems before you polish.']};
+const DUE=[['1 week',7],['2 weeks',14],['4 weeks',28]];
+let st={r:['','',''],goal:'',w:'',due:0,done:[]};try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(!Array.isArray(st.r))st.r=['','',''];if(!Array.isArray(st.done))st.done=[];if(!W[st.w])st.w='';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const day=t=>new Date(t).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+$('weak').innerHTML=Object.entries(W).map(([k,v])=>`<button data-w="${k}">${v[0]}</button>`).join('');
+$('due').innerHTML=DUE.map(([n,d])=>`<button data-d="${d}">${n}</button>`).join('');
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+const line=(q,a)=>{const p=el('p');p.append(el('span',q,'q'),a);return p};
+function text(){const w=W[st.w],r=st.r.filter(x=>x.trim());return [`My next track`,r.length?'Sounds like: '+r.join('; '):'',st.goal?'12-month goal: '+st.goal:'',w?`Focus: ${w[0]}. ${w[3]}`:'',st.due?'Finished by: '+day(st.due):''].filter(Boolean).join('\n')}
+function draw(){
+ document.querySelectorAll('#weak button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===st.w));
+ document.querySelectorAll('#due button').forEach(b=>b.setAttribute('aria-pressed',!!st.due&&+b.dataset.d===st.dd));
+ const o=$('out'),w=W[st.w],n=st.done.length;o.replaceChildren(el('h3','Your next track'));
+ if(!w){o.append(el('p','Choose what lets your tracks down and you get one exercise and the lesson that goes with it.'));if(n)o.append(el('p',`Finished so far: ${n}`));return}
+ o.append(line('Work on ',w[0]+'. '+w[3]));
+ const r=st.r.filter(x=>x.trim());if(r.length)o.append(line('Compare it with ',r.join('; ')));
+ if(st.goal.trim())o.append(line('Because you want ',st.goal));
+ if(st.due){const l=Math.ceil((st.due-Date.now())/864e5);o.append(line('Finish by ',day(st.due)+(l<0?'. The date has passed. Bounce what you have and learn from it.':'')))}
+ let same=0;for(let i=n-1;i>=0&&st.done[i]===st.w;i--)same++;
+ if(same>=2)o.append(line('Change the route ',`You have finished ${same} tracks working on this. If it still lags behind, get feedback from another producer or try a different method.`));
+ const a=el('a','Open the '+w[2],'btn go2');a.href=w[1];
+ const f=el('button','I finished it');f.onclick=()=>{st.done.push(st.w);st.due=0;st.dd=0;save();draw();const p=el('p',`That's ${st.done.length} finished. Compare it with your references. If a different gap is bigger now, choose that one next.`);$('out').append(p);document.querySelector('#weak [aria-pressed=true]').focus({preventScroll:true})};
+ const c=el('button','Copy');c.onclick=()=>navigator.clipboard.writeText(text()).then(()=>c.textContent='Copied',()=>c.textContent='Copy is blocked here');
+ const b=el('div','','chips');b.append(a,f,c);o.append(b);if(n)o.append(el('p',`Finished so far: ${n}`));
+}
+document.querySelectorAll('[data-r]').forEach(i=>{i.value=st.r[i.dataset.r]||'';i.oninput=()=>{st.r[i.dataset.r]=i.value;save()};i.onchange=draw});
+$('goal').value=st.goal;$('goal').oninput=()=>{st.goal=$('goal').value;save()};$('goal').onchange=draw;
+$('weak').onclick=e=>{const b=e.target.closest('button');if(b){st.w=b.dataset.w;save();draw()}};
+$('due').onclick=e=>{const b=e.target.closest('button');if(b){st.dd=+b.dataset.d;st.due=Date.now()+st.dd*864e5;save();draw()}};
+draw();
+}
+</script>
 </body>
 </html>
