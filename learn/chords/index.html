@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pad and chord lab | Sights in Sound</title>
+<meta name="description" content="Hear how voicing, voice leading and envelope turn the same four chords into pads or stabs. Download the MIDI.">
+<meta property="og:title" content="Pad and chord lab">
+<meta property="og:description" content="Hear how voicing, voice leading and envelope turn the same four chords into pads or stabs. Download the MIDI.">
+<meta property="og:url" content="https://sightsinsound.com/learn/chords/">
+<meta property="og:image" content="https://sightsinsound.com/assets/cover.png">
+<link rel="canonical" href="https://sightsinsound.com/learn/chords/">
+<link rel="icon" type="image/png" href="../../assets/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../learn.css">
+<style>:root{--b:#5fe0b0;--dk:#06190f}</style>
+<style>
+#roll{display:grid;min-width:640px;background:#0e0f13;border-radius:12px;overflow:hidden;position:relative}
+#roll .r{border-top:1px solid #1d1f26;font-size:12px;color:var(--mu);padding-left:8px;line-height:15px;height:16px;grid-column:1/-1;pointer-events:none}
+#roll .r.k{background:#ffffff06}
+#roll .n{background:var(--b);border-radius:4px;margin:1px 2px;z-index:2;color:var(--dk);font-size:12px;line-height:13px;padding-left:6px;font-weight:600;overflow:hidden}
+#roll .n.keep{background:#fff}
+#roll .n.bs{background:#6b6e78;color:#fff}
+#cs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+#cs label{display:grid;gap:4px;background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:12px;font-size:14px;color:var(--mu)}
+#cs b{font:800 clamp(18px,2.4vw,26px)/1.1 Syne,sans-serif;color:var(--ink)}
+#cs label.now{border-color:var(--b)}#cs select{width:100%;min-height:40px;background:var(--bg)}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:22px}
+.vs button{display:grid;justify-content:start;align-content:start;text-align:left;gap:4px;padding:16px}
+.vs span{font-weight:400;font-size:15px;opacity:.8}
+</style>
+</head>
+<body>
+<header class="top band" style="padding-block:clamp(24px,3vw,40px)"><div class="in">
+ <a class="home" href="../">All lessons</a>
+ <div class="ttl"><h1>Pad and chord lab</h1><nav class="labsw" aria-label="Lessons"><a href="../labs/#bassline">Bass</a><a href="../labs/#lead">Lead</a><a href="../chords/" aria-current="page">Chords</a><a href="../drums/">Drums</a><a href="../low-end/">Kick and bass</a><a href="../arrangement/">Arrange</a><a href="../mixing/">Mix</a><a href="../translation/">Translate</a></nav></div>
+ <p>Four plain chords can sound expensive or clumsy depending on how you stack them. Keep the harmony and change the voicing.</p>
+</div></header>
+<main>
+<section class="band"><div class="in">
+ <div class="row"><button class="go" id="pl" aria-pressed="false">Play</button>
+  <label class="fl">Start from<select id="pr"></select></label><label class="fl">Key<select id="ky"></select></label><label class="fl">Scale<select id="md"><option value="minor">Minor</option><option value="dorian">Dorian</option><option value="major">Major</option></select></label>
+  <label class="fl">Played as<select id="pa"><option value="pad">Held pad</option><option value="off">Offbeat stab</option><option value="dub">Dub stab with delay</option><option value="three">3-3-2 stab</option></select></label>
+  <button id="bs" aria-pressed="true">Bass</button><button id="dr" aria-pressed="true">Drums</button></div>
+ <div id="cs"></div>
+ <div class="lab2"><div><div class="scroll"><div id="roll"></div></div>
+   <p class="mu sm">White notes are held over from the chord before. Grey notes are the bass.</p>
+   <div class="row" style="margin-top:14px"><button id="vl" aria-pressed="true">Smooth voice leading</button><button id="up">Move up</button><button id="dn">Move down</button><button id="dl">Download MIDI</button><span id="msg" class="mu sm" aria-live="polite"></span></div>
+   <div class="sls"><label class="rng"><span>Pad brightness <b id="cuv"></b></span><input id="cu" type="range" min="300" max="5000" step="100"></label><label class="rng"><span>Sidechain <b id="duv"></b></span><input id="du" type="range" min="0" max="90" step="5"></label></div></div>
+  <aside class="card"><h2 id="vt"></h2><p id="vd" aria-live="polite"></p><dl class="st"><dt>Average movement per voice</dt><dd id="m1"></dd><dt>Lowest chord note</dt><dd id="m2"></dd><dt>Width of the chord</dt><dd id="m3"></dd></dl><p class="mu sm" id="lo"></p></aside></div>
+ <h3 style="margin-top:30px">Change the voicing, keep the harmony</h3>
+ <div class="vs" id="vs"></div>
+</div></section>
+<section class="band alt"><div class="in">
+ <h2>Pad or stab? It is mostly the envelope</h2>
+ <ul class="where">
+  <li><strong>Pad</strong>Slow attack (50 ms or more), long release, low-pass around 1 to 3 kHz. Wide in stereo, quieter than you expect, and ducked by the kick.</li>
+  <li><strong>Stab</strong>Instant attack, 100 to 250 ms decay, no sustain. A filter envelope that opens and shuts gives it bite. Keep it narrower than the pad.</li>
+  <li><strong>Dub stab</strong>One short minor chord into a 3/16 delay with high feedback. Filter the delay darker than the stab so the repeats sink back.</li>
+  <li><strong>Leave the low end alone</strong>High-pass chords somewhere between 150 and 300 Hz. The bass plays the root, so the chord doesn't have to.</li>
+  <li><strong>Use one wide thing at a time</strong>If the pad is wide, keep the stab near the centre. Wide against narrow is what makes a mix sound wide.</li>
+  <li><strong>Move the filter, not the notes</strong>Four chords can last a whole track if brightness, reverb and voicing change by section.</li>
+ </ul>
+</div></section>
+<section class="band"><div class="in">
+ <h2>Write a progression in this order</h2>
+ <ol class="do">
+  <li><strong>Play the roots as a bassline</strong><span>If four root notes feel good against the kick, the chords will too.</span></li>
+  <li><strong>Stack plain triads</strong><span>Check the harmony works before you decorate it.</span></li>
+  <li><strong>Add the seventh, then the ninth</strong><span>Stop when it has enough colour. Sevenths suit deep house; bare fifths and triads suit techno.</span></li>
+  <li><strong>Smooth the movement</strong><span>Keep shared notes where they are and move the rest by a step or two.</span></li>
+  <li><strong>Thin it out</strong><span>Remove the root, then the fifth. If the chord still reads, leave them out.</span></li>
+  <li><strong>Pick pad or stab</strong><span>Try the same notes as both. Many tracks use the stab in the groove and the pad in the break.</span></li>
+ </ol>
+</div></section>
+</main>
+<footer class="band" style="padding-block:24px"><div class="in"><p>All sounds are made in your browser as teaching examples, not transcriptions of records. Ableton and Live are trademarks of Ableton AG.</p></div></footer>
+<script src="../kit.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),mod=(a,b)=>((a%b)+b)%b;
+const SCL={minor:[0,2,3,5,7,8,10],dorian:[0,2,3,5,7,9,10],major:[0,2,4,5,7,9,11]};
+const PR=[['Melodic house: long and emotional','minor',[0,5,2,6],'triad','pad',122],['Deep house: two-chord sway','dorian',[0,3,0,3],'ninth','off',122],['Progressive: slow climb','minor',[5,6,0,0],'spread','pad',123],['Dub techno: one chord','minor',[0,0,0,0],'seventh','dub',126],['Nu disco: bright turnaround','major',[0,5,1,4],'seventh','three',118],['Organic: open and unresolved','minor',[0,3,5,3],'open','pad',118]];
+const VO={triad:['Triad','Root, third and fifth. Clear and strong, and a good test of the progression.'],seventh:['Seventh','Adds the seventh. Warmer and a little jazzy, the everyday deep house chord.'],ninth:['Rootless ninth','Third, fifth, seventh and ninth. Rich but light, because the bass supplies the root.'],shell:['Shell','Only root, third and seventh. Leaves space for a busy lead or vocal.'],spread:['Spread','A seventh chord with its second voice from the top dropped an octave. Wide and calm.'],open:['Open fourths','Stacked fourths without a clear third. Neither happy nor sad.']};
+let st={key:9,mode:'minor',d:[0,5,2,6],v:'triad',pa:'pad',vl:true,oct:0,bpm:122,cu:1800,du:50,bass:true,dr:true},ch=[],now=-1,duck,send;
+PR.forEach((p,i)=>$('pr').add(new Option(p[0],i)));Kit.NAMES.forEach((n,i)=>$('ky').add(new Option(n,i)));
+$('vs').innerHTML=Object.entries(VO).map(([k,v])=>`<button data-v="${k}"><strong>${v[0]}</strong><span>${v[1]}</span></button>`).join('');
+const semi=d=>12*Math.floor(d/7)+SCL[st.mode][mod(d,7)];
+const DEG={triad:[0,2,4],seventh:[0,2,4,6],ninth:[2,4,6,8],shell:[0,2,6],spread:[0,2,4,6],open:[0,3,6]};
+const roman=d=>{const t=semi(d+2)-semi(d),f=semi(d+4)-semi(d);let r=['I','II','III','IV','V','VI','VII'][mod(d,7)];if(t===3)r=r.toLowerCase();return r+(f===6?'°':'')};
+function cname(d){const t=semi(d+2)-semi(d),f=semi(d+4)-semi(d),s=semi(d+6)-semi(d),n=semi(d+8)-semi(d);let q=t===3?(f===6?'dim':'m'):'';const x=st.v;
+ if(x==='open')q=semi(d+3)-semi(d)===5&&s===10?'7sus4':'sus4';else if(x!=='triad'){const e=x==='ninth'&&n===14?'9':'7';q=f===6?'m7b5':t===3?'m'+e:s===11?'maj'+e:e}
+ return Kit.NAMES[mod(st.key+semi(d),12)]+q}
+const move=(a,b)=>{if(!a||a.length!==b.length)return 0;return b.reduce((s,n,i)=>s+Math.abs(n-a[i]),0)/b.length};
+function voice(){
+ const base=48+st.key-(st.key>6?12:0)+12*st.oct,tgt=62+12*st.oct;let prev=null;ch=st.d.map(d=>{
+  let n=DEG[st.v].map(k=>base+semi(d+k)).sort((a,b)=>a-b);
+  const drop=x=>{if(st.v!=='spread')return x;const y=[...x];y[y.length-2]-=12;return y.sort((a,b)=>a-b)};
+  if(st.vl){const cand=[];let c=[...n];for(let o=0;o<4;o++)c=c.map(x=>x-12);for(let i=0;i<n.length*8;i++){cand.push(drop(c));c=[...c.slice(1),c[0]+12].sort((a,b)=>a-b)}
+   const mean=x=>x.reduce((s,v)=>s+v,0)/x.length;n=cand.filter(x=>x[0]>=50+12*st.oct&&x[x.length-1]-x[0]<30).reduce((b,x)=>{const s=(prev?move(prev,x):0)+Math.abs(mean(x)-tgt-4)*(prev?.15:1);return !b||s<b[1]?[x,s]:b},null)[0]}else n=drop(n);
+  prev=n;return n});
+}
+const root=d=>{let r=33+mod(st.key+3+semi(d),12);return r>40?r-12:r};
+function draw(){
+ voice();$('ky').value=st.key;$('md').value=st.mode;$('pa').value=st.pa;$('cu').value=st.cu;$('du').value=st.du;
+ $('cuv').textContent=st.cu<1000?st.cu+' Hz':(st.cu/1000).toFixed(1)+' kHz';$('duv').textContent=st.du?st.du+'%':'Off';
+ [['vl','vl'],['bs','bass'],['dr','dr']].forEach(([i,k])=>$(i).setAttribute('aria-pressed',st[k]));document.querySelectorAll('#vs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.v));
+ $('cs').innerHTML=st.d.map((d,i)=>`<label>Bar ${i+1}<b>${cname(d)}</b><select data-i="${i}" aria-label="Chord in bar ${i+1}">${[0,1,2,3,4,5,6].map(x=>`<option value="${x}"${x===d?' selected':''}>${roman(x)}</option>`).join('')}</select></label>`).join('');
+ const all=ch.flat(),hi=Math.max(...all)+1,lo=Math.min(...all)-1,rows=hi-lo+1;let h='';
+ $('roll').style.gridTemplateColumns='44px repeat(4,minmax(0,1fr))';$('roll').style.gridTemplateRows=`repeat(${rows+1},16px)`;
+ for(let r=0;r<rows;r++){const m=hi-r;h+=`<div class="r${[1,3,6,8,10].includes(mod(m,12))?' k':''}" style="grid-row:${r+1}">${mod(m,12)===0||r===0?Kit.nn(m):''}</div>`}
+ ch.forEach((c,i)=>{c.forEach(m=>h+=`<div class="n${i&&ch[i-1].includes(m)?' keep':''}" style="grid-row:${hi-m+1};grid-column:${i+2}">${Kit.nn(m)}</div>`);h+=`<div class="n bs" style="grid-row:${rows+1};grid-column:${i+2}">${Kit.nn(root(st.d[i]))}</div>`});
+ $('roll').innerHTML=h;
+ const pairs=ch.map((c,i)=>move(ch[mod(i-1,4)],c)),mv=pairs.reduce((a,b)=>a+b,0)/4,low=Math.min(...all),w=Math.max(...ch.map(c=>c[c.length-1]-c[0]));
+ $('m1').textContent=mv.toFixed(1)+' semitones';$('m2').textContent=`${Kit.nn(low)} (${Math.round(Kit.mtof(low))} Hz)`;$('m3').textContent=w+' semitones';
+ $('vt').textContent=mv===0?'One chord, held':mv<=2.6?'The chords glide':mv<=4?'Some voices jump':'Whole blocks jump';
+ $('vd').textContent=mv===0?'Nothing moves, so rhythm, filter and delay have to carry the interest.':mv<=2.6?'Each voice moves a step or two, so four chords sound like one part changing colour.':st.vl?'These chords share few notes, so some movement is unavoidable.':'Every chord is in root position, so all the notes leap together. That suits parallel stabs. For a pad, turn on smooth voice leading.';
+ $('lo').textContent=low<50?`Below about ${Kit.nn(50)} (147 Hz) close notes turn muddy and crowd the bass. Move the chord up or high-pass it.`:'The chord stays above the bass, so the two won\'t crowd each other.';
+}
+const HIT={pad:[[0,15.6]],off:[[2,1],[6,1],[10,1],[14,1]],dub:[[6,.8]],three:[[0,1],[3,1],[6,1],[8,1],[11,1],[14,1]]};
+const T=Kit.transport({bpm:()=>st.bpm,steps:()=>64,swing:()=>st.pa==='off'?56:50,
+ on(s,t,L){const b=Math.floor(s/16),q=s%16,c=Kit.ac();
+  if(!duck){duck=c.createGain();duck.connect(Kit.bus);send=c.createDelay(1);const fb=c.createGain(),lp=c.createBiquadFilter();fb.gain.value=.6;lp.type='lowpass';lp.frequency.value=1300;send.connect(lp);lp.connect(fb);fb.connect(send);lp.connect(duck)}
+  send.delayTime.setValueAtTime(Math.min(.95,L*3),t);
+  if(st.dr){if(q%4===0)Kit.V.kick(t,.8);if(q===4||q===12)Kit.V.clap(t,.55);if(q%4===2)Kit.V.hat(t,.8)}
+  if(q%4===0){duck.gain.cancelScheduledValues(t);duck.gain.setValueAtTime(1-st.du/100,t);duck.gain.linearRampToValueAtTime(1,t+.22)}
+  if(st.bass&&q%4!==0&&q%4!==1)Kit.note(t,L*.85,root(st.d[b]),{g:.28,cut:240,open:350,dec:.12,dest:duck});
+  HIT[st.pa].forEach(([h,l])=>{if(h!==q)return;const pad=st.pa==='pad',g=.26/Math.sqrt(ch[b].length)/2;ch[b].forEach(m=>{const e=Kit.note(t,L*l,m,pad?{g,a:.09,r:.35,cut:st.cu,det:8,dest:duck}:{g:g*1.5,a:.003,r:.09,cut:Math.max(300,st.cu*.4),open:st.cu,dec:.14,q:2,det:6,dest:duck});if(st.pa==='dub')e.connect(send)})})},
+ ui(s){const n=s<0?-1:Math.floor(s/16);if(n===now)return;now=n;document.querySelectorAll('#cs label').forEach((l,i)=>l.classList.toggle('now',i===n))},
+ state(p){$('pl').textContent=p?'Stop':'Play';$('pl').setAttribute('aria-pressed',p)}});
+$('pl').onclick=()=>T.toggle();
+$('pr').onchange=()=>{const p=PR[$('pr').value];Object.assign(st,{mode:p[1],d:[...p[2]],v:p[3],pa:p[4],bpm:p[5]});draw()};
+$('ky').onchange=()=>{st.key=+$('ky').value;draw()};$('md').onchange=()=>{st.mode=$('md').value;draw()};$('pa').onchange=()=>{st.pa=$('pa').value};
+$('cs').onchange=e=>{const i=e.target.dataset.i;st.d[i]=+e.target.value;now=-1;draw();document.querySelector(`#cs [data-i="${i}"]`).focus()};
+$('vs').onclick=e=>{const b=e.target.closest('button');if(b){st.v=b.dataset.v;draw()}};
+[['vl','vl'],['bs','bass'],['dr','dr']].forEach(([i,k])=>$(i).onclick=()=>{st[k]=!st[k];draw()});
+$('up').onclick=()=>{st.oct=Math.min(1,st.oct+1);draw()};$('dn').onclick=()=>{st.oct=Math.max(-1,st.oct-1);draw()};
+['cu','du'].forEach(i=>$(i).oninput=()=>{st[i]=+$(i).value;$('cuv').textContent=st.cu<1000?st.cu+' Hz':(st.cu/1000).toFixed(1)+' kHz';$('duv').textContent=st.du?st.du+'%':'Off'});
+$('dl').onclick=()=>{const c=ch.flatMap((x,i)=>HIT[st.pa].flatMap(([h,l])=>x.map(m=>[i*16+h,l,m,92]))),b=st.d.flatMap((d,i)=>{const o=[];for(let q=0;q<16;q++)if(q%4>1)o.push([i*16+q,.85,root(d),100]);return o});Kit.save(`chords-${Kit.NAMES[st.key].replace('#','sharp')}-${st.mode}.mid`,Kit.midi(st.bpm,[{name:'Chords',ch:0,notes:c},{name:'Bass',ch:1,notes:b}]));$('msg').textContent='Saved. Chords and bass are separate tracks.'};
+draw();
+}
+</script>
+</body>
+</html>

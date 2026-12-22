@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrangement map | Sights in Sound</title>
+<meta name="description" content="Bar-by-bar arrangement maps for twelve electronic genres. Edit the parts, hear the shape, copy the plan.">
+<meta property="og:title" content="Arrangement map">
+<meta property="og:description" content="Bar-by-bar arrangement maps for twelve electronic genres. Edit the parts, hear the shape, copy the plan.">
+<meta property="og:url" content="https://sightsinsound.com/learn/arrangement/">
+<meta property="og:image" content="https://sightsinsound.com/assets/cover.png">
+<link rel="canonical" href="https://sightsinsound.com/learn/arrangement/">
+<link rel="icon" type="image/png" href="../../assets/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../learn.css">
+<style>:root{--b:#ffb938;--dk:#1f1404}</style>
+<style>
+#map{display:grid;min-width:760px;gap:3px;align-items:stretch}
+#map .h{font-size:14px;line-height:1.25;padding:6px 8px;background:var(--pn);border:1px solid var(--ln);border-radius:8px;min-height:62px;display:block;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#map .h small{display:block;color:var(--mu);font-weight:400}
+#map .h[aria-pressed=true]{background:var(--ink);color:var(--bg)}#map .h[aria-pressed=true] small{color:#444}
+#map .l{font-size:14px;display:flex;align-items:center;color:var(--mu)}
+#map .x{min-height:32px;padding:0;border-radius:6px;border-color:transparent;background:#1b1d23}
+#map .x[aria-pressed=true]{background:var(--b);border-color:transparent}
+#map .x:hover{outline:1px solid var(--mu)}
+#map .now{box-shadow:0 0 0 2px var(--ink)}
+.en{height:72px;display:flex;align-items:flex-end}.en i{display:block;width:100%;background:linear-gradient(var(--b),#ffb93855);border-radius:6px 6px 0 0}
+#tips{margin:0;padding-left:20px;display:grid;gap:8px}
+</style>
+</head>
+<body>
+<header class="top band" style="padding-block:clamp(24px,3vw,40px)"><div class="in">
+ <a class="home" href="../">All lessons</a>
+ <div class="ttl"><h1>Arrangement map</h1><nav class="labsw" aria-label="Lessons"><a href="../labs/#bassline">Bass</a><a href="../labs/#lead">Lead</a><a href="../chords/">Chords</a><a href="../drums/">Drums</a><a href="../low-end/">Kick and bass</a><a href="../arrangement/" aria-current="page">Arrange</a><a href="../mixing/">Mix</a><a href="../translation/">Translate</a></nav></div>
+ <p>See how a whole track is laid out in twelve genres. Add and remove parts, watch the energy change, and take the plan into your session.</p>
+</div></header>
+<main>
+<section class="band"><div class="in">
+ <div class="row"><label class="fl">Genre<select id="g"></select></label><label class="fl">Tempo<input id="bpm" type="number" min="60" max="180" style="width:88px"></label>
+  <button class="go" id="pl" aria-pressed="false">Hear the track in fast-forward</button><button id="lp" aria-pressed="false">Loop this section</button><button id="rs">Reset</button><button id="cp">Copy plan as text</button></div>
+ <p class="mu sm" id="tot"></p>
+ <div class="scroll"><div id="map"></div></div>
+ <p class="mu sm">Click a block to add or remove a part. Click a section name to work on it. Fast-forward plays two bars of each section.</p>
+ <div class="lab2" style="margin-top:22px"><div class="card"><h2 id="sn"></h2><p id="sd"></p>
+   <div class="row" style="margin:4px 0 0"><button id="lm">Shorter by 8 bars</button><button id="lr">Longer by 8 bars</button></div><p class="mu sm" id="ch"></p></div>
+  <aside class="card"><h3>What the map tells you</h3><ul id="tips" aria-live="polite"></ul></aside></div>
+</div></section>
+<section class="band alt"><div class="in">
+ <h2>Turn a loop into a track</h2>
+ <ol class="do">
+  <li><strong>Finish the busiest section first</strong><span>Make eight bars with every part playing. This is your last drop, and everything else is made by taking away from it.</span></li>
+  <li><strong>Copy it across the whole timeline</strong><span>Fill all six minutes with the full loop. Now you are editing a track, not staring at empty bars.</span></li>
+  <li><strong>Name the sections</strong><span>Place locators using a map like the one above, or from a reference track.</span></li>
+  <li><strong>Mute your way to the shape</strong><span>Remove parts from the intro, break and outro. Hold back one important part until the last drop.</span></li>
+  <li><strong>Change something every eight bars</strong><span>Add or remove one part, open a filter, or drop the kick for a beat. Small changes are enough.</span></li>
+  <li><strong>Write the joins last</strong><span>Fills, risers and crashes point at a change. They can't replace one.</span></li>
+ </ol>
+ <p class="lead mu">These maps are typical shapes, not rules. For a real one, load a track you admire and count its bars, or map it with <a href="https://sightsinsound.com/arrangement-labeler-site/">Arrangement Labeler</a>.</p>
+</div></section>
+</main>
+<footer class="band" style="padding-block:24px"><div class="in"><p>All sounds are made in your browser as teaching examples, not transcriptions of records. Ableton and Live are trademarks of Ableton AG.</p></div></footer>
+<script src="../kit.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const LAY=[['k','Kick',2.2],['b','Bass',2],['c','Clap and hats',1.3],['t','Tops and percussion',1],['h','Chords or pad',1],['l','Lead or hook',1.6],['v','Vocal or texture',.9],['r','Riser and effects',.5]];
+const TXT={intro:'Give the DJ drums to mix with, and one small hint of what is coming.',groove:'The bass arrives. Let the main groove settle before you add anything melodic.',break:'Take the kick and bass away so people miss them. This is where the harmony or vocal gets full attention.',build:'Raise tension without adding weight. Keep the sub out, so its return is felt.',drop:'Bring kick and bass back together on the first beat. Fewer parts, played with confidence, hit harder.',peak:'The fullest point. Add the one part you have been saving.',outro:'Take parts away in reverse order until only drums are left for the next record.',verse:'Leave space for the vocal or main melody. Keep the drums simple.',chorus:'The part people remember. Everything supports the hook.',shift:'Change one small thing and let the groove carry on.'};
+const G={
+ deep:['Deep house',122,['Intro|32|ct|intro','Groove|32|kbct|groove','Keys in|32|kbcth|groove','Break|16|hlv|break','Main|48|kbcthlv|peak','Outro|32|kct|outro']],
+ deeptech:['Deep tech',124,['Intro|32|kt|intro','Groove|32|kbct|groove','Build|16|ctvr|build','Drop|32|kbctv|drop','Break|16|hvr|break','Drop 2|32|kbctlv|peak','Outro|32|kct|outro']],
+ tech:['Tech house',126,['Intro|32|kct|intro','Groove|16|kbct|groove','Build|16|cvr|build','Drop|32|kbctl|drop','Break|16|hvr|break','Build|8|cvr|build','Drop 2|32|kbctlv|peak','Outro|32|kct|outro']],
+ melodic:['Melodic house & techno',122,['Intro|32|kt|intro','Groove|32|kbct|groove','Arp in|16|kbcth|groove','Break|32|hlv|break','Build|16|chlr|build','Drop|32|kbcthl|peak','Outro|32|kbct|outro']],
+ prog:['Progressive house',123,['Intro|32|kt|intro','Groove|32|kbct|groove','Pluck in|32|kbcth|groove','Break|32|hlv|break','Build|16|chlr|build','Peak|32|kbcthlv|peak','Outro|32|kbct|outro']],
+ techno:['Techno',132,['Intro|32|kt|intro','Groove|32|kbt|groove','Hats in|32|kbct|groove','Break|16|bhr|break','Peak|48|kbctl|peak','Strip back|16|kbt|shift','Outro|32|kt|outro']],
+ downtempo:['Downtempo',98,['Intro|8|hv|intro','Verse|16|kbch|verse','Chorus|16|kbcthl|chorus','Verse 2|16|kbchv|verse','Bridge|8|hv|break','Chorus 2|16|kbcthlv|peak','Outro|8|bh|outro']],
+ nudisco:['Nu disco',118,['Intro|16|kct|intro','Verse|32|kbch|verse','Chorus|16|kbcthl|chorus','Verse 2|32|kbchv|verse','Break|16|hlv|break','Chorus 2|32|kbcthlv|peak','Outro|16|kbct|outro']],
+ garage:['UK garage',132,['Intro|16|kct|intro','Verse|32|kcthv|verse','Build|8|hvr|build','Drop|32|kbctlv|drop','Break|16|hv|break','Build|8|cvr|build','Drop 2|32|kbcthlv|peak','Outro|16|kct|outro']],
+ afro:['Afro house',122,['Intro|32|kt|intro','Groove|32|kbct|groove','Melody in|32|kbcth|groove','Break|32|hlv|break','Build|16|cthvr|build','Drop|48|kbcthlv|peak','Outro|32|kct|outro']],
+ acid:['Acid',128,['Intro|32|kct|intro','303 closed|32|kbct|groove','303 opening|32|kbctl|groove','Break|16|lvr|break','Peak|48|kbctlv|peak','Outro|32|kct|outro']],
+ minimal:['Minimal',126,['Intro|32|kt|intro','Groove|48|kbct|groove','Shift|32|kbctv|shift','Thin out|16|btv|break','Groove 2|48|kbctlv|peak','Outro|32|kct|outro']]};
+const parse=g=>G[g][2].map(s=>{const [n,b,l,k]=s.split('|');return {n,b:+b,l:[...l],k}});
+let st=Kit.store('arrlab1');if(!st||!G[st.g]||!Array.isArray(st.s))st={g:'melodic',bpm:122,s:parse('melodic')};
+let sel=0,now=-1,loop=false,duck;
+$('g').innerHTML=Object.entries(G).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+const en=s=>s.l.reduce((a,c)=>a+LAY.find(x=>x[0]===c)[2],0),MAX=LAY.reduce((a,x)=>a+x[2],0);
+const time=b=>{const s=Math.round(b*240/st.bpm);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const nm=c=>LAY.find(x=>x[0]===c)[1].toLowerCase(),list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function tips(){
+ const s=st.s,t=[],E=s.map(en),tot=s.reduce((a,x)=>a+x.b,0);let pos=0;const at=s.map(x=>{const p=pos;pos+=x.b;return p}),mx=Math.max(...E),pk=E.lastIndexOf(mx);
+ for(let i=1;i<s.length;i++)if(s[i].l.length===s[i-1].l.length&&s[i].l.every(c=>s[i-1].l.includes(c)))t.push(`${s[i-1].n} and ${s[i].n} have the same parts. Change one, or listeners won't notice the new section.`);
+ if(E.indexOf(mx)===pk)t.push(`The fullest moment is ${s[pk].n}, ${Math.round(at[pk]/tot*100)}% of the way in.`+(at[pk]/tot<.35?' That is early. Hold a part back for later.':''));else t.push(`${s[E.indexOf(mx)].n} and ${s[pk].n} are equally full. Take one part out of the first so the second feels bigger.`);
+ let gap=0,g2=0;s.forEach(x=>{if(!x.l.includes('k')){g2+=x.b;gap=Math.max(gap,g2)}else g2=0});
+ if(!gap)t.push('The kick never stops. That can work in techno. Elsewhere, even 8 bars without it makes its return an event.');else t.push(`The longest stretch without a kick is ${gap} bars, or ${time(gap)}.`+(gap*240/st.bpm>100?' That is long for a dance floor.':''));
+ s.forEach((x,i)=>{if(x.k==='build'&&x.l.includes('b'))t.push(`${x.n} still has bass. Take it out so the next drop lands harder.`)});
+ if(!s[0].l.some(c=>'kct'.includes(c))&&!['downtempo'].includes(st.g))t.push('The intro has no drums, which makes it hard for a DJ to mix in.');
+ $('tips').innerHTML=t.map(x=>`<li>${x}</li>`).join('');
+}
+function draw(){
+ const s=st.s,tot=s.reduce((a,x)=>a+x.b,0);sel=Math.min(sel,s.length-1);$('g').value=st.g;$('bpm').value=st.bpm;
+ $('tot').textContent=`${tot} bars, ${time(tot)} at ${st.bpm} BPM`;
+ $('map').style.gridTemplateColumns=`150px ${s.map(x=>`minmax(64px,${x.b}fr)`).join(' ')}`;
+ let pos=0,h='<div class="l"></div>';s.forEach((x,i)=>{h+=`<button class="h" data-s="${i}" aria-pressed="${i===sel}" title="${x.n}">${x.n}<small>${x.b} bars, ${time(pos)}</small></button>`;pos+=x.b});
+ LAY.forEach(([c,n])=>{h+=`<div class="l">${n}</div>`;s.forEach((x,i)=>h+=`<button class="x" data-c="${c}" data-i="${i}" aria-pressed="${x.l.includes(c)}" aria-label="${n} in ${x.n}"></button>`)});
+ h+='<div class="l">Energy</div>'+s.map(x=>`<div class="en"><i style="height:${Math.max(4,en(x)/MAX*100)}%"></i></div>`).join('');
+ $('map').innerHTML=h;
+ const x=s[sel],p=s[sel-1];$('sn').textContent=x.n;$('sd').textContent=TXT[x.k];
+ if(p){const a=x.l.filter(c=>!p.l.includes(c)).map(nm),r=p.l.filter(c=>!x.l.includes(c)).map(nm);$('ch').textContent=`Coming from ${p.n}: `+([a.length?'add '+list(a):'',r.length?'take out '+list(r):''].filter(Boolean).join('; ')||'nothing changes')+'.'}else $('ch').textContent=x.l.length?'Opens with '+list(x.l.map(nm))+'.':'Opens in silence.';
+ $('lm').disabled=x.b<=8;tips();mark();Kit.store('arrlab1',st);
+}
+const mark=()=>document.querySelectorAll('#map .h').forEach((b,i)=>b.classList.toggle('now',i===now));
+/* preview: two bars per section */
+const RT=[33,29,36,31],CH=[[57,60,64],[57,60,65],[55,60,64],[55,59,62]],LD=[[0,76],[3,72],[6,76],[10,79],[14,76]],D={garage:[0,10],downtempo:[0,7,10]};
+const T=Kit.transport({bpm:()=>st.bpm,steps:()=>st.s.length*32,swing:()=>['deep','tech','garage','deeptech','minimal'].includes(st.g)?57:51,
+ on(i,t,L){
+  let si=loop?sel:Math.floor(i/32);const x=st.s[si],s=i%16,bar=Math.floor(i/16)%4,has=c=>x.l.includes(c),K=(D[st.g]||[0,4,8,12]).includes(s);
+  if(!duck){duck=Kit.ducker(.65,.2)}
+  if(has('k')&&K){Kit.V.kick(t,.9);duck.hit(t)}
+  if(has('c')){if(s===4||s===12)Kit.V.clap(t,.8);if(s%4===2)Kit.V.open(t,.7)}
+  if(has('t')){Kit.V.shaker(t,s%4===0?.5:s%2?.6:1);if([3,6,11,14].includes(s))Kit.V.perc(t,.55)}
+  if(has('b')&&!K&&(st.g==='acid'||s%4!==1))Kit.note(t,L*.85,RT[bar]+(s%8===7?12:0),{g:.3,cut:260,open:st.g==='acid'?1500:500,q:st.g==='acid'?9:2,dec:.12,dest:duck});
+  if(has('h')&&s===0)CH[bar].forEach(m=>Kit.note(t,L*15.5,m,{g:.05,a:.05,r:.2,cut:1100,det:7,dest:duck}));
+  if(has('l'))LD.forEach(([q,m])=>{if(q===s)Kit.note(t,L*1.6,m-(bar===3?2:0),{g:.09,cut:1000,open:3500,dec:.18,det:5,dest:duck})});
+  if(has('v')&&(s===8||s===11))Kit.note(t,L*2,s===8?69:67,{type:'triangle',g:.12,a:.03,r:.15,cut:1800});
+  if(has('r')&&i%32===0)Kit.V.riser(t,1,L*31);
+ },
+ ui(i){const n=i<0?-1:loop?sel:Math.floor(i/32);if(n!==now){now=n;mark()}},
+ state(p){$('pl').textContent=p&&!loop?'Stop':'Hear the track in fast-forward';$('pl').setAttribute('aria-pressed',p&&!loop);$('lp').textContent=p&&loop?'Stop loop':'Loop this section';$('lp').setAttribute('aria-pressed',p&&loop)}});
+$('pl').onclick=()=>{const was=T.playing&&!loop;T.stop();loop=false;if(!was)T.play()};$('lp').onclick=()=>{const was=T.playing&&loop;T.stop();loop=!was;if(!was)T.play()};
+$('map').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){sel=+b.dataset.s;draw();document.querySelector(`#map [data-s="${sel}"]`).focus();return}const x=st.s[b.dataset.i],c=b.dataset.c;x.l=x.l.includes(c)?x.l.filter(y=>y!==c):[...x.l,c];sel=+b.dataset.i;draw();document.querySelector(`#map [data-c="${c}"][data-i="${b.dataset.i}"]`).focus()};
+$('g').onchange=()=>{const g=$('g').value;st={g,bpm:G[g][1],s:parse(g)};sel=0;if(T.playing)T.stop();draw()};
+$('rs').onclick=()=>{st={g:st.g,bpm:G[st.g][1],s:parse(st.g)};if(T.playing)T.stop();draw()};
+$('bpm').onchange=()=>{st.bpm=Math.max(60,Math.min(180,+$('bpm').value||120));draw()};
+$('lm').onclick=()=>{st.s[sel].b=Math.max(8,st.s[sel].b-8);draw()};$('lr').onclick=()=>{st.s[sel].b+=8;draw()};
+$('cp').onclick=()=>{let p=1;const t=`${G[st.g][0]}, ${st.bpm} BPM\n`+st.s.map(x=>{const l=`Bar ${p} (${time(p-1)}) ${x.n}, ${x.b} bars: ${list(x.l.map(nm))||'silence'}`;p+=x.b;return l}).join('\n')+`\nBar ${p} (${time(p-1)}) End`;const say=m=>{$('cp').textContent=m;setTimeout(()=>$('cp').textContent='Copy plan as text',1600)};navigator.clipboard.writeText(t).then(()=>say('Copied'),()=>say('Copy is blocked here'))};
+draw();
+}
+</script>
+</body>
+</html>

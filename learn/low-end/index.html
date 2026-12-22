@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kick and bass lab | Sights in Sound</title>
+<meta name="description" content="Hear and see how sidechain shape, kick length and tuning decide whether your kick and bass fight or lock together.">
+<meta property="og:title" content="Kick and bass lab">
+<meta property="og:description" content="Hear and see how sidechain shape, kick length and tuning decide whether your kick and bass fight or lock together.">
+<meta property="og:url" content="https://sightsinsound.com/learn/low-end/">
+<meta property="og:image" content="https://sightsinsound.com/assets/cover.png">
+<link rel="canonical" href="https://sightsinsound.com/learn/low-end/">
+<link rel="icon" type="image/png" href="../../assets/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../learn.css">
+<style>:root{--b:#b9a0ff;--dk:#150f24}</style>
+<style>
+#cv{display:block;width:100%;height:300px}
+.wv{position:relative;background:#0e0f13;border-radius:12px;overflow:hidden}
+.wv i{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:0}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mu);margin:10px 0 0}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.clash{height:14px;background:var(--bg);border-radius:7px;overflow:hidden}.clash i{display:block;height:100%;background:var(--b)}
+</style>
+</head>
+<body>
+<header class="top band" style="padding-block:clamp(24px,3vw,40px)"><div class="in">
+ <a class="home" href="../">All lessons</a>
+ <div class="ttl"><h1>Kick and bass lab</h1><nav class="labsw" aria-label="Lessons"><a href="../labs/#bassline">Bass</a><a href="../labs/#lead">Lead</a><a href="../chords/">Chords</a><a href="../drums/">Drums</a><a href="../low-end/" aria-current="page">Kick and bass</a><a href="../arrangement/">Arrange</a><a href="../mixing/">Mix</a><a href="../translation/">Translate</a></nav></div>
+ <p>Two sounds want the same space. Load a muddy low end, change one setting at a time, and hear when the kick comes through.</p>
+</div></header>
+<main>
+<section class="band"><div class="in">
+ <div class="row" id="sc" role="group" aria-label="Load a situation"></div>
+ <div class="lab2"><div>
+  <div class="row" role="group" aria-label="Listen"><button class="go" id="pl" aria-pressed="false">Play</button><button data-solo="both" aria-pressed="true">Kick and bass</button><button data-solo="kick" aria-pressed="false">Kick only</button><button data-solo="bass" aria-pressed="false">Bass only</button></div>
+  <div class="wv"><canvas id="cv" role="img" aria-label="Kick and bass waveforms with the sidechain curve"></canvas><i id="ph"></i></div>
+  <div class="leg"><span><i style="background:#ede9df"></i>Kick</span><span><i style="background:var(--b)"></i>Bass after the sidechain</span><span><i style="background:#ffb938"></i>Sidechain level</span><span><i style="background:#ff5f4a"></i>Both loud below 120 Hz at once</span></div>
+  <div class="sls">
+   <label class="rng"><span>Sidechain depth <b id="dpv"></b></span><input id="dp" type="range" min="0" max="100" step="5"></label>
+   <label class="rng"><span>Recovery time <b id="rlv"></b></span><input id="rl" type="range" min="40" max="400" step="10"></label>
+   <label class="rng"><span>Hold before recovery <b id="hov"></b></span><input id="ho" type="range" min="0" max="150" step="10"></label>
+   <label class="rng"><span>Kick length <b id="klv"></b></span><input id="kl" type="range" min="80" max="450" step="10"></label>
+   <label class="rng"><span>Bass high-pass <b id="hpv"></b></span><input id="hp" type="range" min="20" max="160" step="5"></label>
+   <label class="rng"><span>Bass level <b id="blv"></b></span><input id="bl" type="range" min="-12" max="6" step="1"></label>
+  </div>
+  <div class="row">
+   <label class="fl">Bass rhythm<select id="pt"><option value="off">Offbeat</option><option value="roll">Rolling 16ths</option><option value="held">Held notes</option><option value="on">On the kick</option></select></label>
+   <label class="fl">Bass note<select id="bn"></select></label>
+   <label class="fl">Kick tail note<select id="kn"></select></label>
+  </div>
+ </div>
+ <aside class="card">
+  <h2 id="vt"></h2><p id="vd" aria-live="polite"></p>
+  <div class="clash"><i id="cb"></i></div>
+  <dl class="st"><dt>Low-end overlap</dt><dd id="m1"></dd><dt>Bass adds to the kick's peak</dt><dd id="m2"></dd><dt>Kick tail to bass note</dt><dd id="m3"></dd></dl>
+  <p class="mu sm" id="tn"></p>
+  <p class="mu sm">Use headphones or monitors. Laptop speakers can't play most of what this page changes.</p>
+ </aside></div>
+</div></section>
+<section class="band alt"><div class="in">
+ <h2>Decide who owns the sub</h2>
+ <p class="lead">Kick and bass can both be big, but only one can be the deepest sound at any moment. Pick the owner before you reach for EQ, because the choice sets the kick you load and the octave you write in.</p>
+ <ul class="where">
+  <li><strong>The kick owns it</strong>Use a long, deep kick and a bass that lives above about 80 to 100 Hz. Common in techno, tech house and acid. High-pass the bass and let its harmonics do the talking.</li>
+  <li><strong>The bass owns it</strong>Use a short kick with its punch around 80 to 120 Hz, and let the bass fill everything below. Common in deep tech, garage and rolling melodic lines.</li>
+  <li><strong>They take turns</strong>Both go deep, and a full-depth sidechain on the sub hands over between them. This needs the most careful recovery time.</li>
+ </ul>
+</div></section>
+<section class="band"><div class="in">
+ <h2>Set it up in this order</h2>
+ <ol class="do">
+  <li><strong>Choose the kick</strong><span>Length first, then tone. At 124 BPM a beat lasts 484 ms, so a 400 ms tail leaves the bass almost no room.</span></li>
+  <li><strong>Move the notes</strong><span>If the bass can start after the kick, you may not need a deep sidechain at all.</span></li>
+  <li><strong>Check the tuning</strong><span>With a long tail, put the kick on the root or fifth. A very short kick has little pitch to clash.</span></li>
+  <li><strong>Duck the sub</strong><span>Start at 100% depth below 100 Hz and about 50 to 60% on the mid bass.</span></li>
+  <li><strong>Time the recovery</strong><span>The bass should be back just as the kick fades. Too fast and they overlap; too slow and you hear a hole.</span></li>
+  <li><strong>Test in mono</strong><span>Flip the bass polarity once. Keep whichever setting gives more low end with the kick.</span></li>
+ </ol>
+ <p class="lead mu">In Live, use Shaper or a volume-shaping plugin for an exact curve, or Compressor with the kick as its sidechain input for a quick one. To treat sub and mid bass differently, split them into two tracks.</p>
+</div></section>
+</main>
+<footer class="band" style="padding-block:24px"><div class="in"><p>All sounds are made in your browser as teaching examples, not transcriptions of records. Ableton and Live are trademarks of Ableton AG.</p></div></footer>
+<script src="../kit.js"></script>
+<script src="../mixing/clip-dsp.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),D=ClipDSP,SR=D.SR,BEAT=60/124,N=Math.round(BEAT*4*SR),m2=m=>'−'.repeat(m<0)+Math.abs(m).toFixed(1);
+const SC=[
+ ['Muddy',{dp:0,rl:150,ho:0,kl:380,hp:20,bl:0,pt:'held',bn:33,kn:34}],
+ ['Clean and rolling',{dp:100,rl:110,ho:40,kl:170,hp:20,bl:0,pt:'roll',bn:33,kn:33}],
+ ['Kick owns the sub',{dp:40,rl:120,ho:0,kl:320,hp:110,bl:0,pt:'roll',bn:33,kn:33}],
+ ['Pumping',{dp:100,rl:330,ho:60,kl:200,hp:20,bl:2,pt:'held',bn:33,kn:33}]];
+const st=Object.assign({},SC[0][1]);let solo='both',R,ctx,src,t0=0,on=false,timer;
+const ids=['dp','rl','ho','kl','hp','bl'];
+for(let m=28;m<=40;m++)$('bn').add(new Option(Kit.nn(m),m));
+for(let m=28;m<=40;m++)$('kn').add(new Option(`${Kit.nn(m)} (${Math.round(Kit.mtof(m))} Hz)`,m));
+$('sc').innerHTML=SC.map((s,i)=>`<button data-i="${i}">${s[0]}</button>`).join('');
+const PT={off:[2,6,10,14].map(s=>[s,1.8]),roll:[0,1,2,3].flatMap(b=>[1,2,3].map(k=>[b*4+k,.92])),held:[[0,15.8]],on:[0,4,8,12].map(s=>[s,2.6])};
+function render(){
+ const k=new Float64Array(N),b=new Float64Array(N),du=new Float64Array(N),fk=Kit.mtof(st.kn),fb=Kit.mtof(st.bn),kl=st.kl/1000;
+ for(let q=0;q<4;q++){let ph=0;const i0=Math.round(q*BEAT*SR),n=Math.min(N-i0,Math.round(kl*1.3*SR));for(let i=0;i<n;i++){const t=i/SR;ph+=2*Math.PI*(fk+190*Math.exp(-t/.016))/SR;const e=t<kl*.35?1:Math.exp(-(t-kl*.35)/(kl*.2));k[i0+i]=Math.sin(ph)*e*Math.min(1,(n-i)/400)*.5}}
+ const S=BEAT/4;PT[st.pt].forEach(([s,l])=>{const i0=Math.round(s*S*SR),n=Math.min(N-i0,Math.round(l*S*SR));for(let i=0;i<n;i++){const t=i/SR,w=2*Math.PI*fb*t;b[i0+i]=(Math.sin(w)*.8+Math.sin(2*w)*.28+Math.sin(3*w)*.18+Math.sin(4*w)*.1+Math.sin(6*w)*.06)*Math.min(1,i/200,(n-i)/400)*.3}});
+ let bb=st.hp>20?D.filt(D.filt(b,'hp',st.hp),'hp',st.hp):b;const g=D.lin(st.bl),d=st.dp/100,ho=st.ho/1000,rl=st.rl/1000;
+ for(let i=0;i<N;i++){const t=i/SR%BEAT,x=t<ho?0:Math.min(1,(t-ho)/rl);du[i]=1-d*(1-x*x*(3-2*x))}
+ bb=bb.map((v,i)=>v*g*du[i]);
+ /* overlap below 120 Hz: average of the smaller envelope against the kick's own */
+ const ev=x=>{const f=D.filt(x,'lp',120),o=new Float64Array(200),w=N/200;for(let j=0;j<200;j++){let s=0;const a=Math.floor(j*w),z=Math.floor((j+1)*w);for(let i=a;i<z;i++)s+=f[i]*f[i];o[j]=Math.sqrt(s/(z-a))}return o};
+ const ek=ev(k),eb=ev(bb);let mi=0,sk=0;const hot=[];for(let j=0;j<200;j++){const m=Math.min(ek[j],eb[j]);mi+=m;sk+=Math.min(ek[j],.25);hot.push(m>.045)}
+ const mix=k.map((v,i)=>v+bb[i]);
+ R={k,b:bb,du,hot,mix,clash:Math.min(1,mi/sk),add:D.db(D.peak(mix)/D.peak(k))};
+}
+function draw(){
+ const cv=$('cv'),w=cv.clientWidth,h=300,r=Math.min(2,devicePixelRatio||1);cv.width=w*r;cv.height=h*r;const c=cv.getContext('2d');c.scale(r,r);
+ const css=getComputedStyle(document.body).getPropertyValue('--b');
+ const wave=(x,y,col)=>{c.fillStyle=col;for(let p=0;p<w;p++){const a=Math.floor(p/w*N),b=Math.max(a+1,Math.floor((p+1)/w*N));let lo=0,hi=0;for(let i=a;i<b;i+=2){if(x[i]<lo)lo=x[i];if(x[i]>hi)hi=x[i]}c.fillRect(p,y-hi*120,1,Math.max(1,(hi-lo)*120))}};
+ c.fillStyle='#ff5f4a38';R.hot.forEach((v,j)=>{if(v)c.fillRect(j/200*w,0,w/200+.6,h)});
+ c.strokeStyle='#2c2f37';for(let q=1;q<4;q++){c.beginPath();c.moveTo(q*w/4,0);c.lineTo(q*w/4,h);c.stroke()}
+ wave(R.k,75,solo==='bass'?'#ede9df33':'#ede9df');wave(R.b,215,css);
+ c.strokeStyle='#ffb938';c.lineWidth=2;c.beginPath();for(let p=0;p<w;p++){const y=286-R.du[Math.floor(p/w*N)]*128;p?c.lineTo(p,y):c.moveTo(p,y)}if(st.dp)c.stroke();
+}
+function paint(){
+ render();draw();ids.forEach(i=>{$(i).value=st[i]});$('pt').value=st.pt;$('bn').value=st.bn;$('kn').value=st.kn;
+ $('dpv').textContent=st.dp?st.dp+'%':'Off';$('rlv').textContent=st.rl+' ms';$('hov').textContent=st.ho+' ms';$('klv').textContent=st.kl+' ms';$('hpv').textContent=st.hp>20?st.hp+' Hz':'Off';$('blv').textContent=m2(st.bl).replace('.0','')+' dB';
+ const c=R.clash,iv=((st.kn-st.bn)%12+12)%12,IV=['Same note','1 semitone up','2 semitones up','Minor third up','Major third up','Fourth up','Tritone','Fifth up','4 semitones down','3 semitones down','2 semitones down','1 semitone down'];
+ $('m1').textContent=Math.round(c*100)+'%';$('m2').textContent=(R.add>=0?'+':'')+m2(R.add)+' dB';$('m3').textContent=IV[iv];$('cb').style.width=c*100+'%';
+ const back=st.ho+st.rl,hole=st.dp>=70&&back>330;
+ $('vt').textContent=c>.45?'They are fighting':hole?'Clear, but it pumps':c>.22?'Close, with some overlap':'The kick has room';
+ $('vd').textContent=c>.45?(st.dp<50?'The bass sounds straight through the kick. Raise the sidechain depth, or switch to a rhythm that starts after the kick.':'The sidechain lets go while the kick is still ringing. Shorten the kick, add hold, or slow the recovery.')
+  :hole?`The bass takes ${back} ms to come back, most of the beat. That is right for a pumping style. For a steady groove, shorten the recovery.`
+  :c>.22?'Some low end still stacks up. A shorter kick or a slightly longer hold will clear it without changing the groove.'
+  :st.hp>=80?'The bass has been cut below the kick, so they barely meet even where they play together. Check that the bass still feels heavy enough.':'The bass arrives as the kick fades, so the low end reads as one steady movement.';
+ const bad=[1,2,6,10,11].includes(iv);$('tn').textContent=bad&&st.kl>220?'This kick is long enough to hear its pitch, and that pitch pulls against the bass. Try the root or the fifth.':bad?'The interval is tense, but the kick is short, so you may not notice. Lengthen it and listen again.':'The kick tail agrees with the bass note, so any overlap sounds like one tone.';
+ document.querySelectorAll('#sc button').forEach((b,i)=>b.setAttribute('aria-pressed',Object.entries(SC[i][1]).every(([k,v])=>st[k]===v)));
+ if(on)start();
+}
+function halt(){if(src){src.g.gain.setTargetAtTime(0,ctx.currentTime,.006);src.stop(ctx.currentTime+.05);src=null}}
+function start(){
+ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();const T=N/SR,now=ctx.currentTime;if(!on)t0=now;halt();
+ const x=solo==='kick'?R.k:solo==='bass'?R.b:R.mix,b=ctx.createBuffer(1,N,SR);b.copyToChannel(Float32Array.from(x,v=>Math.tanh(v*.95)),0);
+ const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.loop=true;s.g=g;g.gain.setValueAtTime(0,now);g.gain.setTargetAtTime(.85,now,.006);s.connect(g);g.connect(ctx.destination);s.start(now,(now-t0)%T);src=s;
+ if(!on){on=true;requestAnimationFrame(tick)}ui();
+}
+function stop(){halt();on=false;ui()}
+const ui=()=>{$('pl').textContent=on?'Stop':'Play';$('pl').setAttribute('aria-pressed',on);document.querySelectorAll('[data-solo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.solo===solo))};
+function tick(){const T=N/SR;$('ph').style.opacity=on?.8:0;if(!on)return;$('ph').style.left=((ctx.currentTime-t0)%T)/T*100+'%';requestAnimationFrame(tick)}
+$('pl').onclick=()=>on?stop():start();
+document.querySelectorAll('[data-solo]').forEach(b=>b.onclick=()=>{solo=b.dataset.solo;ui();draw();if(on)start()});
+const later=()=>{clearTimeout(timer);timer=setTimeout(paint,60)};
+ids.forEach(i=>$(i).oninput=()=>{st[i]=+$(i).value;later()});$('pt').onchange=()=>{st.pt=$('pt').value;paint()};['bn','kn'].forEach(i=>$(i).onchange=()=>{st[i]=+$(i).value;paint()});
+$('sc').onclick=e=>{const b=e.target.closest('button');if(b){Object.assign(st,SC[b.dataset.i][1]);paint()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)stop()});
+let rw=innerWidth;addEventListener('resize',()=>{if(rw!==innerWidth){rw=innerWidth;draw()}});paint();
+}
+</script>
+</body>
+</html>

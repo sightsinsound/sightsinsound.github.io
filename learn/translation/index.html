@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translation check | Sights in Sound</title>
+<meta name="description" content="Hear your mix as a phone, laptop, car or club might play it, then follow a fifteen-minute routine to fix what breaks.">
+<meta property="og:title" content="Translation check">
+<meta property="og:description" content="Hear your mix as a phone, laptop, car or club might play it, then follow a fifteen-minute routine to fix what breaks.">
+<meta property="og:url" content="https://sightsinsound.com/learn/translation/">
+<meta property="og:image" content="https://sightsinsound.com/assets/cover.png">
+<link rel="canonical" href="https://sightsinsound.com/learn/translation/">
+<link rel="icon" type="image/png" href="../../assets/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../learn.css">
+<style>:root{--b:#e6d5b0;--dk:#1b1609}</style>
+<style>
+#dv{display:grid;gap:3px}
+#dv button{display:grid;grid-template-columns:170px minmax(0,1fr) 150px;gap:6px 16px;text-align:left;justify-content:stretch;padding:12px 16px;min-height:62px;align-items:center;font-weight:400}
+#dv strong{font-size:17px}#dv span{font-size:15px;opacity:.8}#dv em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+#dv em.bad{color:#ff8d7d}#dv [aria-pressed=true] em.bad{color:#b3230f}
+@media(max-width:700px){#dv button{grid-template-columns:minmax(0,1fr) auto}#dv span{grid-column:1/-1;grid-row:2}}
+.up{position:relative}.up input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.up:focus-within{outline:2px solid var(--b);outline-offset:2px}
+table{border-collapse:collapse;width:100%;min-width:620px;margin-top:22px}th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--ln)}th{font-weight:600}thead th{color:var(--mu);border:0;font-size:14px}
+</style>
+</head>
+<body>
+<header class="top band" style="padding-block:clamp(24px,3vw,40px)"><div class="in">
+ <a class="home" href="../">All lessons</a>
+ <div class="ttl"><h1>Translation check</h1><nav class="labsw" aria-label="Lessons"><a href="../labs/#bassline">Bass</a><a href="../labs/#lead">Lead</a><a href="../chords/">Chords</a><a href="../drums/">Drums</a><a href="../low-end/">Kick and bass</a><a href="../arrangement/">Arrange</a><a href="../mixing/">Mix</a><a href="../translation/" aria-current="page">Translate</a></nav></div>
+ <p>A mix is finished when it holds up everywhere. Hear a rough version of each system here, then run the routine on the real ones.</p>
+</div></header>
+<main>
+<section class="band"><div class="in">
+ <div class="row"><button class="go" id="pl" aria-pressed="false">Play</button><span class="btn up" id="upb">Use my own bounce<input type="file" id="fi" accept="audio/*" aria-label="Use my own bounce"></span><button id="demo" hidden>Back to the demo loop</button><button id="mo" aria-pressed="false">Mono</button><button id="qu" aria-pressed="false">Very quiet</button><span id="msg" class="mu sm" aria-live="polite">Your file stays on your computer. Nothing is uploaded.</span></div>
+ <div class="lab2"><div><div id="dv" role="group" aria-label="Listen on"></div><p class="mu sm" id="cap"></p></div>
+  <aside class="card"><h2 id="nt"></h2><p id="nd" aria-live="polite"></p>
+   <div id="hb" style="display:grid;gap:12px"><h3>Fix the vanishing bass</h3><p>The demo's bassline is a pure sine sub. Add harmonics, then switch to the phone and listen again.</p>
+   <label class="rng"><span>Bass harmonics <b id="hv"></b></span><input id="ha" type="range" min="0" max="100" step="5" value="0"></label><p class="mu sm" id="ht" aria-live="polite"></p></div></aside></div>
+ <p class="mu sm">These are filters that imitate typical playback, not measurements of real models. They point you at problems quickly. The real phone and the real car still get the final say.</p>
+</div></section>
+<section class="band alt"><div class="in">
+ <h2>The fifteen-minute check</h2>
+ <p class="lead">Do this with a bounce, away from the project, and with a reference track at the same loudness. Write notes. Don't open the session until the end.</p>
+ <ol class="do">
+  <li><strong>Your usual speakers, very quiet</strong><span>Just above silence, you should hear kick, clap and the main hook. Whatever disappears is too low, and whatever stays is too loud.</span></li>
+  <li><strong>From the next room</strong><span>With the door open, the balance between kick and bass is suddenly obvious.</span></li>
+  <li><strong>Phone speaker</strong><span>Can you still follow the bassline? If not, it needs harmonics, not more sub.</span></li>
+  <li><strong>Earbuds or headphones</strong><span>Listen for harsh hats, clicks, reverb that is too long and parts too far to one side.</span></li>
+  <li><strong>Car</strong><span>Cars exaggerate bass. Play the reference first, then yours, and compare how much the doors rattle.</span></li>
+  <li><strong>Mono</strong><span>Sum to mono. A lead or pad that drops a lot is relying on stereo effects that cancel.</span></li>
+  <li><strong>Read your notes</strong><span>Fix only problems that appeared on two or more systems. One bad result may just be that speaker.</span></li>
+ </ol>
+</div></section>
+<section class="band"><div class="in">
+ <h2>What you heard and what to change</h2>
+ <div class="scroll"><table><thead><tr><th>What you heard</th><th>Likely cause</th><th>Try first</th></tr></thead><tbody>
+  <tr><th>Bass vanishes on a phone</th><td>All its energy is below 150 Hz</td><td>Saturate the mid bass, or layer it an octave up at low level</td></tr>
+  <tr><th>Bass booms in the car</th><td>Sub too loud, or one note sticking out</td><td>Turn the sub down 1 to 2 dB, then check each bass note is equally loud</td></tr>
+  <tr><th>Kick disappears at low volume</th><td>It has sub but no click</td><td>Add a little level around 2 to 4 kHz, or shorten the bass around it</td></tr>
+  <tr><th>Hats hurt in earbuds</th><td>A narrow peak between 6 and 10 kHz</td><td>Cut that band on the hat itself, not on the whole mix</td></tr>
+  <tr><th>Lead drops in mono</th><td>Wide unison or a stereo effect is cancelling</td><td>Reduce width, or layer a mono copy underneath</td></tr>
+  <tr><th>Everything sounds cloudy</th><td>Build-up between 200 and 400 Hz</td><td>High-pass pads and reverbs higher before you cut the master</td></tr>
+  <tr><th>Fine alone, small next to the reference</th><td>The limiter is flattening the drums</td><td>Clip drum peaks before the limiter. <a href="../mixing/#clipping">Hear how</a></td></tr>
+ </tbody></table></div>
+ <p class="lead mu">To see the gaps as numbers, compare your bounce with up to four references in <a href="https://sightsinsound.com/mixref-site/">MixRef</a>.</p>
+</div></section>
+</main>
+<footer class="band" style="padding-block:24px"><div class="in"><p>All sounds are made in your browser as teaching examples, not transcriptions of records. Ableton and Live are trademarks of Ableton AG.</p></div></footer>
+<script src="../mixing/clip-dsp.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),D=ClipDSP;
+/* [type, frequency, q or gain] */
+const DV=[
+ ['full','Full range','What you hear now, unchanged.',[],0,'Start here','Listen to the balance on the speakers or headphones you know best, then switch.'],
+ ['phone','Phone speaker','Almost nothing below 400 Hz, one small speaker.',[['highpass',420,.8],['highpass',420,.8],['peaking',2600,1,4],['lowpass',12000,.7]],1,'Only the harmonics are left','The sub is gone. If you can still follow the bassline, it has enough mid-range. The kick should survive as a click.'],
+ ['laptop','Laptop','Weak below 200 Hz, a little boxy.',[['highpass',190,.7],['highpass',190,.7],['peaking',900,1,2]],0,'Mid-range on show','Pads, vocals and leads crowd each other here first. Check the hook still leads.'],
+ ['buds','Earbuds','Light in the sub and bright on top.',[['highpass',70,.6],['peaking',3200,1,3],['peaking',8000,1.6,4]],0,'Bright and close','Harsh hats and long reverbs stand out. If you wince, the problem is usually one sound.'],
+ ['car','Car','A strong bump around 80 Hz, dull on top.',[['peaking',80,.9,8],['peaking',400,.8,-3],['highshelf',6000,0,-3]],0,'Bass turned up for you','Uneven bass notes jump out here. The kick should still be separate from the bass, not one long boom.'],
+ ['club','Club system','Heavy, mono low end.',[['lowshelf',90,0,6],['peaking',2500,.8,-1.5]],1,'Low end in mono','Listen to the space between kicks. If the sub never lets go, the groove slows down on a big system.'],
+ ['room','Next room','Only what gets through the doorway.',[['lowpass',650,.6],['lowpass',900,.6]],1,'The balance test','With the detail gone, you hear only kick against bass. Neither should bury the other.']];
+let stems=D.makeStems(),own=null,ctx,src,on=false,mode='full',mono=false,quiet=false,harm=0,loop,chain=[],timer,rows={};
+const SR=D.SR;
+/* biquads for measuring, matching the Web Audio filters */
+function bq(x,[ty,f,q,g=0]){const w=2*Math.PI*f/SR,c=Math.cos(w),A=10**(g/40);let a,b,al;
+ if(ty==='highpass'||ty==='lowpass'){al=Math.sin(w)/(2*10**(q/20));b=ty==='lowpass'?[(1-c)/2,1-c,(1-c)/2]:[(1+c)/2,-1-c,(1+c)/2];a=[1+al,-2*c,1-al]}
+ else if(ty==='peaking'){al=Math.sin(w)/(2*q);b=[1+al*A,-2*c,1-al*A];a=[1+al/A,-2*c,1-al/A]}
+ else{const s=2*Math.sqrt(A)*Math.sin(w)/2*Math.SQRT2,k=ty==='lowshelf'?1:-1;b=[A*((A+1)-k*(A-1)*c+s),k*2*A*((A-1)-k*(A+1)*c),A*((A+1)-k*(A-1)*c-s)];a=[(A+1)+k*(A-1)*c+s,-k*2*((A-1)+k*(A+1)*c),(A+1)+k*(A-1)*c-s]}
+ const o=new Float64Array(x.length);let x1=0,x2=0,y1=0,y2=0;for(let i=0;i<x.length;i++){const v=x[i],y=(b[0]*v+b[1]*x1+b[2]*x2-a[1]*y1-a[2]*y2)/a[0];x2=x1;x1=v;y2=y1;y1=y;o[i]=y}return o}
+const thru=(x,f)=>f.reduce(bq,x);
+function bass(){if(!harm)return stems.sub;const p=D.peak(stems.sub),d=harm/100,w=D.filt(D.filt(stems.sub.map(v=>{const z=v/p*4+.5;return Math.tanh(z)}),'hp',110),'lp',2500);return stems.sub.map((v,i)=>v+w[i]*p*.75*d)}
+function build(){
+ const b=bass(),rest=D.add(stems.drums,stems.rest),mix=D.add(b,rest),g=.7/D.peak(mix);loop=Float32Array.from(mix,v=>v*g);
+ DV.forEach(([k,,,f])=>{rows[k]=D.lufs(thru(b,f))-D.lufs(thru(rest,f))});
+}
+function measureOwn(buf){const n=Math.min(buf.length,buf.sampleRate*20),s=Math.floor((buf.length-n)*.6),x=new Float64Array(n);for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let i=0;i<n;i++)x[i]+=d[s+i]/buf.numberOfChannels}const r=D.lufs(x);DV.forEach(([k,,,f])=>{rows[k]=D.lufs(thru(x,f))-r})}
+const n1=v=>(v<0?'−':'+')+Math.abs(v).toFixed(0);
+function show(){
+ $('dv').innerHTML=DV.map(([k,n,d])=>{const v=rows[k],bad=!own&&v<-18;return `<button data-d="${k}" aria-pressed="${k===mode}"><strong>${n}</strong><span>${d}</span><em class="${bad?'bad':''}">${own?(k==='full'?'0 dB':n1(v)+' dB'):v<-30?'Bass is gone':'Bass '+n1(v)+' dB'}</em></button>`}).join('');
+ $('cap').textContent=own?'The number is how much louder or quieter your track gets on each system, measured on up to 20 seconds of it.':'The number is how loud the bassline is compared with everything else. Red means it is nearly inaudible.';
+ const d=DV.find(x=>x[0]===mode);$('nt').textContent=d[5];$('nd').textContent=d[6];$('hv').textContent=harm?harm+'%':'None';
+ $('ht').textContent=`On the phone the bassline is now ${rows.phone<-30?'gone':Math.abs(rows.phone).toFixed(0)+' dB below everything else'}. On full range it is ${Math.abs(rows.full).toFixed(0)} dB ${rows.full<0?'below':'above'}.`;
+ $('hb').hidden=!!own;$('hb').style.display=own?'none':'grid';$('demo').hidden=!own;$('mo').setAttribute('aria-pressed',mono);$('qu').setAttribute('aria-pressed',quiet);
+}
+function route(){
+ if(!ctx||!src)return;chain.forEach(n=>n.disconnect());src.disconnect();const d=DV.find(x=>x[0]===mode);chain=[];let p=src;const add=n=>{p.connect(n);chain.push(n);p=n};
+ if(mono||d[4]){const m=ctx.createGain();m.channelCount=1;m.channelCountMode='explicit';m.channelInterpretation='speakers';add(m)}
+ d[3].forEach(([t,f,q,g])=>{const b=ctx.createBiquadFilter();b.type=t;b.frequency.value=f;if(t.includes('pass')||t==='peaking')b.Q.value=q;if(g)b.gain.value=g;add(b)});
+ const v=ctx.createGain();v.gain.value=(quiet?.05:.75)*(mode==='car'||mode==='club'?.6:mode==='phone'?1.2:1);add(v);const l=ctx.createDynamicsCompressor();l.threshold.value=-3;l.ratio.value=20;l.attack.value=.002;l.release.value=.1;add(l);p.connect(ctx.destination);
+}
+let t0=0;
+function start(){
+ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();let b=own;if(!b){b=ctx.createBuffer(1,loop.length,SR);b.copyToChannel(loop,0)}
+ if(!on)t0=ctx.currentTime;if(src){src.stop();src.disconnect()}src=ctx.createBufferSource();src.buffer=b;src.loop=true;route();src.start(0,own?(ctx.currentTime-t0+own.duration*.6)%own.duration:(ctx.currentTime-t0)%b.duration);on=true;ui()}
+function stop(){if(src){src.stop();src.disconnect();src=null}on=false;ui()}
+const ui=()=>{$('pl').textContent=on?'Stop':'Play';$('pl').setAttribute('aria-pressed',on)};
+$('pl').onclick=()=>on?stop():start();
+$('dv').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.d;show();document.querySelector(`#dv [data-d="${mode}"]`).focus();on?route():start()};
+$('mo').onclick=()=>{mono=!mono;show();route()};$('qu').onclick=()=>{quiet=!quiet;show();route()};
+$('ha').oninput=()=>{harm=+$('ha').value;$('hv').textContent=harm?harm+'%':'None';clearTimeout(timer);timer=setTimeout(()=>{build();show();if(on)start()},120)};
+$('fi').onchange=async()=>{const f=$('fi').files[0];if(!f)return;$('msg').textContent='Reading your file…';
+ try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();const b=await ctx.decodeAudioData(await f.arrayBuffer());if(on)stop();own=b;measureOwn(b);show();$('msg').textContent=`Playing ${f.name}, starting 60% of the way in. It stays on your computer.`;start()}
+ catch(e){$('msg').textContent='That file could not be read. Try a WAV, MP3 or M4A bounce.'}$('fi').value=''};
+$('demo').onclick=()=>{if(on)stop();own=null;build();show();$('msg').textContent='Demo loop loaded.'};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)stop()});
+build();show();
+}
+</script>
+</body>
+</html>

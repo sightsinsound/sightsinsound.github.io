@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bassline lab and Lead lab | Sights in Sound</title>
+<meta name="description" content="Hear and edit basslines and leads in twelve electronic genres, read why each pattern works, and download the MIDI.">
+<meta property="og:title" content="Bassline lab and Lead lab">
+<meta property="og:description" content="Hear and edit basslines and leads in twelve electronic genres, and read why each one works.">
+<meta property="og:url" content="https://sightsinsound.com/learn/labs/">
+<meta property="og:image" content="https://sightsinsound.com/assets/cover.png">
+<link rel="canonical" href="https://sightsinsound.com/learn/labs/">
+<link rel="icon" type="image/png" href="../../assets/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#121317;--pn:#1b1d23;--ln:#2c2f37;--ink:#ede9df;--mu:#a6a6ae;--b:#ff5f4a;--bd:#ff5f4a2e;--dk:#1a0d0b}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Syne,Inter,sans-serif;line-height:1.05;margin:0;font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;font-weight:700}
+p{margin:.4em 0}small{color:var(--mu)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(4vw,16px)}.in{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--pn);border:1px solid var(--ln);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;font-size:15px;font-weight:500}
+button:hover{border-color:var(--mu)}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+select,input[type=number]{background:var(--pn);border:1px solid var(--ln);border-radius:10px;min-height:44px;padding:0 10px;font-size:16px}
+input[type=range]{accent-color:var(--b);width:100%}
+.ttl{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.home{color:var(--dk);font-weight:600;font-size:15px;text-underline-offset:3px;justify-self:start}
+.labsw{display:flex;flex-wrap:wrap;gap:4px;background:#00000024;padding:4px;border-radius:12px}
+.labsw a{color:var(--dk);text-decoration:none;padding:0 14px;border-radius:9px;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
+.labsw a:hover{background:#ffffff33}.labsw a[aria-current=page]{background:var(--dk);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bassApp">
+
+<style>
+header{background:var(--b);color:var(--dk)}
+header .in{display:grid;gap:14px}
+header h1{font-size:clamp(34px,5vw,52px)}
+header p{max-width:62ch;font-size:17px;margin:0}
+#chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+#chips button{flex:none;background:#1a0d0b14;border-color:#1a0d0b40;color:var(--dk)}
+#chips button[aria-pressed=true]{background:var(--dk);color:var(--ink);border-color:var(--dk)}
+</style>
+<header class="band" style="padding-block:clamp(24px,3vw,40px)">
+ <div class="in">
+  <a class="home" href="../">All lessons</a>
+  <div class="ttl"><h1>Bassline lab</h1><nav class="labsw" aria-label="Lessons"><a href="#bassline" aria-current="page">Bass</a><a href="#lead">Lead</a><a href="../chords/">Chords</a><a href="../drums/">Drums</a><a href="../low-end/">Kick and bass</a><a href="../arrangement/">Arrange</a><a href="../mixing/">Mix</a><a href="../translation/">Translate</a></nav></div>
+  <p>Pick a genre, press play, and hear how the bass and kick share the low end. Every pattern explains why it works, so you always know where to start.</p>
+  <div id="chips" role="toolbar" aria-label="Genre"></div>
+ </div>
+</header>
+
+<style>
+#studio .in{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:1000px){#studio .in{grid-template-columns:minmax(0,1fr)}}
+.tr{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+.tr label{display:grid;gap:2px;font-size:13px;color:var(--mu)}
+#play{background:var(--b);color:var(--dk);border-color:var(--b);font-weight:600;min-width:96px}
+.sl{min-width:130px;flex:1}
+.sl span{display:flex;justify-content:space-between}
+#pats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#grid{display:grid;grid-template-columns:78px repeat(32,minmax(14px,1fr));min-width:560px;position:relative;user-select:none}
+.hd{font-size:12px;color:var(--mu);padding-left:2px}
+.lb{font-size:13px;padding-right:6px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ln);white-space:nowrap}
+.lb small{font-size:11px}
+.c{border-top:1px solid var(--ln);border-left:1px solid #ffffff08;cursor:pointer;background:var(--pn)}
+.c.bt{border-left-color:#ffffff22}.c.br{border-left:2px solid var(--mu)}
+.c.root{background:#23252c}
+.c:hover{background:#ffffff1a}
+.kc{background:#16171c}
+.kc.hit::after{content:"";display:block;width:12px;height:12px;border-radius:50%;background:var(--ink);margin:8px auto}
+.nt{background:var(--b);border-radius:4px;margin:2px 1px;cursor:pointer;position:relative;z-index:2}
+.nt.fa{box-shadow:inset 0 3px 0 #fff8}.nt.fg{opacity:.55}
+.nt.fs::before{content:"";position:absolute;left:-7px;top:50%;width:8px;height:2px;background:var(--b)}
+.nt.x{background:repeating-linear-gradient(135deg,var(--b) 0 5px,#c9402f 5px 9px)}
+#ph{background:#ede9df22;z-index:3;pointer-events:none;border-left:2px solid var(--ink)}
+.gt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:var(--mu)}
+.gt button{font-size:14px;min-height:40px}
+.mt{display:grid;gap:14px;margin-top:22px}
+.mt h3{font-size:17px}
+.bar{height:12px;background:var(--pn);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--b)}
+.fq{display:grid;gap:6px}
+.fr{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;align-items:center;font-size:13px}
+.ft{position:relative;height:20px;background:var(--pn);border-radius:4px}
+.ft i{position:absolute;top:3px;bottom:3px;border-radius:3px;background:var(--ink)}
+.ft i.b{background:var(--b)}.ft i.h{background:var(--b);opacity:.4}
+.ft span{position:absolute;top:2px;font-size:11px;color:var(--mu);white-space:nowrap}
+.ax{position:relative;height:16px;font-size:11px;color:var(--mu);margin-left:126px}.ax span{position:absolute;transform:translateX(-50%)}
+#card{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:clamp(18px,2.4vw,26px);display:grid;gap:16px}
+#card h2{font-size:clamp(28px,3vw,36px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+.meta span{border:1px solid var(--ln);border-radius:20px;padding:3px 10px}
+.meta .s{background:var(--b);color:var(--dk);border-color:var(--b);font-weight:600}
+.k h3{font-size:15px;font-family:Inter,sans-serif;font-weight:600;color:var(--mu);margin-bottom:2px}
+.start{background:var(--b);color:var(--dk);border-radius:12px;padding:14px 16px}
+.start h3{color:var(--dk)}
+details{border-top:1px solid var(--ln);padding-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.dl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#msg{font-size:13px;color:var(--mu)}
+.arr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 8px}
+.arr div{display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.2}
+.arr u{height:54px;display:flex;align-items:flex-end;text-decoration:none}
+.arr i{display:block;width:100%;background:var(--b);border-radius:4px}
+.arr i.z{background:var(--ln)}
+.arr span{color:var(--mu)}
+</style>
+<section id="studio" class="band">
+ <div class="in">
+  <div>
+   <div class="tr">
+    <button id="play" aria-pressed="false">Play</button>
+    <label>Tempo<input id="bpm" type="number" min="60" max="180" style="width:84px"></label>
+    <label>Key<select id="key"></select></label>
+    <label>Octave<select id="oct"><option value="-1">Low</option><option value="0">Mid</option><option value="1">High</option></select></label>
+    <label class="sl"><span>Swing <b id="swv"></b></span><input id="sw" type="range" min="50" max="66"></label>
+    <label class="sl"><span>Sidechain <b id="scv"></b></span><input id="sc" type="range" min="0" max="100"></label>
+   </div>
+   <div class="tr" style="margin-top:-4px">
+    <button id="tk" aria-pressed="true">Kick</button>
+    <button id="tb" aria-pressed="true">Bass</button>
+    <button id="th" aria-pressed="true">Hats and clap</button>
+    <button id="tt" aria-pressed="false">Tune kick to key</button>
+   </div>
+   <div id="pats" role="toolbar" aria-label="Pattern"></div>
+   <div class="scroll"><div id="grid"></div></div>
+   <div class="gt">
+    <span>Click a cell to add a note, a note to remove it. Length</span>
+    <select id="len" aria-label="New note length"><option value="1">1/16</option><option value="2">1/8</option><option value="4">1/4</option></select>
+    <button id="undo">Undo</button><button id="reset">Reset pattern</button>
+   </div>
+   <div class="gt" style="margin-top:4px">Striped notes sound on a kick step. Light top edge = accent, short tail = slide.</div>
+   <div class="mt">
+    <div><h3 id="colT"></h3><div class="bar" style="margin-top:6px"><i id="colB"></i></div><p id="colP" style="font-size:14px;color:var(--mu)"></p></div>
+    <div><h3>Where each part sits in the low end</h3>
+     <div class="fq" id="fq" style="margin-top:8px"></div>
+     <div class="ax" id="ax"></div>
+    </div>
+   </div>
+  </div>
+
+  <article id="card">
+   <div>
+    <h2 id="gN"></h2>
+    <div class="meta" id="gM" style="margin-top:10px"></div>
+   </div>
+   <div class="k"><h3>What makes it unique</h3><p id="gU"></p></div>
+   <div class="k"><h3>Why it works with the kick</h3><p id="gK"></p></div>
+   <div class="k"><h3 id="pN"></h3><p id="pW"></p></div>
+   <div class="k"><h3>Loop length and arrangement</h3><p id="gLe"></p><div class="arr" id="gAr" aria-label="How much bass plays in each section"></div><p id="gAt"></p></div>
+   <div class="start"><h3>Start here</h3><p id="gS"></p></div>
+   <details open><summary>Sound recipe in Ableton</summary><p id="gR"></p></details>
+   <details><summary>Note choice</summary><p id="gNo"></p></details>
+   <details><summary>Common mistake</summary><p id="gA"></p></details>
+   <details><summary>Listen to</summary><p id="gL"></p></details>
+   <div class="dl">
+    <button id="dlb" hidden>Download MIDI</button>
+    <button id="cpb">Copy note list</button>
+    <span id="msg" aria-live="polite"></span>
+   </div>
+  </article>
+ </div>
+</section>
+
+<style>
+#stuck{background:var(--ink);color:var(--bg)}
+#stuck .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center}
+@media(max-width:820px){#stuck .in{grid-template-columns:minmax(0,1fr)}}
+#stuck p{max-width:52ch}
+#roll{background:var(--bg);color:var(--ink);border-color:var(--bg);margin-top:12px}
+#idea{background:#fff;border-radius:16px;padding:22px;display:grid;gap:10px;border:1px solid #0002}
+#idea h3{font-size:24px}
+#idea ol{margin:0;padding-left:20px}
+.con{background:var(--b);color:var(--dk);border-radius:10px;padding:10px 14px;font-weight:500}
+</style>
+<section id="stuck" class="band">
+ <div class="in">
+  <div>
+   <h2>Stuck? Roll a starting point</h2>
+   <p>You get a genre, a rhythm, a key and one constraint. It loads into the grid above, so you can hear it before you open Ableton. The constraint is what stops the blank-page problem: a rule narrows your choices.</p>
+   <button id="roll">Give me a starting point</button>
+  </div>
+  <div id="idea"><h3 id="iT"></h3><div id="iM" class="meta" style="color:#555"></div><div class="con" id="iC"></div><ol id="iS"></ol></div>
+ </div>
+</section>
+
+<style>
+.five{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:22px}
+.five article{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:18px;display:grid;gap:8px;align-content:start}
+.five b{color:var(--b);font-family:Syne,sans-serif;font-size:22px}
+.mini{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px}
+.mini i{height:12px;border-radius:2px;background:#ffffff0d}
+.mini i.k{background:var(--ink);border-radius:50%;width:10px;height:10px;margin:1px auto}
+.mini i.n{background:var(--b)}
+.five button{justify-self:start;font-size:14px;min-height:40px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 28px;margin-top:26px;padding:0;list-style:none}
+.rules li{border-top:1px solid var(--ln);padding-top:10px}
+.rules strong{display:block}
+</style>
+<section id="share" class="band">
+ <div class="in">
+  <h2>Five ways a bassline makes room for the kick</h2>
+  <p style="max-width:70ch;margin-top:10px">The kick's fundamental sits around 45–65 Hz and its punch around 80–120 Hz. Most bass fundamentals live between 40 and 120 Hz. Two things in the same band at the same moment add up to mud and a jumping limiter, so at every 16th one of them has to give way. Every genre in this app chooses one or two of these strategies, and that choice is most of what makes it sound like itself.</p>
+  <div class="five" id="five"></div>
+  <ul class="rules">
+   <li><strong>Mono below about 120 Hz.</strong> Stereo sub cancels on club systems. Put Utility with Bass Mono on the bass and kick bus.</li>
+   <li><strong>The kick's length decides the bass's start.</strong> A kick with a long tail at 124 BPM can still be ringing on the next 16th. Shorten the kick or start the bass later.</li>
+   <li><strong>Note length is groove.</strong> The same notes at 1/16 sound like tech house, at 1/8 like deep house, held for a beat like downtempo. Change the gate before you change the notes.</li>
+   <li><strong>Root first, then colour.</strong> The root anchors the chord. The fifth adds power without changing the harmony. The flat seventh and octave add motion.</li>
+   <li><strong>Let the kick peak a little higher.</strong> As a starting point, the kick should peak 2–4 dB above the bass on the master meter. The bass carries the energy; the kick marks time.</li>
+   <li><strong>Check on small speakers.</strong> Phones can't play 50 Hz. Saturation adds harmonics at 100–400 Hz so the line still reads when the sub disappears.</li>
+  </ul>
+ </div>
+</section>
+
+<style>
+#steps{background:var(--pn)}
+#steps ol{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 28px;counter-reset:s}
+#steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px}
+#steps li::before{content:counter(s);grid-row:span 2;font:800 34px/1 Syne,sans-serif;color:var(--b)}
+#steps li strong{font-size:17px}
+#steps li span{color:var(--mu);font-size:15px}
+</style>
+<section id="steps" class="band">
+ <div class="in">
+  <h2>Where to start: six decisions, in order</h2>
+  <ol>
+   <li><strong>Tempo and kick pattern</strong><span>These define the genre before a single note. Four-on-the-floor, 2-step or broken? Load the genre's preset above.</span></li>
+   <li><strong>Who owns the sub</strong><span>Either the kick owns 40–60 Hz and the bass lives above it, or the bass owns it and the kick is short and punchy. Decide now.</span></li>
+   <li><strong>Rhythm archetype</strong><span>Offbeat, roll, gallop, syncopated, sustained, gap-filler or polyrhythm. Pick one from the list below and program it on one note.</span></li>
+   <li><strong>Notes</strong><span>Play the root of each chord. Then swap one note per bar for the fifth, flat seventh or octave. Stop there for now.</span></li>
+   <li><strong>Length and sound</strong><span>Shorten notes until the kick punches through. Then shape the filter envelope: short decay for plucks, long for warmth.</span></li>
+   <li><strong>Groove and movement</strong><span>Swing, accents, a 2–10 ms nudge, sidechain to taste, and slow cutoff automation across 16–32 bars.</span></li>
+  </ol>
+ </div>
+</section>
+
+<style>
+#arch .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin-top:22px}
+#arch button{display:grid;gap:8px;text-align:left;padding:16px;min-height:auto;border-radius:14px;align-content:start}
+#arch button strong{font-size:17px}
+#arch button span{font-size:14px;color:var(--mu);font-weight:400}
+#arch button em{font-style:normal;font-size:13px;color:var(--b)}
+footer{border-top:1px solid var(--ln);color:var(--mu);font-size:13px}
+</style>
+<section id="arch" class="band">
+ <div class="in">
+  <h2>Rhythm archetypes: the shapes behind every genre</h2>
+  <p style="max-width:70ch;margin-top:10px">Most basslines are one of these rhythms with different notes and a different sound. Learn the shapes and you can write in any genre. Tap one to load it into the grid. Each preview shows one bar: white dots are kicks, coral cells are bass.</p>
+  <div class="grid" id="archG"></div>
+ </div>
+</section>
+<footer class="band" style="padding-block:24px"><div class="in">Patterns and recipes are teaching examples written for this page, not transcriptions of specific records. The built-in synth is a simple sketch of each sound; rebuild it with the Ableton recipe for the real thing.</div></footer>
+</div>
+<div id="leadApp" hidden>
+<style>
+#leadApp{--b:#4cc9f0;--dk:#05171e}
+#leadApp .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+#leadApp .chips button{flex:none;background:#05171e14;border-color:#05171e40;color:var(--dk)}
+#leadApp .chips button[aria-pressed=true]{background:var(--dk);color:var(--ink);border-color:var(--dk)}
+.Lstudio .in{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:1000px){.Lstudio .in{grid-template-columns:minmax(0,1fr)}}
+#Lplay{background:var(--b);color:var(--dk);border-color:var(--b);font-weight:600;min-width:96px}
+#Lpats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#Lgrid{display:grid;grid-template-columns:58px repeat(64,minmax(9px,1fr));min-width:660px;position:relative;user-select:none}
+#Lgrid .c.ct{background:#4cc9f01f}
+#Lgrid .c.ct.root{background:#4cc9f033}
+#Lgrid .nt.tn{background:var(--bg);box-shadow:inset 0 0 0 2px var(--b)}
+#Lgrid .hd{white-space:nowrap}
+.chd{border-top:1px solid var(--ln);border-left:2px solid var(--mu);background:#16171c;font-size:13px;padding:3px 8px;white-space:nowrap;overflow:hidden;color:var(--mu)}
+.chd b{color:var(--ink);font-weight:600;margin-right:4px}
+#Lph{background:#ede9df22;z-index:3;pointer-events:none;border-left:2px solid var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tools button{font-size:14px;min-height:40px}
+.shape{display:flex;gap:8px;margin-top:6px}
+.shape b{font:800 28px/1 Syne,sans-serif;background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:8px 0;width:58px;text-align:center}
+.shape b.r{color:var(--mu)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+#Lcard{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:clamp(18px,2.4vw,26px);display:grid;gap:16px}
+#Lcard h2{font-size:clamp(28px,3vw,36px)}
+.snd{display:inline-block;border:1px solid var(--b);color:var(--b);border-radius:20px;padding:1px 10px;font-size:13px;margin-left:6px;font-family:Inter,sans-serif;font-weight:600}
+.Lstuck{background:var(--ink);color:var(--bg)}
+.Lstuck .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center}
+@media(max-width:820px){.Lstuck .in{grid-template-columns:minmax(0,1fr)}}
+.Lstuck p{max-width:52ch}
+#Lroll{background:var(--bg);color:var(--ink);border-color:var(--bg);margin-top:12px}
+.idea{background:#fff;border-radius:16px;padding:22px;display:grid;gap:10px;border:1px solid #0002}
+.idea h3{font-size:24px}.idea ol{margin:0;padding-left:20px}
+.idea .con{background:var(--b);color:var(--dk);border-radius:10px;padding:10px 14px;font-weight:500}
+.ltypes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:22px}
+.ltypes button{display:grid;gap:8px;text-align:left;padding:16px;min-height:auto;border-radius:14px;align-content:start}
+.ltypes strong{font-size:17px}.ltypes span{font-size:14px;color:var(--mu);font-weight:400}.ltypes em{font-style:normal;font-size:13px;color:var(--b)}
+.mroll{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));grid-template-rows:repeat(15,3px);background:#ffffff08;border-radius:4px;padding:3px 0}
+.mroll i{background:var(--b);border-radius:1px}
+.roles{display:grid;gap:10px;margin-top:22px}
+.roles .fr{grid-template-columns:150px minmax(0,1fr)}
+.roles .ft{height:34px}.roles .ft i{top:5px;bottom:5px}
+.roles .ft span{top:9px;font-size:13px;color:var(--ink)}
+.roles .ax{margin-left:158px}
+.rnote{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 28px;margin-top:22px}
+.rnote p{border-top:1px solid var(--ln);padding-top:10px;margin:0}
+#Lsteps{background:var(--pn)}
+#Lsteps ol{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 28px;counter-reset:s}
+#Lsteps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px}
+#Lsteps li::before{content:counter(s);grid-row:span 2;font:800 34px/1 Syne,sans-serif;color:var(--b)}
+#Lsteps li strong{font-size:17px}#Lsteps li span{color:var(--mu);font-size:15px}
+</style>
+<header class="band" style="padding-block:clamp(24px,3vw,40px)">
+ <div class="in">
+  <a class="home" href="../">All lessons</a>
+  <div class="ttl"><h1>Lead lab</h1><nav class="labsw" aria-label="Lessons"><a href="#bassline">Bass</a><a href="#lead" aria-current="page">Lead</a><a href="../chords/">Chords</a><a href="../drums/">Drums</a><a href="../low-end/">Kick and bass</a><a href="../arrangement/">Arrange</a><a href="../mixing/">Mix</a><a href="../translation/">Translate</a></nav></div>
+  <p>Pick a genre, press play and hear a lead over its chords, bass and drums. Solid notes belong to the chord underneath; outlined notes are colour. Every pattern explains how it was written, so you always know where to start.</p>
+  <div class="chips" id="Lchips" role="toolbar" aria-label="Genre"></div>
+ </div>
+</header>
+
+<section class="band Lstudio" id="Lstudio">
+ <div class="in">
+  <div>
+   <div class="tr">
+    <button id="Lplay" aria-pressed="false">Play</button>
+    <label>Tempo<input id="Lbpm" type="number" min="60" max="180" style="width:84px"></label>
+    <label>Key<select id="Lkey"></select></label>
+    <label>Scale<select id="Lmode"></select></label>
+    <label>Octave<select id="Loct"><option value="-1">Low</option><option value="0">Mid</option><option value="1">High</option></select></label>
+    <label class="sl"><span>Swing <b id="Lswv"></b></span><input id="Lsw" type="range" min="50" max="66"></label>
+    <label class="sl"><span>Delay and reverb <b id="Lfxv"></b></span><input id="Lfx" type="range" min="0" max="100"></label>
+   </div>
+   <div class="tr" style="margin-top:-4px">
+    <button id="Ltl" aria-pressed="true">Lead</button>
+    <button id="Ltc" aria-pressed="true">Chords</button>
+    <button id="Ltb" aria-pressed="true">Bass</button>
+    <button id="Ltd" aria-pressed="true">Drums</button>
+   </div>
+   <div id="Lpats" role="toolbar" aria-label="Pattern"></div>
+   <div class="scroll"><div id="Lgrid"></div></div>
+   <div class="gt">
+    <span>Click a cell to add a note, a note to remove it. Length</span>
+    <select id="Llen" aria-label="New note length"><option value="1">1/16</option><option value="2">1/8</option><option value="4">1/4</option><option value="8">1/2</option></select>
+    <button id="Lundo">Undo</button><button id="Lreset">Reset pattern</button>
+   </div>
+   <div class="gt" style="margin-top:4px">Shaded rows are the notes of each bar's chord. Solid notes are chord tones, outlined notes are tensions. Light top edge = accent, short tail = slide.</div>
+   <div class="mt">
+    <div><h3>Try one change and listen</h3>
+     <p style="font-size:14px;color:var(--mu)">Each button changes the lead in one way, so you can hear what that decision does. Undo puts it back.</p>
+     <div class="tools" id="Ltools"></div>
+    </div>
+    <div class="duo">
+     <div><h3 id="LctT"></h3><div class="bar" style="margin-top:6px"><i id="LctB"></i></div><p id="LctP" style="font-size:14px;color:var(--mu)"></p></div>
+     <div><h3>Phrase shape</h3><div class="shape" id="Lshape"></div><p id="LshP" style="font-size:14px;color:var(--mu)"></p></div>
+    </div>
+    <div><h3 id="LrgT"></h3><p id="LrgP" style="font-size:14px;color:var(--mu)"></p></div>
+    <div><h3>Where each part sits</h3>
+     <div class="fq" id="Lfq" style="margin-top:8px"></div>
+     <div class="ax" id="Lax"></div>
+    </div>
+   </div>
+  </div>
+
+  <article id="Lcard">
+   <div><h2 id="LgN"></h2><div class="meta" id="LgM" style="margin-top:10px"></div></div>
+   <div class="k"><h3>What the lead does here</h3><p id="LgU"></p></div>
+   <div class="k"><h3>Lead sounds you'll hear</h3><p id="LgT"></p></div>
+   <div class="k"><h3>How they're written</h3><p id="LgW"></p></div>
+   <div class="k"><h3>How it fits with the bass and chords</h3><p id="LgF"></p></div>
+   <div class="k"><h3 id="LpN"></h3><p id="LpW"></p></div>
+   <div class="k"><h3>Phrase length and arrangement</h3><p id="LgLe"></p><div class="arr" id="LgAr" aria-label="How much lead plays in each section"></div><p id="LgAt"></p></div>
+   <div class="start"><h3>Start here</h3><p id="LgS"></p></div>
+   <details open><summary>Sound recipe in Ableton</summary><p id="LgR"></p></details>
+   <details><summary>Note choice</summary><p id="LgNo"></p></details>
+   <details><summary>Common mistake</summary><p id="LgA"></p></details>
+   <details><summary>Listen to</summary><p id="LgL"></p></details>
+   <div class="dl">
+    <button id="Ldlb" hidden>Download MIDI</button>
+    <button id="Lcpb">Copy note list</button>
+    <span id="Lmsg" aria-live="polite" style="font-size:13px;color:var(--mu)"></span>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="band Lstuck">
+ <div class="in">
+  <div>
+   <h2>Stuck? Roll a starting point</h2>
+   <p>You get a genre, a lead sound, a key and one writing rule. It loads into the grid above with its chords, so you can hear it before you open Ableton. The rule is the useful part: it narrows your choices so the first idea comes faster.</p>
+   <button id="Lroll">Give me a starting point</button>
+  </div>
+  <div class="idea"><h3 id="LiT"></h3><div id="LiM" class="meta" style="color:#555"></div><div class="con" id="LiC"></div><ol id="LiS"></ol></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>Twelve lead sounds and where they live</h2>
+  <p style="max-width:70ch;margin-top:10px">Most leads in these genres are one of these sounds. The sound decides a lot about the writing: a pluck wants rhythm and delay, a mono lead wants long notes and glides, a stab wants one chord shape moved around. Tap one to load an example. Each preview shows the first two bars.</p>
+  <div class="ltypes" id="Ltypes"></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--pn)">
+ <div class="in">
+  <h2>How a good lead is written</h2>
+  <ul class="rules">
+   <li><strong>Rhythm makes the hook.</strong> Program the rhythm on one note first. If it grooves on one note it will work with pitches; if it doesn't, no melody will save it. Try "One note only" above to hear this.</li>
+   <li><strong>Chord tones on the beat, colour in between.</strong> Land on the root, third, fifth or seventh of the current chord on strong beats. Put the 9th, 4th and 6th on weak 16ths, where they create tension that resolves.</li>
+   <li><strong>Repeat, then change one thing.</strong> A A′ A B is the classic shape: state the idea, repeat it with a new ending, state it again, then answer it. Listeners remember what repeats.</li>
+   <li><strong>Leave holes.</strong> A lead that never stops has nothing to answer. Gaps let the vocal, the bass hook or the delay speak.</li>
+   <li><strong>One peak note.</strong> Save the highest note for one moment, usually in bar 3 of a 4-bar phrase. Reaching it every bar flattens the phrase.</li>
+   <li><strong>Stay out of the bass's rhythm.</strong> If the bass rolls in 16ths, the lead plays longer notes. If the bass is sparse, the lead can be busy. Two busy parts fight.</li>
+   <li><strong>Mostly steps, a few leaps.</strong> Move to the next scale note most of the time, and use one leap (a fifth or an octave) as the moment people notice.</li>
+   <li><strong>Delay is part of the melody.</strong> A 3/16 (dotted 8th) delay turns a sparse pluck into a running line. Write fewer notes when the delay is doing work.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>Lead, stab, arp, pad: who does what</h2>
+  <p style="max-width:72ch;margin-top:10px">These parts overlap in frequency, so what separates them is register, rhythm and job. The bars show where each one's energy usually sits. Pads are covered here only as the backdrop a lead sits on; the chords you hear in the lab above are a simple pad.</p>
+  <div class="roles" id="Lroles"></div>
+  <div class="ax" id="Lrax" style="margin-left:158px"></div>
+  <div class="rnote">
+   <p><strong>Lead vs pad.</strong> The lead carries the melody with clear attacks; the pad holds the chords with slow attacks and long releases. Make the pad darker (low-pass at 2–4 kHz), wider and quieter so the lead sits in front.</p>
+   <p><strong>Stab vs arp.</strong> Both play the harmony rhythmically. A stab hits the whole chord at once; an arp spreads it out note by note. Use one or the other as the main rhythmic part, rarely both at full level.</p>
+   <p><strong>Lead vs vocal.</strong> They share 1–4 kHz. Give them turns: the lead answers between vocal lines, or drops out under them, or moves an octave away.</p>
+  </div>
+ </div>
+</section>
+
+<section id="Lsteps" class="band">
+ <div class="in">
+  <h2>Where to start: six decisions, in order</h2>
+  <ol>
+   <li><strong>Chords and scale</strong><span>Write four chords first, one per bar. Minor for most of these genres, Dorian for deep house, major for nu disco. The chords decide which notes will sound right.</span></li>
+   <li><strong>The lead's job</strong><span>Hook, stab, arp or texture? The genre card above tells you what is normal. Pick one job for this part.</span></li>
+   <li><strong>Rhythm on one note</strong><span>Program a 1- or 2-bar rhythm on the root. Make it groove with the drums and leave room for the bass.</span></li>
+   <li><strong>Pitches</strong><span>On each strong beat, choose a note from the current chord. Connect them with scale steps on the weak 16ths.</span></li>
+   <li><strong>Phrase</strong><span>Copy the 2 bars, change the ending (A A′), then decide whether bars 3–4 repeat or answer. Put the highest note once, near the end.</span></li>
+   <li><strong>Sound and space</strong><span>Pick the sound, then add delay and reverb, then make room: high-pass it, keep it out of the vocal's way, sidechain lightly to the kick.</span></li>
+  </ol>
+ </div>
+</section>
+<footer class="band" style="padding-block:24px"><div class="in">Patterns, chords and recipes are teaching examples written for this page, not transcriptions of specific records. The built-in synth is a simple sketch of each sound; rebuild it with the Ableton recipe for the real thing.</div></footer>
+</div>
+
+<script>
+{
+const NAMES=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+const IV=['1','b2','2','b3','3','4','b5','5','b6','6','b7','7'];
+const MODES={minor:['Minor',[0,2,3,5,7,8,10]],dorian:['Dorian',[0,2,3,5,7,9,10]],major:['Major',[0,2,4,5,7,9,11]],phrygian:['Phrygian',[0,1,3,5,7,8,10]]};
+const ROWS=[11,10,9,8,7,6,5,4,3,2,1,0,-1,-2,-3];
+const md=(x,m)=>((x%m)+m)%m;
+const nr=r=>{r=md(r,7);return r>=4?r-7:r};
+const B=(...bars)=>bars.flatMap((b,i)=>b.map(n=>[n[0]+16*i,...n.slice(1)]));
+const per=(prog,f)=>prog.flatMap((r,i)=>f(nr(r),i).map(n=>[n[0]+16*i,...n.slice(1)]));
+const K=[0,4,8,12];
+
+const S={
+ pluck:{w:'sawtooth',n:2,det:10,cut:500,env:4200,res:4,a:.002,d:.17,s:0,r:.15,dly:.4,rev:.3},
+ supersaw:{w:'sawtooth',n:5,det:26,cut:3800,env:1500,res:1,a:.012,d:.5,s:.75,r:.35,dly:.2,rev:.45},
+ mono:{w:'sawtooth',n:2,det:7,cut:1200,env:2600,res:5,a:.006,d:.35,s:.6,r:.12,gl:.08,vib:.25,dly:.22,rev:.25},
+ stab:{w:'sawtooth',n:1,det:0,cut:900,env:2400,res:3,a:.002,d:.16,s:.04,r:.1,stab:[0,3,7,10],dly:.3,rev:.25},
+ organ:{w:'square',n:1,cut:2600,env:600,res:.7,a:.002,d:.12,s:.55,r:.05,stab:[0,3,7,10],organ:1,dly:.12,rev:.15},
+ vox:{w:'sawtooth',n:1,form:1,a:.006,d:.14,s:.5,r:.06,dly:.3,rev:.3},
+ bell:{fm:3.5,fmi:2.2,a:.001,d:.45,s:0,r:.35,dly:.22,rev:.3},
+ keys:{fm:1,fmi:1.3,a:.002,d:.9,s:.12,r:.3,dly:.15,rev:.3},
+ acid:{w:'sawtooth',n:1,cut:420,env:3600,res:15,a:.002,d:.15,s:.1,r:.04,gl:.07,dly:.15,rev:.08,drv:.55},
+ sine:{w:'sine',n:1,cut:5000,env:0,res:.7,a:.05,d:.3,s:.8,r:.25,gl:.1,vib:.3,breath:1,dly:.3,rev:.45},
+ blip:{fm:2,fmi:3,a:.001,d:.06,s:0,r:.05,dly:.2,rev:.06}
+};
+const SN={pluck:'Pluck',supersaw:'Supersaw',mono:'Mono saw lead',stab:'Chord stab',organ:'Organ stab',vox:'Vocal chop',bell:'Mallet',keys:'Electric piano',acid:'303 acid',sine:'Sine flute',blip:'FM blip'};
+
+const G=[
+{id:'deep',name:'Deep house',bpm:122,range:'118–124',swing:56,mode:'dorian',prog:[0,3,0,3],ext:1,role:'Stabs and keys',
+ty:`Minor 7th and 9th chord stabs (the "chord memory" sound), Rhodes and organ licks, soulful vocal snippets, soft plucks.`,
+u:`Deep house rarely has a big synth lead. The melodic interest comes from chord stabs, jazzy keys and the vocal. The "lead" is usually a short stab rhythm or a 2-bar keys phrase that answers the singer.`,
+wr:`Rhythm first, in short phrases. Stabs play one chord shape moved around in parallel. Keys lines use Dorian or the minor pentatonic, start on an offbeat, and leave a whole bar of space to answer. Swing them like the drums.`,
+fit:`The bass plays roots below 150 Hz and the stab sits around 300 Hz–2 kHz, so they never fight. Keep stabs short so the bass and kick breathe, and low-pass the keys a little so the vocal owns 2–4 kHz.`,
+r:`Stab: Analog or Drift, two saws slightly detuned, low-pass around 1 kHz with a short filter envelope (decay 150–250 ms) and no sustain. Play a minor 9 shape (root, b3, 5, b7, 9) and move it in parallel; the Chord MIDI effect does this for you. Keys: Electric (Rhodes) with a touch of Chorus-Ensemble and Auto Pan. Send both to Echo at 3/16 and a medium Hybrid Reverb.`,
+no:`Dorian is the deep house sound: minor, but with a bright 6th. Chord tones and the 9th on the beat; the 4th and 6th as passing notes.`,
+a:`Stabs that are too long. A stab that rings into the next one blurs the swing. Shorten the decay until each hit is a separate event.`,
+l:`Kerri Chandler, Larry Heard (Mr. Fingers), Moodymann, Session Victim.`,
+s:`Load a minor 9 chord shape. Play it on the & of beat one and the a of beat two, then move the whole shape up a fourth for bars 3 and 4.`,
+pats:[
+{name:'Minor 9 stab',sy:'stab',ov:{stab:[0,3,7,10,14]},pad:0,
+n:B([[2,0,2],[7,0,1],[10,0,2]],[[2,0,2],[7,0,1],[10,0,1],[13,-1,1],[14,0,2]],[[2,3,2],[7,3,1],[10,3,2]],[[2,3,2],[7,3,1],[11,2,1],[14,3,2]]),
+w:`One minor 9 shape, moved in parallel instead of following the key. That is the "chord memory" trick from Chicago and Detroit house: the shape stays the same, so the harmony slides in and out of the key and sounds jazzy for free. The hits fall on the & and a, never on the kick, and bar 2 adds a quick grace stab to answer bar 1. The pad is off because the stab is the harmony.`},
+{name:'Keys answer',sy:'keys',
+n:B([[2,4,2],[4,6,2],[7,7,3],[12,6,2]],[[0,5,2],[3,4,3],[8,2,4]],[[2,4,2],[4,6,2],[7,7,3],[12,9,2]],[[0,7,2],[2,5,2],[6,4,2],[10,2,6]]),
+w:`A Rhodes-style call and response. Bars 1 and 3 ask the same rising question (5th, b7, octave), and bars 2 and 4 answer by falling. Over the IV chord, the line lands on Dorian's bright 6th, which is the note that makes deep house sound warm rather than dark. The last note is held to leave room before the phrase starts again.`}]},
+
+{id:'deeptech',name:'Deep tech',bpm:124,range:'122–126',swing:55,mode:'minor',prog:[0,0,5,5],ext:1,role:'Short hook or vocal chop',
+ty:`Chopped vocal syllables, dubby one-chord stabs, short detuned plucks and delay throws.`,
+u:`The hook is tiny: two or three chopped syllables, or one stab drowned in delay. It repeats for minutes and stays interesting through filter, delay and how it sits against the rolling bass.`,
+wr:`Use one to three pitches and a syncopated rhythm on the e and a of the beat. Make bar 2 answer bar 1 by changing only its last note. When the chord changes, keep the same notes: they take on a new colour over the new chord.`,
+fit:`The bass carries the groove in the low mids, so the hook sits higher (500 Hz–3 kHz) and plays in the bass's gaps. High-pass the lead at 200–300 Hz and let delay fill the space instead of more notes.`,
+r:`Vocal chop: Simpler in Slice mode on a vocal phrase, Warp off, short fades, then Auto Filter in band-pass. Pitch the slices to the key. Stab: Analog with one saw and one square, low-pass at 800 Hz, envelope decay 120 ms. Echo at 3/16 with 40–60% feedback, filtered inside the delay. Automate the send for throws.`,
+no:`Root, flat third and flat seventh. Stay inside a fifth.`,
+a:`Writing a full melody. The genre is hypnotic; a busy lead turns it into melodic house.`,
+l:`Hot Since 82, Darius Syrossian, Steve Lawler, East End Dubs.`,
+s:`Chop one vocal syllable. Play it three times in bar 1 on off-grid 16ths, then copy the bar and change only the last hit.`,
+pats:[
+{name:'Vocal chop hook',sy:'vox',
+n:B([[3,0,1],[6,0,1],[10,2,2]],[[3,0,1],[6,0,1],[11,-1,1],[14,0,1,'g']],[[3,0,1],[6,0,1],[10,2,2]],[[3,0,1],[6,2,1],[8,4,2],[13,2,2]]),
+w:`Three syllables on the a of beat one, the & of beat two and the & of beat three, so none land on a kick. Bar 3 is an exact copy of bar 1, but the chord underneath has moved to VI, so the same notes sound brighter. That is how deep tech gets variation without writing new material.`},
+{name:'Dub stab',sy:'stab',ov:{stab:[0,3,7],dly:.6,rev:.4,cut:700},pad:0,
+n:B([[6,0,1]],[[6,0,1],[14,0,1,'g']],[[6,0,1]],[[6,0,1],[11,-1,1],[14,0,1,'g']]),
+w:`One minor stab per bar on the & of beat two, with a quiet ghost hit at the end of bars 2 and 4. The 3/16 delay repeats each stab off the grid, so you hear a syncopated rhythm that was never programmed. Turn "Delay and reverb" down to zero to hear how little is actually there.`}]},
+
+{id:'tech',name:'Tech house',bpm:126,range:'124–128',swing:58,mode:'minor',prog:[0,0,0,0],role:'Vocal hook or stab riff',
+ty:`Pitched vocal chops, rave organ and piano stabs, M1-style organ chords, one-shot synth stabs.`,
+u:`In tech house the bassline is usually the main hook, so the lead is a short call: a vocal phrase, an organ stab riff or one repeated chop. It is there to be remembered, not to carry harmony.`,
+wr:`One-bar riffs on syncopated 16ths, often the 3-3-2 rhythm (steps 1, 4 and 7). Keep one chord shape and change only the last hit of bar 2 or 4. Leave space where the bass hook speaks.`,
+fit:`Play the riff where the bass isn't. If the bass bounces on the & and a, put the stabs on the downbeat and the e. High-pass the riff around 250 Hz and sidechain it lightly to the kick so the groove stays tight.`,
+r:`Organ: Operator with all four operators as carriers (algorithm 11), sine plus a little square, fast attack, short release, or an M1 organ sample in Simpler. Stab: Drift saw with a short filter envelope. Vocal: Simpler with Warp in Complex Pro, pitched to the key. OTT lightly, Echo in ping-pong, short room reverb.`,
+no:`Root and flat seventh, with a minor third or fifth as the hook note.`,
+a:`A lead that fights the bass rhythm. Mute the bass, write the riff, then unmute it and delete any hit that lands on a bass note.`,
+l:`Fisher, Chris Lake, Michael Bibi, Mau P.`,
+s:`Program a minor 7 organ stab on steps 1, 4, 7 and 11 of a bar. Copy it three times, then change the last hit of bar 4.`,
+pats:[
+{name:'Rave organ riff',sy:'organ',pad:0,
+n:B([[0,0,1],[3,0,1],[6,0,1],[10,0,1],[12,0,1]],[[0,0,1],[3,0,1],[6,0,1],[10,-1,1],[13,0,1]],[[0,0,1],[3,0,1],[6,0,1],[10,0,1],[12,0,1]],[[0,0,1],[3,0,1],[6,2,1],[8,2,1],[11,1,1],[14,0,2]]),
+w:`A 3-3-2 rhythm (steps 1, 4, 7) plus two extra hits, all one 16th long so the organ clicks like percussion. Bar 2 drops one hit down a step, bar 4 lifts the shape and walks back home. The bass is on the offbeats, so the riff and bass interlock instead of overlapping.`},
+{name:'Vocal chop call',sy:'vox',
+n:B([[2,4,1],[3,4,1],[6,2,2],[11,0,1]],[[2,4,1],[3,4,1],[6,2,1],[8,0,1],[10,-1,2]],[[2,4,1],[3,4,1],[6,2,2],[11,0,1]],[[2,7,1],[3,6,1],[6,4,2],[10,2,1],[12,0,2]]),
+w:`A falling three-note chop (5th, b3, root), the shape of a sung phrase. Bars 1 to 3 repeat with a small change in bar 2; bar 4 starts an octave higher for the payoff. This A A′ A B shape is the most common hook structure in club music.`}]},
+
+{id:'melodic',name:'Melodic house & techno',bpm:122,range:'120–126',swing:50,mode:'minor',prog:[0,5,2,6],role:'Emotional hook',
+ty:`Arpeggiated plucks, big detuned mono saw leads, bell and FM arps, long delay-washed lines.`,
+u:`Melodic house and techno is built around the lead. An arp provides motion and a slow, singing lead (often a mono saw with glide) carries the emotion over a minor progression. The breakdown usually exists to show off the lead.`,
+wr:`Write the chords first. Arps cycle the chord tones in a fixed 16th rhythm and follow each chord change. The lead uses long notes on chord tones, glides between them, and a 2-bar idea that repeats with a different ending. Keep it within an octave and a half.`,
+fit:`The rolling bass owns everything below 200 Hz, the arp sits in the middle (400 Hz–2 kHz) and the lead goes an octave above the arp. Keep the arp a little lower in level than the lead, and give the lead its own space with a slightly longer delay.`,
+r:`Arp: Wavetable or Drift, saw, low-pass with a high envelope amount, decay 150–250 ms, no sustain, then the Arpeggiator (Up or Up & Down, 1/16). Lead: Analog or a Diva-style mono saw, two oscillators detuned 5–10 cents, glide 60–100 ms, vibrato LFO fading in. Echo at 3/16, Hybrid Reverb 3–5 s, Utility to keep below 150 Hz mono.`,
+no:`Natural minor. Chord tones on strong beats; the 9th and 11th as passing colour. The most emotional move is the 9th resolving down to the root.`,
+a:`Using every scale note equally. Strong melodies lean on three or four notes and use the rest to connect them.`,
+l:`Tale Of Us, Anyma, Adriatique, Innellea, Massano.`,
+s:`Write i–VI–III–VII, one chord per bar. Arpeggiate each chord upward in 16ths, then write a slow lead that starts on the fifth and glides to the octave.`,
+pats:[
+{name:'Arp pluck',sy:'pluck',
+n:per([0,5,2,6],r=>[0,2,4,7,2,4,7,9,0,2,4,7,2,4,7,4].map((x,i)=>[i,r+x,1,i%4===0?'a':''])),
+w:`Each bar cycles the current chord's root, third, fifth and octave in 16ths, with the 9th as a sparkle at the top. The rhythm never changes; only the chord does. That is why arps are the fastest way to motion: you are writing harmony, and the pattern makes it melodic. Accents on each beat make it pulse with the kick.`},
+{name:'Mono saw hook',sy:'mono',
+n:B([[0,4,6],[6,2,2,'s'],[8,4,6],[14,6,2]],[[0,7,4],[4,5,2],[6,4,2,'s'],[8,2,8]],[[0,4,6],[6,6,2,'s'],[8,7,4],[12,6,4]],[[0,6,4],[4,5,4,'s'],[8,4,4],[12,3,4]]),
+w:`Long notes on chord tones with glides between them. The phrase is A B A′ C: bar 3 begins like bar 1 but climbs to the octave, the high point, and bar 4 steps down to lead back to the start. Almost every note longer than an 8th is a chord tone, which is why it sounds inevitable.`}]},
+
+{id:'prog',name:'Progressive house',bpm:123,range:'120–126',swing:50,mode:'minor',prog:[0,3,5,6],role:'Evolving pluck, peak lead',
+ty:`Delay plucks, piano or bell motifs, supersaw leads for the peak, wide pads underneath.`,
+u:`Progressive house uses a motif that grows. A short pluck pattern runs through the track, becomes clearer in the breakdown and is restated by a wide supersaw at the peak. Patience is the point.`,
+wr:`Write a 3-3-2 pluck motif on chord tones and let the dotted-8th delay complete it. For the peak lead, use mostly quarter and half notes that move by step, with one leap to the high point in bar 3.`,
+fit:`The pluck sits in the middle of the mix, the bass gallops below it and the supersaw goes above everything. High-pass the supersaw at 200–300 Hz; its width comes from detune, not low end.`,
+r:`Pluck: Wavetable saw into a low-pass, filter envelope decay 200 ms, Echo at 3/16 in ping-pong with 40% feedback. Supersaw: Wavetable with 7 unison voices (Classic mode, 25–35%), two oscillators, low-pass at 4–6 kHz, attack 10 ms, long release, Hybrid Reverb hall.`,
+no:`Minor or major depending on mood. Chord tones on the beat; the 9th, 11th and major 7th give the progressive ache.`,
+a:`Bringing in the full lead too early. Hold the peak sound back until the last third of the track.`,
+l:`Lane 8, Eric Prydz, Yotto, Ben Böhmer.`,
+s:`Write a pluck on steps 1, 4, 7, 9, 12 and 15 using chord tones. Add a 3/16 delay and listen to the echoes fill the gaps.`,
+pats:[
+{name:'Delay pluck',sy:'pluck',ov:{dly:.55},
+n:per([0,3,5,6],r=>[[0,r+4,2],[3,r+2,2],[6,r+7,2],[8,r+4,2],[11,r+2,2],[14,r,2]]),
+w:`Six notes per bar in a 3-3-2 rhythm, all chord tones, falling from the fifth to the root. The same contour is moved onto each chord (i–iv–VI–VII). The delay is set to 3/16, so every echo lands between the notes and the motif sounds twice as busy as it is.`},
+{name:'Supersaw peak',sy:'supersaw',
+n:B([[0,4,3],[3,2,3],[6,4,2],[8,7,8]],[[0,7,3],[3,5,3],[6,7,2],[8,9,8]],[[0,9,3],[3,7,3],[6,9,2],[8,11,4],[12,9,4]],[[0,8,6],[6,6,2],[8,4,8]]),
+w:`The same dotted rhythm (3 + 3 + 2, then a long note) in every bar, climbing one step per bar to the peak note in bar 3. Bar 4 falls back with a note that isn't in the VII chord, which pulls you back to bar 1. Big leads in this style are slow and simple; the sound makes them huge.`}]},
+
+{id:'techno',name:'Techno',bpm:132,range:'128–140',swing:50,mode:'minor',prog:[0,0,0,0],pad:0,role:'Stab or sequence',
+ty:`Dub chord stabs, short 16th-note sequences, acid lines, rave stabs and hoovers, noise sweeps.`,
+u:`Techno rarely has a melody you could sing. The "lead" is a stab or a one-bar sequence that becomes hypnotic by repeating, and changes through delay, filter and distortion.`,
+wr:`One bar, one to four pitches. Sequences cycle a small pattern against the 4/4. Dub stabs play one chord shape on the offbeat and let the delay do the rest. Movement comes from knobs, not notes.`,
+fit:`The kick and rumble own the low end, so stabs are high-passed at 200–400 Hz. Keep sequences in a narrow band (500 Hz–3 kHz) and send them to a long delay that is sidechained to the kick.`,
+r:`Dub stab: Analog, saw plus square, minor triad or minor 7 shape, low-pass at 1–2 kHz, short decay, then Echo with high feedback and its filter set low, plus Hybrid Reverb with a long decay. Sequence: Operator or Drift square with high resonance and a short envelope. Automate cutoff and Roar drive over 16–32 bars.`,
+no:`One chord shape, usually minor. In sequences: root, octave, fifth and flat third.`,
+a:`Changing notes for variation. Automate delay feedback or the filter instead, and keep the pattern.`,
+l:`Basic Channel, Deepchord, Ben Klock, Charlotte de Witte, Amelie Lens.`,
+s:`Play a minor triad stab on the & of beats one and three. Send it to a 3/16 delay at 60% feedback and ride the delay's filter for 16 bars.`,
+pats:[
+{name:'Hypnotic sequence',sy:'pluck',ov:{w:'square',n:1,cut:650,env:2600,res:9,d:.1,dly:.35,rev:.2},
+n:(()=>{const a=[[0,0,1,'a'],[2,7,1],[3,0,1],[5,2,1],[6,0,1],[8,4,1,'a'],[10,0,1],[11,7,1],[13,0,1],[14,2,1]];return B(a,a,a,[[0,0,1,'a'],[2,7,1],[3,0,1],[5,2,1],[6,0,1],[8,4,1,'a'],[10,6,1],[11,7,1],[13,4,1],[14,2,1]])})(),
+w:`Ten short notes per bar from just four pitches (root, b3, 5 and octave), with accents on beats one and three. The resonant square makes each note click. Bars 1–3 are identical and bar 4 changes two notes, enough to mark the phrase without breaking the trance.`},
+{name:'Dub stab',sy:'stab',ov:{stab:[0,3,7],dly:.65,rev:.5,cut:800},
+n:B([[2,0,1],[10,0,1]],[[2,0,1],[10,0,1]],[[2,0,1],[10,0,1]],[[2,0,1],[10,-1,1],[13,0,1,'g']]),
+w:`A minor triad on the & of beats one and three, the classic Basic Channel placement. The heavy delay fills the bar with echoes that drift off the grid. Change only the delay and filter over a track and this one pattern can last ten minutes.`}]},
+
+{id:'downtempo',name:'Downtempo',bpm:98,range:'85–110',swing:60,mode:'minor',prog:[0,3,0,6],ext:1,kb:[0,7,10],hats:'8',clap:[8],bs:[0,10],bl:5,role:'Singing melody',
+ty:`Sine and flute leads, kalimba and mallets, guitar licks, vocal samples, Rhodes.`,
+u:`Downtempo is closest to songwriting. The lead is a melody you could sing, with long notes, slides and breathing space, often with a small ostinato (kalimba or guitar) running underneath as glue.`,
+wr:`Phrase it like a vocal: a 2-bar call, a 2-bar response, and rests between phrases. Use the minor pentatonic for the main line, long notes on chord tones and slides into them. Ostinatos repeat one bar of 8th notes over the changing chords.`,
+fit:`Slower tempos leave lots of space, so the lead can be warmer and sit lower (200 Hz–1.5 kHz). Keep the bass long and simple underneath, and let the lead and any vocal take turns.`,
+r:`Sine lead: Operator, sine with a little of a second operator for breath, glide 80–120 ms, a 5 Hz vibrato LFO fading in, Saturator for warmth. Kalimba: Operator FM (ratio 3.5, short decay) or Collision. Echo with wow and flutter, plate or Hybrid Reverb.`,
+no:`Minor pentatonic for the main melody (1, b3, 4, 5, b7). The 9th and 6th as tender passing notes.`,
+a:`Quantising everything to the grid. Let long notes start slightly early or late, and vary the velocity.`,
+l:`Bonobo, Tycho, Emancipator, Nightmares on Wax.`,
+s:`Hum a 2-bar phrase over the chords. Program it with only long notes, then add one slide into the highest note.`,
+pats:[
+{name:'Singing sine',sy:'sine',
+n:B([[0,4,4],[4,6,2],[6,7,6],[12,6,2,'s'],[14,4,2,'s']],[[0,3,8],[10,2,2],[12,0,4]],[[0,4,4],[4,6,2],[6,7,4],[10,9,2,'s'],[12,7,4]],[[0,6,6],[6,4,2],[8,3,4,'s'],[12,1,4]]),
+w:`A vocal-style phrase in minor pentatonic. Bars 1–2 are the call, bars 3–4 the response: bar 3 starts the same but reaches higher, then bar 4 settles down onto a note of the VII chord. The slides and vibrato do what a singer does, and the rests after each long note are where you would breathe.`},
+{name:'Kalimba ostinato',sy:'bell',
+n:(()=>{const a=[[0,0,2],[2,4,2],[4,7,2],[6,4,2],[8,9,2],[10,7,2],[12,4,2],[14,6,2]];return B(a,a,a,[[0,0,2],[2,4,2],[4,7,2],[6,9,2],[8,11,2],[10,9,2],[12,7,2],[14,6,2]])})(),
+w:`One bar of pentatonic 8ths that repeats while the chords change underneath. Because every note is from the pentatonic scale, it fits all four chords, but each chord colours it differently. Bar 4 climbs higher to mark the end of the phrase. Use this as glue under a vocal or a sine lead.`}]},
+
+{id:'nudisco',name:'Nu disco',bpm:118,range:'110–122',swing:52,mode:'major',prog:[0,5,3,4],ext:1,role:'Instrumental hook',
+ty:`Mono analog leads (Moog, SH-101), octave arps, Juno brass stabs, vocoder, funk guitar.`,
+u:`Nu disco leads behave like an instrument in a band: a synth hook that answers the vocal, an Italo-style arp running underneath, and sometimes a full solo in the break. It is the most melodic, major-key style here.`,
+wr:`Write 4-bar hooks that follow the chords, with pickups into each bar, quick grace notes and slides. Arps alternate root and octave in 16ths and follow each chord. Repeat the hook with a different ending.`,
+fit:`The octave-jumping bass is already busy, so the lead plays in its gaps and in a higher register (500 Hz–4 kHz). Keep arps quieter and darker so the hook sits on top.`,
+r:`Mono lead: Analog or a Minimoog-style plugin, two saws, 24 dB low-pass with envelope, glide 40–80 ms in legato mode, vibrato on the mod wheel. Arp: Drift pulse into the Arpeggiator. Juno brass: two saws, slow filter attack, Chorus-Ensemble. Echo at 1/8 or 3/16, short plate.`,
+no:`Major and Dorian are common. Chord tones on the beat, chromatic passing notes as grace notes.`,
+a:`A lead with no gaps. Disco is call and response; leave room for the vocal or the bass to answer.`,
+l:`Purple Disco Machine, Todd Terje, Breakbot, Lindstrøm.`,
+s:`Write I–vi–IV–V. Play an Italo arp of root, octave, fifth, octave in 16ths, then write a 4-bar hook that starts with a pickup into bar 1.`,
+pats:[
+{name:'Mono synth hook',sy:'mono',ov:{cut:1600},
+n:B([[0,4,2],[2,4,1],[4,5,2,'s'],[6,4,2],[8,2,3],[12,0,2],[14,1,2]],[[0,2,4],[4,0,2],[6,-2,2,'s'],[8,0,6],[14,-1,2]],[[0,5,2],[2,5,1],[4,7,2,'s'],[6,5,2],[8,3,3],[12,2,2],[14,3,2]],[[0,4,4],[4,6,2],[6,8,4,'s'],[10,6,2],[12,4,4]]),
+w:`A funky, syncopated hook that follows I–vi–IV–V. Bars 1 and 3 share a rhythm and a shape (a slide up, then a fall), moved to fit each chord. The 8th notes at the end of bars 1 and 3 are pickups that lead into the next chord, the way a session player would phrase it.`},
+{name:'Italo octave arp',sy:'pluck',ov:{d:.09,cut:900,dly:.15},
+n:per([0,5,3,4],r=>Array.from({length:16},(_,i)=>[i,r+[0,7,4,7][i%4],1,i%4===0?'a':''])),
+w:`Root, octave, fifth, octave in steady 16ths, moving with each chord. This is the motor of Italo disco and much of nu disco. It works because the octave notes stay almost the same height while the roots move, so you hear a steady top line with a bassline inside it.`}]},
+
+{id:'garage',name:'UK garage',bpm:132,range:'128–136',swing:62,mode:'minor',prog:[0,0,3,3],ext:1,kb:[0,10],bs:[3,6,12],role:'Chopped vocal hook',
+ty:`Pitched vocal chops, organ and 9th-chord stabs, plucked synths, short brass hits.`,
+u:`In UK garage the vocal is the lead. Producers chop it into syllables, re-pitch them into a new melody and swing them hard. Between phrases, organ or minor 9 stabs fill the gaps.`,
+wr:`Short, swung 16th phrases with repeated notes, a quick run at the end of the bar and a reply in the next bar. Chop rhythms often copy the shuffled hats. Stabs avoid the 2-step kick and land on the e and a.`,
+fit:`The sub fills the gaps of the 2-step kick, and the lead fills the gaps of the sub. Keep chops above 300 Hz with a band-pass, and pan stabs slightly so the vocal stays in the centre.`,
+r:`Chops: Simpler in Slice mode, Warp off, slices pitched to the key, short fades, Auto Filter band-pass, a little Saturator. Organ stabs: Operator with additive sine partials or an M1 organ sample, minor 9 voicing. Groove pool at 60–66% swing on everything.`,
+no:`Minor with 9ths and 11ths on the stabs. Chops mostly on the root, b3 and 5, with one higher note as the hook.`,
+a:`Leaving chops on a straight grid. Swing them, and vary their lengths so they sound sung.`,
+l:`MJ Cole, Todd Edwards, Sammy Virji, Interplanetary Criminal.`,
+s:`Chop a vocal into four syllables, program a 1-bar swung 16th rhythm with them, and pitch the last one up to the fifth.`,
+pats:[
+{name:'Swung vocal chops',sy:'vox',
+n:B([[0,4,1],[3,4,1],[6,2,1],[7,4,2],[10,0,1],[13,2,2]],[[0,4,1],[3,4,1],[6,2,1],[7,4,1],[9,6,1],[11,4,2]],[[0,5,1],[3,5,1],[6,3,1],[7,5,2],[10,3,1],[13,2,2]],[[0,5,1],[3,5,1],[6,7,1],[7,6,1],[9,4,1],[12,2,1],[14,0,2]]),
+w:`Short repeated syllables with a quick pair on steps 7 and 8, which the 62% swing turns into a skip. Bars 3–4 move the same rhythm onto the iv chord, and bar 4 ends with a falling run back to the root. Each bar has a different vowel per note, which is what makes chops sound like words.`},
+{name:'Organ 9 stab',sy:'organ',ov:{stab:[0,3,7,10,14]},pad:0,
+n:B([[3,0,1],[6,0,1],[11,0,1],[14,-1,1]],[[3,0,1],[6,0,1],[10,0,2]],[[3,3,1],[6,3,1],[11,3,1],[14,2,1]],[[3,3,1],[6,3,1],[9,2,1],[12,-1,2]]),
+w:`A minor 9 organ chord on the e and a of the beat, exactly where the 2-step kick isn't. The stab moves in parallel, so it carries the harmony by itself; the pad is off. The kick, sub and stab take turns, and that rotation is the garage skip.`}]},
+
+{id:'afro',name:'Afro house',bpm:122,range:'118–124',swing:54,mode:'minor',prog:[0,0,6,6],ext:1,hats:'16',bs:[0,3,6,11],role:'Percussive melody',
+ty:`Marimba and kalimba loops, log drums, flutes and pan pipes, vocal chants, plucked strings.`,
+u:`Afro house melodies behave like percussion. A marimba or kalimba plays a short, repeating cell locked to the drums, flutes or voices carry the breakdown, and layers come and go rather than the melody changing.`,
+wr:`Use the minor pentatonic and the 3-3-2 rhythm (steps 1, 4, 7, then 9, 12, 15). Repeat one cell and change only its last note to answer. Flute lines are call and response: a rising call, a falling answer.`,
+fit:`The rubbery bass sits low and the marimba around 400 Hz–2 kHz, so they interlock rhythmically without masking. Keep melodic loops dry and short with a little room reverb, and put the flute on a long delay.`,
+r:`Marimba: Operator FM (ratio about 3.5–4, short modulator decay) or a Collision mallet, decay 200–300 ms. Flute: Operator sine plus its noise oscillator for breath, vibrato fading in, glide 60 ms. Echo at dotted 1/8, short Room reverb.`,
+no:`Minor pentatonic almost exclusively: root, flat third, fourth, fifth, flat seventh.`,
+a:`Writing long, through-composed melodies. The hypnotic effect comes from a short cell that repeats.`,
+l:`Black Coffee, Keinemusik, Culoe De Song, Rampa.`,
+s:`Program a marimba on steps 1, 4, 7, 9, 12 and 15 with pentatonic notes. Copy it, then change only the last note of each copy.`,
+pats:[
+{name:'Marimba 3-3-2',sy:'bell',ov:{d:.25},
+n:B([[0,4,1],[3,7,1],[6,6,1],[8,4,1],[11,2,1],[14,0,1]],[[0,4,1],[3,7,1],[6,6,1],[8,4,1],[11,2,1],[14,2,1]],[[0,3,1],[3,6,1],[6,4,1],[8,3,1],[11,1,1],[14,-1,1]],[[0,3,1],[3,6,1],[6,8,1],[8,6,1],[11,3,1],[14,1,1]]),
+w:`Two 3-3-2 cells per bar that rise and fall like a hand drum pattern. Bar 2 changes only its last note; bars 3–4 move the shape down onto the VII chord. Only two of the six notes in each bar land on a kick, so the line pulls against the 4/4 the way the percussion does.`},
+{name:'Flute call',sy:'sine',
+n:B([[2,4,2],[4,6,2],[6,7,4],[12,6,2,'s']],[[0,4,6],[10,2,2],[12,4,4]],[[2,3,2],[4,4,2],[6,6,4],[12,4,2,'s']],[[0,3,4],[4,1,4],[8,-1,6]]),
+w:`Call and response. Bars 1–2 rise and hang on the fifth (the call); bars 3–4 repeat the rhythm a step lower and fall away to the bottom of the VII chord (the answer). Breath noise and slow vibrato make the sine sound like a flute.`}]},
+
+{id:'acid',name:'Acid',bpm:128,range:'120–135',swing:52,mode:'minor',prog:[0,0,0,0],pad:0,role:'The 303 is the lead',
+ty:`TB-303 lines an octave up, squelchy resonant leads, distorted acid stabs.`,
+u:`In acid, the 303 line is both bass and lead. Played an octave higher, with the resonance up and the filter moving, it becomes the hook. Producers often run two: a low one for groove and a high one as the lead.`,
+wr:`Constant 16ths built from four or five notes, with octave jumps on accents and slides between neighbours. Melody comes from accents and slides more than pitch. Change the pattern rarely; change the cutoff constantly.`,
+fit:`High-pass the upper 303 at 150–300 Hz so it doesn't double the bass. Because it fills every 16th, keep reverb off the low end and let a short delay add width.`,
+r:`Analog or a dedicated 303 plugin: saw, 24 dB low-pass, resonance 75–90%, high envelope amount, short decay, accent and slide per step. Distort after the filter (Roar or Saturator), then a 3/16 delay. Map cutoff and resonance to a controller and record the automation live.`,
+no:`Root, octave, flat third, fifth and flat seventh. Accents on octave jumps; slides into the next step.`,
+a:`A static filter. A 303 line with no cutoff movement sounds like a loop; the movement is the performance.`,
+l:`Phuture, Hardfloor, Josh Wink, DJ Pierre.`,
+s:`Program 16 straight 16ths on the root. Move four to the octave with accents, add slides to three, then ride the cutoff for 16 bars.`,
+pats:[
+{name:'High 303 line',sy:'acid',
+n:(()=>{const a=[[0,0,1],[1,7,1,'a'],[2,0,1],[3,6,1,'s'],[4,7,1],[5,0,1,'g'],[6,9,1,'a'],[7,7,1,'s'],[8,0,1],[9,2,1],[10,7,1,'a'],[11,4,1,'s'],[12,0,1],[13,7,1,'a'],[14,6,1,'s'],[15,4,1]];
+ const b=a.slice(0,10).concat([[10,9,1,'a'],[11,11,1,'s'],[12,9,1],[13,7,1,'a'],[14,6,1,'s'],[15,2,1]]);return B(a,b,a,b.map(x=>x.slice()))})(),
+w:`Every 16th is filled, but the accents (on the octave jumps) and slides make it talk. Bar 2 keeps the first ten steps and pushes the end of the bar higher, so the 2-bar loop sounds like a question and answer. It sits an octave above where an acid bassline would.`},
+{name:'Slow acid melody',sy:'acid',ov:{cut:600,res:12,d:.25},pad:1,
+n:per([0,5,6,6],r=>[[0,r+7,2,'a'],[2,r+4,2,'s'],[4,r+2,2],[6,r+4,2,'s'],[8,r+7,2,'a'],[10,r+9,2,'s'],[12,r+7,2],[14,r+4,2,'s']]),
+w:`The 303 sound playing a melody in 8ths over chords (i–VI–VII). Every note on the beat is a chord tone, and slides link them. This is the acid sound used in melodic techno: same squelch, more harmony.`}]},
+
+{id:'minimal',name:'Minimal',bpm:126,range:'124–128',swing:57,mode:'minor',prog:[0,0,0,0],pad:0,bs:[3,9],role:'Small sounds, not tunes',
+ty:`Sine and FM blips, metallic clicks, filtered jazz samples, tiny vocal snippets.`,
+u:`Minimal replaces melody with small, well-placed sounds. A few pitched blips, a snippet of a jazz record or a rubbery FM tone make up the "lead". They are sparse, irregular and constantly shifting.`,
+wr:`Two or three notes per bar, never in the same positions twice in a row. Odd loop lengths make them drift against the drums. Small intervals, lots of silence.`,
+fit:`Everything is exposed, so each blip needs its own frequency and stereo position. Keep them dry and short, and use delay only as an occasional throw.`,
+r:`Operator FM with a fast modulator decay for blips; vary the ratio per note with an LFO. Snippets: Simpler on a jazz sample with a band-pass and a short loop. Keep tails short, and use Auto Pan and slight random pitch for life.`,
+no:`Two or three pitches, often root, flat seventh and fifth. An occasional jazz chord stab (minor 9).`,
+a:`Symmetry. Move one blip a 16th late in the second bar.`,
+l:`Ricardo Villalobos, Raresh, Rhadoo, Petre Inspirescu.`,
+s:`Place three short FM blips in a 2-bar loop, none on a kick. Change one pitch in the repeat and nudge one note late.`,
+pats:[
+{name:'Micro blips',sy:'blip',
+n:B([[3,7,1],[9,4,1]],[[1,7,1],[6,9,1],[13,4,1]],[[3,7,1],[10,6,1]],[[5,4,1],[11,7,1],[12,9,1,'g']]),
+w:`Ten tiny notes in four bars, none on a kick and no two bars alike. The silence makes each blip feel placed. Count the phrase shape: every bar is new, but the pitches are always the same three, so it still feels like one idea.`},
+{name:'Jazzy stab snippet',sy:'keys',ov:{stab:[0,3,7,10,14],d:.5,dly:.1},
+n:B([[6,0,1]],[[3,0,1],[11,-1,1]],[],[[6,2,1],[9,0,2]]),
+w:`A minor 9 chord like a snippet sampled from a jazz record, used as a sound rather than a progression. Bar 3 is empty on purpose: the gap is part of the pattern. The stab drifts a step down and back, the most a minimal track usually moves.`}]}
+];
+
+const LEN={
+deep:[`Stab loops are 1 or 2 bars; keys and vocal phrases run 4 or 8 bars.`,[['Intro',0,'Out'],['Groove',1,'Stab hints'],['Break',2,'Keys solo'],['Main',2,'Stab + vocal'],['Outro',0,'Out']],`Deep house rarely has a lead "drop". The stab or keys fade in during the first groove, carry the breakdown (often with the drums thinned), and sit under the vocal in the main section. Variation comes from voicing and filter, not a new melody.`],
+deeptech:[`1 or 2 bars. The hook is short enough to loop for minutes.`,[['Intro',0,'Out'],['Build',1,'Filtered chop'],['Break',2,'Chop + delay'],['Drop',2,'Hook'],['Outro',1,'Delay tails']],`The hook arrives in pieces: a single chop with a long delay in the build, the full 2-bar phrase in the drop. Throws (one note sent into a long delay) fill the gaps where a melody would be.`],
+tech:[`1 or 2 bars. Like the bassline, the hook has to work after one hearing.`,[['Intro',0,'Out'],['Groove',1,'Teaser'],['Build',2,'Vocal + riser'],['Drop',2,'Riff + bass'],['Drop 2',3,'Variation']],`The vocal hook or riff is usually introduced in the build, filtered or a cappella, so the drop can hit with the bass. A second drop keeps the riff and changes its last note or adds an octave.`],
+melodic:[`4 or 8 bars, following the progression. The hook is often 2 bars repeated with a different ending.`,[['Intro',1,'Arp, filtered'],['Groove',2,'Arp'],['Break',3,'Main lead'],['Build',2,'Lead + riser'],['Drop',3,'Lead + arp']],`The breakdown is usually where the lead appears in full, often with the drums gone. The build layers it with the arp and opens the filters, and the drop plays everything together. Many tracks keep one arp running throughout and bring the lead in only for the emotional sections.`],
+prog:[`4 or 8 bars. Plucks loop for long sections; the peak lead is an 8-bar phrase.`,[['Intro',1,'Pluck hint'],['Groove',2,'Pluck'],['Break',2,'Piano or pluck'],['Build',3,'Lead enters'],['Peak',3,'Supersaw']],`Progressive builds the lead slowly: the pluck motif appears early and filtered, the breakdown states it clearly, and only the peak uses the full, wide lead. Each section adds a layer or an octave rather than a new melody.`],
+techno:[`1 bar, sometimes one hit repeated. The sequence is a texture.`,[['Intro',0,'Out'],['Groove',1,'Stab'],['Peak',2,'Sequence'],['Break',2,'Stab + delay'],['Outro',1,'Stab']],`Techno leads change through automation: delay feedback, filter, distortion and reverb sends ridden over 16–32 bars. A stab can run for the whole track, getting more or less dubbed out as it goes.`],
+downtempo:[`4 or 8 bars, phrased like a sung line. Verse and chorus can have different melodies.`,[['Intro',1,'Motif'],['Verse',2,'Melody A'],['Chorus',3,'Melody B'],['Bridge',1,'Sparse'],['Outro',2,'Motif']],`Downtempo follows song form. The lead often gets a full verse and chorus melody, and a quiet motif (kalimba or guitar) can run under everything as glue.`],
+nudisco:[`4 or 8 bars, following the chords, with a pickup into each repeat.`,[['Intro',1,'Arp'],['Verse',1,'Arp + vocal'],['Chorus',3,'Synth hook'],['Break',2,'Solo'],['Chorus',3,'Hook + arp']],`Nu disco arranges the lead like a band: an arp or guitar under the verse, the synth hook answering the vocal in the chorus, and often a full synth solo in the break.`],
+garage:[`2 or 4 bars, with the second half answering the first.`,[['Intro',1,'Filtered chops'],['Verse',2,'Vocal'],['Build',1,'Chop roll'],['Drop',3,'Chop hook'],['Outro',1,'Stab']],`In garage the vocal is the lead. Chopped and re-pitched, it becomes the hook in the drop; between vocal phrases, an organ or 9th-chord stab fills the gaps.`],
+afro:[`2 or 4 bars, very consistent, layered with percussion.`,[['Intro',1,'Perc melody'],['Groove',2,'Marimba'],['Break',3,'Flute or vocal'],['Build',2,'Layers return'],['Drop',3,'All layers']],`Afro house builds by layering: marimba or kalimba loops come in one by one, a flute or vocal chant carries the breakdown, and the drop stacks them with the drums. The melodies rarely change; the layers do.`],
+acid:[`1 or 2 bars. The pattern stays; the knobs move.`,[['Intro',1,'Filter closed'],['Groove',2,'Opening'],['Build',3,'Resonance up'],['Peak',3,'Wide open'],['Outro',1,'Closing']],`The acid line's notes rarely change across a track. Cutoff, resonance, envelope and distortion do, usually ridden by hand. Doubling the line an octave up for the peak is a classic move.`],
+minimal:[`Odd lengths are common (3, 5 or 6 bars), so the blips land differently against the drum loop each time.`,[['Intro',1,'One blip'],['Groove',2,'Blips'],['Shift',2,'New snippet'],['Groove',2,'Blips'],['Outro',1,'Fade']],`Minimal tracks change through tiny additions every 16–32 bars: a new blip, a jazz snippet, more delay. There is no big lead moment; the small sounds add up to the melody.`]
+};
+
+const TYPES=[
+['Pluck','prog',0,'Short filter envelope, no sustain. The rhythm and the delay carry it.','Progressive, melodic, deep tech'],
+['Arp','melodic',0,'Chord tones cycled in a fixed rhythm. Motion without writing a melody.','Melodic techno, trance, nu disco'],
+['Supersaw','prog',1,'Many detuned saws, wide and bright. Saved for the peak.','Progressive, trance, big-room'],
+['Mono saw lead','melodic',1,'One voice that glides between notes, with vibrato. The singing synth.','Melodic house, nu disco'],
+['Chord stab','deep',0,'One chord shape moved in parallel. Harmony as rhythm.','Deep house, techno, garage'],
+['Dub stab','techno',1,'A stab drowned in feedback delay. The echoes are the melody.','Dub techno, deep tech'],
+['Vocal chop','garage',0,'Sung syllables cut up and re-pitched into a new hook.','Garage, tech house, deep tech'],
+['Mallet and bell','afro',0,'FM tones with a fast decay: marimba, kalimba, bells.','Afro house, downtempo, minimal'],
+['Organ','tech',0,'Buzzy and percussive. The rave and garage stab.','Tech house, garage, 90s house'],
+['Acid','acid',0,'Resonant filter, accents and slides. The squelch is the hook.','Acid house, acid techno'],
+['Sine and flute','downtempo',0,'A soft tone with breath and vibrato. Closest to a voice.','Downtempo, afro, organic house'],
+['Blip','minimal',0,'A tiny FM tone. Placement matters more than pitch.','Minimal, microhouse']
+];
+
+const ROLES=[['Bass',35,250,'b','Rhythm with the kick, owns the low end'],['Pad',180,5000,'h','Long chords, wide and dark, slow attack'],['Stab',220,3000,'','Short chords on the offbeats'],['Arp',300,4000,'h','Steady rhythm, chord tones spread out'],['Lead',260,6000,'b','The part you hum, clear attack'],['Vocal',150,5000,'','Shares the lead\'s space: take turns']];
+
+const CON=['Use only three different notes in the whole phrase.','Every note on a beat must be a chord tone.','Bar 3 must copy bar 1 exactly. Bar 4 is the only place you can change.','Leave beat one of every bar empty.','Write the rhythm on one note first. Add pitches only when it grooves.','No note longer than a 1/16. Get the length from the delay.','Your highest note may appear only once, near the end.','At least half of every bar must be silent.','Move only by step, except for one leap per bar.','Sing it first: hum over the chords, then program what you sang.','Answer the bassline: play only where the bass is silent.','Start on an offbeat, never on beat one.'];
+
+const $=id=>document.getElementById(id);
+let st={g:'melodic',p:0,root:9,mode:'minor',oct:0,bpm:122,swing:50,fx:60,lead:true,chords:true,bass:true,drums:true,len:2};
+try{Object.assign(st,JSON.parse(localStorage.getItem('leadlab1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('leadlab1',JSON.stringify(st))}catch(e){}};
+const edits={},hist={};
+const gen=()=>G.find(g=>g.id===st.g)||G[0];
+const pat=()=>gen().pats[st.p]||gen().pats[0];
+const key=()=>st.g+':'+st.p;
+const notes=()=>(edits[key()]&&edits[key()].n)||pat().n;
+const prog=()=>gen().prog;
+const ext=()=>!!gen().ext;
+const syn=()=>Object.assign({},S[pat().sy],pat().ov||{});
+const scl=()=>MODES[st.mode][1];
+const semi=d=>12*Math.floor(d/7)+scl()[md(d,7)];
+const base=()=>60+st.root-(st.root>6?12:0)+12*st.oct;
+const lm=d=>base()+semi(d);
+const mtof=m=>440*2**((m-69)/12);
+const nn=m=>NAMES[md(m,12)]+(Math.floor(m/12)-1);
+const hz=f=>f<100?f.toFixed(0):f<1000?Math.round(f):(f/1000).toFixed(1)+'k';
+const cts=r=>{const a=[0,2,4];if(ext())a.push(6);return new Set(a.map(k=>md(r+k,7)))};
+const isCT=(d,bar)=>cts(prog()[bar]).has(md(d,7));
+function chord(r){
+ const p=semi(r),t=semi(r+2)-p,f=semi(r+4)-p,s=semi(r+6)-p;
+ let q=t===3?(f===6?'dim':'m'):'';
+ if(ext())q=q==='m'?'m7':q==='dim'?'m7b5':(s===11?'maj7':'7');
+ let rn=['I','II','III','IV','V','VI','VII'][md(r,7)];if(t===3)rn=rn.toLowerCase();if(f===6)rn+='°';
+ return [rn,NAMES[md(st.root+p,12)]+q];
+}
+
+/* ---------- audio ---------- */
+let ctx,master,lbus,shp,trim,lout,dly,dfb,dsend,rsend,conv,pbus,noise,timer,next=0,cur=0,q=[],playing=false;
+function initAudio(){
+ ctx=new (window.AudioContext||window.webkitAudioContext)();
+ master=ctx.createGain();master.gain.value=.75;
+ const comp=ctx.createDynamicsCompressor();comp.threshold.value=-10;comp.ratio.value=4;master.connect(comp);comp.connect(ctx.destination);
+ lbus=ctx.createGain();shp=ctx.createWaveShaper();trim=ctx.createGain();lout=ctx.createGain();
+ lbus.connect(shp);shp.connect(trim);trim.connect(lout);lout.connect(master);
+ dly=ctx.createDelay(2);dfb=ctx.createGain();dfb.gain.value=.38;const dlp=ctx.createBiquadFilter();dlp.type='lowpass';dlp.frequency.value=2800;
+ dsend=ctx.createGain();lout.connect(dsend);dsend.connect(dly);dly.connect(dlp);dlp.connect(dfb);dfb.connect(dly);dlp.connect(master);
+ conv=ctx.createConvolver();const L=ctx.sampleRate*2.6,ir=ctx.createBuffer(2,L,ctx.sampleRate);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*(1-i/L)**3}
+ conv.buffer=ir;rsend=ctx.createGain();lout.connect(rsend);rsend.connect(conv);const rg=ctx.createGain();rg.gain.value=.7;conv.connect(rg);rg.connect(master);
+ pbus=ctx.createGain();pbus.gain.value=1;pbus.connect(master);const ps=ctx.createGain();ps.gain.value=.25;pbus.connect(ps);ps.connect(conv);
+ noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ applySyn();
+}
+function applySyn(){
+ if(!ctx)return;const s=syn(),k=(s.drv||0)*30,c=new Float32Array(1024);
+ for(let i=0;i<1024;i++){const x=i/511.5-1;c[i]=(1+k)*x/(1+k*Math.abs(x))}
+ shp.curve=c;trim.gain.value=1/(1+(s.drv||0)*.9);
+ const f=st.fx/60;dsend.gain.value=(s.dly||0)*f;rsend.gain.value=(s.rev||0)*f*.8;dly.delayTime.value=60/st.bpm*.75;
+}
+function nz(t,type,f,qv,dec,vol,dest){
+ const s=ctx.createBufferSource();s.buffer=noise;const fl=ctx.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=qv;
+ const g=ctx.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dec);
+ s.connect(fl);fl.connect(g);g.connect(dest||master);s.start(t,Math.random()*.5);s.stop(t+dec+.02);
+}
+function kick(t){
+ const o=ctx.createOscillator(),g=ctx.createGain();
+ o.frequency.setValueAtTime(170,t);o.frequency.exponentialRampToValueAtTime(50,t+.07);
+ g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.38);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+.4);
+ for(const b of [lout,pbus]){b.gain.cancelScheduledValues(t);b.gain.setTargetAtTime(.6,t,.003);b.gain.setTargetAtTime(1,t+.02,.04)}
+}
+function bassNote(m,t,dur){
+ const o=ctx.createOscillator(),o2=ctx.createOscillator(),lp=ctx.createBiquadFilter(),g=ctx.createGain();
+ o.type='sine';o2.type='triangle';o.frequency.value=o2.frequency.value=mtof(m);lp.type='lowpass';lp.frequency.value=380;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.42,t+.005);g.gain.setTargetAtTime(.25,t+.01,.1);g.gain.setTargetAtTime(0,t+dur,.02);
+ o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(master);o.start(t);o2.start(t);o.stop(t+dur+.15);o2.stop(t+dur+.15);
+}
+function padChord(r,t,dur){
+ const rr=nr(r),tones=[0,2,4].concat(ext()?[6]:[]),lp=ctx.createBiquadFilter(),g=ctx.createGain();
+ lp.type='lowpass';lp.frequency.value=1000;lp.Q.value=.5;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.18);g.gain.setValueAtTime(.05,t+dur-.05);g.gain.linearRampToValueAtTime(0,t+dur+.35);
+ lp.connect(g);g.connect(pbus);
+ tones.forEach(k=>{const f=mtof(base()-12+semi(rr+k));[-7,7].forEach(dt=>{const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+dur+.4)})});
+}
+const VOW=[[730,1090],[270,2290],[530,1840],[570,840],[300,870]];
+function voice(n,t,sd,prev){
+ const s=syn(),dur=Math.max(.04,n[2]*sd-.005),ivs=s.stab||[0],nv=ivs.length*(s.n||1);
+ const v=(n[3]==='a'?1:n[3]==='g'?.4:.72)*.42/Math.sqrt(nv),f=mtof(lm(n[1])),pf=prev!=null?mtof(lm(prev)):null,sl=n[3]==='s'&&pf;
+ const end=t+dur,stop=end+(s.r||.1)+.2,amp=ctx.createGain(),g=amp.gain;
+ g.setValueAtTime(0,t);g.linearRampToValueAtTime(v,t+s.a);g.setTargetAtTime(v*s.s,t+s.a,s.d/3+.001);g.setTargetAtTime(0,end,(s.r||.1)/3);
+ amp.connect(lbus);
+ const fq=(o,ratio)=>{if(sl){o.frequency.setValueAtTime(pf*ratio,t);o.frequency.exponentialRampToValueAtTime(f*ratio,t+(s.gl||.06))}else o.frequency.setValueAtTime(f*ratio,t)};
+ let vg=null;
+ if(s.vib){const lfo=ctx.createOscillator();lfo.frequency.value=5.2;vg=ctx.createGain();vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(s.vib*45,t+.5);lfo.connect(vg);lfo.start(t);lfo.stop(stop)}
+ const all=[];
+ if(s.fm){
+  ivs.forEach(iv=>{const r=2**(iv/12),c=ctx.createOscillator(),m=ctx.createOscillator(),mg=ctx.createGain();
+   c.type=m.type='sine';fq(c,r);fq(m,r*s.fm);
+   mg.gain.setValueAtTime(f*r*s.fmi,t);mg.gain.setTargetAtTime(f*r*s.fmi*.1,t,s.d/2.5);
+   m.connect(mg);mg.connect(c.frequency);c.connect(amp);if(vg)vg.connect(c.detune);all.push(c,m)});
+ }else{
+  const src=ctx.createGain();
+  ivs.forEach(iv=>{const r=2**(iv/12),nvo=s.n||1;for(let k=0;k<nvo;k++){
+   const o=ctx.createOscillator();o.type=s.w;fq(o,r);o.detune.value=nvo>1?(k/(nvo-1)-.5)*2*s.det:0;if(vg)vg.connect(o.detune);o.connect(src);all.push(o);
+   if(s.organ){const o2=ctx.createOscillator(),g2=ctx.createGain();o2.type='sine';fq(o2,r*2);g2.gain.value=.6;o2.connect(g2);g2.connect(src);all.push(o2)}}});
+  if(s.form){
+   const V=VOW[md(n[0]*3+n[1],5)];
+   V.forEach((fr,i)=>{const b=ctx.createBiquadFilter(),bg=ctx.createGain();b.type='bandpass';b.frequency.value=fr;b.Q.value=7;bg.gain.value=i?2.4:3.2;src.connect(b);b.connect(bg);bg.connect(amp)});
+  }else{
+   const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.Q.value=s.res||.7;
+   lp.frequency.setValueAtTime(Math.min(s.cut+s.env*(n[3]==='a'?1.6:1),18000),t);lp.frequency.setTargetAtTime(s.cut,t+.002,s.d/3+.001);
+   src.connect(lp);lp.connect(amp);
+  }
+ }
+ if(s.breath)nz(t,'bandpass',f*2,2,.12,.05,amp);
+ all.forEach(o=>{o.start(t);o.stop(stop)});
+}
+function step(s,t){
+ const g=gen(),sd=60/st.bpm/4,b16=s%16,bar=s>>4;
+ if(st.drums){
+  if((g.kb||K).includes(b16))kick(t);
+  const h=g.hats||'off';
+  if(h==='16')nz(t,'highpass',8000,.7,.04,b16%4===2?.14:.045);
+  else if(h==='8'){if(b16%2===0)nz(t,'highpass',7500,.7,.05,b16%4===2?.13:.06)}
+  else if(b16%4===2)nz(t,'highpass',7500,.7,.05,.14);
+  if((g.clap||[4,12]).includes(b16))nz(t,'bandpass',1300,.9,.16,.38);
+ }
+ const r=prog()[bar];
+ if(st.chords&&b16===0)padChord(r,t,16*sd);
+ if(st.bass&&(g.bs||[2,6,10,14]).includes(b16))bassNote(base()-24+semi(nr(r)),t,(g.bl||2)*sd*.9);
+ if(st.lead){const ns=notes();ns.forEach((n,i)=>{if(n[0]===s){const p=i>0?ns[i-1]:null;voice(n,t,sd,p&&p[0]<n[0]?p[1]:null)}})}
+}
+function sched(){
+ const sd=60/st.bpm/4,sw=st.swing/100;
+ while(next<ctx.currentTime+.12){step(cur,next);q.push([cur,next]);next+=2*sd*(cur%2?1-sw:sw);cur=(cur+1)%64}
+}
+function draw(){
+ if(!playing)return;
+ while(q.length&&q[0][1]<=ctx.currentTime){const ph=$('Lph');if(ph){ph.style.gridColumn=String(q[0][0]+2);ph.hidden=false}q.shift()}
+ requestAnimationFrame(draw);
+}
+function play(){
+ try{if(!ctx)initAudio();ctx.resume()}catch(e){$('Lmsg').textContent='Audio is not available in this browser.';return}
+ if(playing){stop();return}
+ applySyn();playing=true;cur=0;q=[];next=ctx.currentTime+.06;timer=setInterval(sched,25);sched();requestAnimationFrame(draw);
+ $('Lplay').textContent='Stop';$('Lplay').setAttribute('aria-pressed','true');
+}
+function stop(){
+ playing=false;clearInterval(timer);const ph=$('Lph');if(ph)ph.hidden=true;
+ $('Lplay').textContent='Play';$('Lplay').setAttribute('aria-pressed','false');
+}
+
+/* ---------- render ---------- */
+const mroll=ns=>`<div class="mroll" aria-hidden="true">${ns.filter(n=>n[0]<32&&ROWS.includes(n[1])).map(n=>`<i style="grid-row:${ROWS.indexOf(n[1])+1};grid-column:${n[0]+1}/span ${Math.min(n[2],32-n[0])}"></i>`).join('')}</div>`;
+function renderChips(){
+ $('Lchips').innerHTML=G.map(g=>`<button data-g="${g.id}" aria-pressed="${g.id===st.g}">${g.name}</button>`).join('');
+}
+function renderPats(){$('Lpats').innerHTML=gen().pats.map((p,i)=>`<button data-p="${i}" aria-pressed="${i===st.p}">${p.name}</button>`).join('')}
+function renderGrid(){
+ const ns=notes(),pr=prog();let h='';
+ for(let s=0;s<64;s+=4)h+=`<div class="hd" style="grid-row:1;grid-column:${s+2}/span 4">${s%16===0?'Bar '+(s/16+1):''}</div>`;
+ h+=`<div class="lb" style="grid-row:2;grid-column:1">Chord</div>`;
+ pr.forEach((r,b)=>{const [rn,cn]=chord(r);h+=`<div class="chd" style="grid-row:2;grid-column:${b*16+2}/span 16"><b>${rn}</b>${cn}</div>`});
+ ROWS.forEach((d,i)=>{
+  const sm=semi(d);
+  h+=`<div class="lb" style="grid-row:${i+3};grid-column:1">${NAMES[md(st.root+sm,12)]}<small>${IV[md(sm,12)]}</small></div>`;
+  for(let s=0;s<64;s++)h+=`<div class="c${isCT(d,s>>4)?' ct':''}${md(d,7)===0?' root':''}${s%4===0?' bt':''}${s%16===0&&s?' br':''}" data-r="${d}" data-s="${s}" style="grid-row:${i+3};grid-column:${s+2}"></div>`;
+ });
+ ns.forEach((n,i)=>{const ri=ROWS.indexOf(n[1]);if(ri<0)return;
+  h+=`<div class="nt${n[3]?' f'+n[3]:''}${isCT(n[1],n[0]>>4)?'':' tn'}" data-i="${i}" title="${nn(lm(n[1]))}, ${n[2]}/16" style="grid-row:${ri+3};grid-column:${n[0]+2}/span ${Math.min(n[2],64-n[0])}"></div>`});
+ h+=`<div id="Lph" hidden style="grid-row:1/-1;grid-column:2"></div>`;
+ const gr=$('Lgrid');gr.innerHTML=h;gr.style.gridTemplateRows=`20px 28px repeat(${ROWS.length},21px)`;
+}
+function shape(ns){
+ const bars=[0,1,2,3].map(b=>ns.filter(n=>n[0]>>4===b).map(n=>[n[0]%16,n[1]]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]));
+ const lab=[];let nx=0;
+ bars.forEach((b,i)=>{
+  if(!b.length){lab.push('–');return}
+  let L=null;
+  for(let j=0;j<i&&!L;j++){const a=bars[j];if(!a.length)continue;
+   const ra=new Set(a.map(x=>x[0])),rb=new Set(b.map(x=>x[0])),inter=[...ra].filter(x=>rb.has(x)).length,uni=new Set([...ra,...rb]).size;
+   if(inter/uni>=.7){const same=a.length===b.length&&a.every((x,k)=>x[0]===b[k][0]&&x[1]===b[k][1]);L=lab[j][0]+(same?'':'′')}}
+  lab.push(L||'ABCD'[nx++]);
+ });
+ return lab;
+}
+function renderMeters(){
+ const ns=notes(),pr=prog();
+ if(!ns.length){$('LctT').textContent='No notes yet';$('LctB').style.width='0';$('LctP').textContent='Click the grid to add notes.';$('Lshape').innerHTML='';$('LshP').textContent='';$('LrgT').textContent='';$('LrgP').textContent='';$('Lfq').innerHTML='';return}
+ const ct=ns.filter(n=>isCT(n[1],n[0]>>4)).length,on=ns.filter(n=>n[0]%4===0),onct=on.filter(n=>isCT(n[1],n[0]>>4)).length,pc=Math.round(ct/ns.length*100);
+ $('LctT').textContent=`${ct} of ${ns.length} notes are chord tones`;$('LctB').style.width=pc+'%';
+ $('LctP').textContent=(pat().sy==='stab'||pat().sy==='organ'||(syn().stab&&syn().stab.length>2))&&!(pat().pad)?'This lead plays whole chord shapes, so it is the harmony. Chord-tone counts matter less here.':
+  (on.length?`${onct} of ${on.length} notes on the beat are chord tones. `:'No notes start on the beat, so the lead floats over the groove. ')+(pc>=70?'Mostly chord tones: stable and singable.':pc>=40?'A balance of chord tones and colour: tension that resolves.':'Lots of tension notes: dreamy or unsettled. Try "Snap to chord tones" to compare.');
+ const lab=shape(ns);$('Lshape').innerHTML=lab.map(l=>`<b class="${l==='–'?'r':''}">${l}</b>`).join('');
+ const u=new Set(lab.filter(l=>l!=='–').map(l=>l[0])).size;
+ $('LshP').textContent='Bars with the same letter share a rhythm; ′ means same rhythm, new notes. '+(u<=1?'One idea repeated: hypnotic, typical of techno, minimal and arps.':u===2?'An idea and an answer: the most common shape for hooks.':'Several new ideas: good for a breakdown melody, harder to remember.');
+ const ms=ns.map(n=>lm(n[1])),lo=Math.min(...ms),hi=Math.max(...ms),span=hi-lo,dens=(ns.length/4).toFixed(1).replace('.0','');
+ let cov=new Set();ns.forEach(n=>{for(let k=0;k<n[2];k++)cov.add(n[0]+k)});
+ $('LrgT').textContent=`Range ${nn(lo)}–${nn(hi)} (${span} semitones) · ${dens} notes per bar · ${Math.round((1-cov.size/64)*100)}% silence`;
+ $('LrgP').textContent=span<=7?'A narrow range: chant-like and hypnotic. Good for hooks that repeat for a long time.':span<=14?'Within about an octave: the sweet spot for a lead people can hum.':'A wide range: dramatic. Save the top note for one moment.';
+ const s=syn(),L=f=>Math.max(0,Math.min(100,Math.log(f/20)/Math.log(500)*100));
+ const bm=pr.map(r=>mtof(base()-24+semi(nr(r)))),cm=[mtof(base()-12+semi(-3)),mtof(base()-12+semi(10))];
+ const lf=[mtof(lo),mtof(hi)],top=s.fm?Math.min(9000,lf[1]*(s.fm*1.5+1)):s.form?2400:s.w==='sine'?lf[1]*3:Math.min(9000,(s.cut+(s.env||0))*1.4);
+ const row=(lab,a,z,c,txt)=>`<div class="fr"><span>${lab}</span><div class="ft"><i class="${c}" style="left:${L(a)}%;width:${Math.max(1.2,L(z)-L(a))}%"></i><span style="left:${Math.min(L(z)+1,74)}%">${txt}</span></div></div>`;
+ $('Lfq').innerHTML=row('Kick',45,120,'','45–120 Hz')+row('Bass',Math.min(...bm),Math.max(...bm)*3,'',`${hz(Math.min(...bm))}–${hz(Math.max(...bm)*3)} Hz`)+row('Chords',cm[0],cm[1]*3,'h','pad body')+
+  row('Lead notes',lf[0],lf[1],'b',`${hz(lf[0])}–${hz(lf[1])} Hz`)+row('Lead brightness',lf[1],Math.max(lf[1]*1.5,top),'h',s.w==='sine'?'soft, few harmonics':'harmonics and filter');
+ $('Lax').innerHTML=[20,50,100,200,500,'1k','2k','5k','10k'].map(f=>{const v=typeof f==='string'?parseFloat(f)*1000:f;return `<span style="left:${L(v)}%">${f}</span>`}).join('');
+}
+function renderInfo(){
+ const g=gen(),p=pat();
+ $('LgN').textContent=g.name;
+ $('LgM').innerHTML=`<span>${g.range} BPM</span><span>${MODES[g.mode][0]} by default</span><span class="s">Lead role: ${g.role}</span>`;
+ $('LgU').textContent=g.u;$('LgT').textContent=g.ty;$('LgW').textContent=g.wr;$('LgF').textContent=g.fit;
+ $('LpN').innerHTML=`This pattern: ${p.name}<span class="snd">${SN[p.sy]}</span>`;$('LpW').textContent=p.w;
+ const le=LEN[g.id];$('LgLe').textContent=le[0];$('LgAt').textContent=le[2];
+ $('LgAr').innerHTML=le[1].map(([n,l,t])=>`<div><u><i class="${l?'':'z'}" style="height:${[4,18,36,54][l]}px"></i></u><b>${n}</b><span>${t}</span></div>`).join('');
+ $('LgS').textContent=g.s;$('LgR').textContent=g.r;$('LgNo').textContent=g.no;$('LgA').textContent=g.a;$('LgL').textContent=g.l;
+}
+function sync(){
+ $('Lbpm').value=st.bpm;$('Lkey').value=st.root;$('Lmode').value=st.mode;$('Loct').value=st.oct;$('Lsw').value=st.swing;$('Lswv').textContent=st.swing+'%';
+ $('Lfx').value=st.fx;$('Lfxv').textContent=st.fx+'%';$('Llen').value=st.len;
+ [['Ltl','lead'],['Ltc','chords'],['Ltb','bass'],['Ltd','drums']].forEach(([id,k])=>$(id).setAttribute('aria-pressed',String(!!st[k])));
+}
+function renderAll(){renderChips();renderPats();renderGrid();renderMeters();renderInfo();sync();applySyn()}
+function setPat(pi){st.p=pi;const p=pat(),g=gen();st.chords=(p.pad!=null?p.pad:g.pad!=null?g.pad:1)?true:false}
+function load(id,pi){st.g=id;const g=gen();setPat(pi||0);st.bpm=g.bpm;st.swing=g.swing;st.mode=g.mode;renderAll();save()}
+
+/* ---------- editing ---------- */
+function edit(fn){
+ const k=key();(hist[k]=hist[k]||[]).push(edits[k]?JSON.stringify(edits[k]):null);
+ const c={n:notes().map(a=>a.slice())};fn(c);c.n=c.n.filter(n=>ROWS.includes(n[1]));c.n.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);edits[k]=c;
+ renderGrid();renderMeters();
+}
+$('Lgrid').addEventListener('click',e=>{
+ const nt=e.target.closest('.nt');
+ if(nt){const i=+nt.dataset.i;edit(c=>c.n.splice(i,1));return}
+ const c=e.target.closest('.c');if(!c)return;const s=+c.dataset.s,d=+c.dataset.r,len=Math.min(st.len,64-s);
+ edit(x=>{x.n=x.n.filter(n=>!(n[1]===d&&((n[0]>=s&&n[0]<s+len)||(s>=n[0]&&s<n[0]+n[2]))));x.n.push([s,d,len])});
+});
+$('Lundo').onclick=()=>{const k=key(),h=hist[k];if(!h||!h.length)return;const v=h.pop();if(v)edits[k]=JSON.parse(v);else delete edits[k];renderGrid();renderMeters()};
+$('Lreset').onclick=()=>{delete edits[key()];hist[key()]=[];renderGrid();renderMeters()};
+const TOOLS=[
+['One note only',c=>c.n.forEach(n=>n[1]=n[1]>=4?7:0),'Hear the rhythm on its own.'],
+['Snap to chord tones',c=>c.n.forEach(n=>{const b=n[0]>>4;if(isCT(n[1],b))return;for(const x of [-1,1,-2,2])if(isCT(n[1]+x,b)&&ROWS.includes(n[1]+x)){n[1]+=x;break}}),'Remove the tension.'],
+['Add a harmony a 3rd above',c=>{const add=c.n.filter(n=>!c.n.some(m=>m[0]===n[0]&&m[1]===n[1]+2)).map(n=>[n[0],n[1]+2,n[2],n[3]]);c.n.push(...add)},'Thicker, more anthemic.'],
+['Thin it out',c=>{c.n=c.n.filter((n,i)=>n[0]%4===0||i%2===0)},'Fewer notes, more space.'],
+['Copy bar 1 into bar 3',c=>{c.n=c.n.filter(n=>n[0]>>4!==2).concat(c.n.filter(n=>n[0]>>4===0).map(n=>[n[0]+32,...n.slice(1)]))},'More repetition, easier to remember.']
+];
+$('Ltools').innerHTML=TOOLS.map((t,i)=>`<button data-t="${i}" title="${t[2]}">${t[0]}</button>`).join('');
+$('Ltools').onclick=e=>{const b=e.target.closest('button');if(!b)return;edit(TOOLS[+b.dataset.t][1]);$('Lmsg').textContent=''};
+
+/* ---------- controls ---------- */
+$('Lkey').innerHTML=NAMES.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+$('Lmode').innerHTML=Object.entries(MODES).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+$('Lchips').onclick=e=>{const b=e.target.closest('button');if(b)load(b.dataset.g,0)};
+$('Lpats').onclick=e=>{const b=e.target.closest('button');if(!b)return;setPat(+b.dataset.p);renderPats();renderGrid();renderMeters();renderInfo();sync();applySyn();save()};
+$('Lplay').onclick=play;
+$('Lbpm').onchange=()=>{st.bpm=Math.max(60,Math.min(180,+$('Lbpm').value||120));$('Lbpm').value=st.bpm;applySyn();save()};
+$('Lkey').onchange=()=>{st.root=+$('Lkey').value;renderGrid();renderMeters();save()};
+$('Lmode').onchange=()=>{st.mode=$('Lmode').value;renderGrid();renderMeters();save()};
+$('Loct').onchange=()=>{st.oct=+$('Loct').value;renderGrid();renderMeters();save()};
+$('Lsw').oninput=()=>{st.swing=+$('Lsw').value;$('Lswv').textContent=st.swing+'%';save()};
+$('Lfx').oninput=()=>{st.fx=+$('Lfx').value;$('Lfxv').textContent=st.fx+'%';applySyn();save()};
+$('Llen').onchange=()=>{st.len=+$('Llen').value;save()};
+[['Ltl','lead'],['Ltc','chords'],['Ltb','bass'],['Ltd','drums']].forEach(([id,k])=>$(id).onclick=()=>{st[k]=!st[k];sync();save()});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('leadApp').hidden&&!e.target.closest('input,select,button,textarea,a')){e.preventDefault();play()}});
+addEventListener('labswitch',()=>{if(playing)stop()});
+
+/* ---------- export ---------- */
+const fname=()=>`${gen().name} - ${pat().name} - ${NAMES[st.root]} ${MODES[st.mode][0]} ${st.bpm} bpm`.replace(/[^A-Za-z0-9 ._-]/g,'').replace(/\s+/g,' ').trim();
+function midi(){
+ const T=24,ns=notes(),pr=prog(),g=gen(),s=syn(),ivs=s.stab||[0];
+ const vlq=n=>{const a=[n&127];while(n>>=7)a.unshift((n&127)|128);return a};
+ const txt=x=>[...new TextEncoder().encode(x)];
+ const trk=(name,ev)=>{ev.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);let t=0,d=[0,255,3,...vlq(name.length),...txt(name)];
+  for(const e of ev){d.push(...vlq(e[0]-t),...e[2]);t=e[0]}d.push(0,255,47,0);
+  return [77,84,114,107,(d.length>>>24)&255,(d.length>>16)&255,(d.length>>8)&255,d.length&255,...d]};
+ const us=Math.round(6e7/st.bpm),t0=trk('Tempo',[[0,0,[255,81,3,(us>>16)&255,(us>>8)&255,us&255]],[0,0,[255,88,4,4,2,24,8]]]);
+ const le=[];ns.forEach((n,i)=>{const v=n[3]==='a'?120:n[3]==='g'?60:95,nx=ns.find(m=>m[0]>n[0]),leg=n[3]!=='s'&&nx&&nx[3]==='s'&&nx[0]===n[0]+n[2];
+  ivs.forEach(iv=>{const m=lm(n[1])+iv;le.push([n[0]*T,1,[144,m,v]],[(n[0]+n[2])*T+(leg?6:-2),0,[128,m,0]])})});
+ const ce=[];pr.forEach((r,b)=>{const rr=nr(r);[0,2,4].concat(ext()?[6]:[]).forEach(k=>{const m=base()-12+semi(rr+k);ce.push([b*16*T,1,[145,m,80]],[(b+1)*16*T-2,0,[129,m,0]])})});
+ const be=[];pr.forEach((r,b)=>(g.bs||[2,6,10,14]).forEach(x=>{const m=base()-24+semi(nr(r)),st0=(b*16+x)*T;be.push([st0,1,[146,m,100]],[st0+(g.bl||2)*T-2,0,[130,m,0]])}));
+ const ke=[];for(let b=0;b<4;b++)(g.kb||K).forEach(x=>{const st0=(b*16+x)*T;ke.push([st0,1,[153,36,110]],[st0+12,0,[137,36,0]])});
+ const hd=[77,84,104,100,0,0,0,6,0,1,0,5,0,96];
+ return new Uint8Array([...hd,...t0,...trk('Lead',le),...trk('Chords',ce),...trk('Bass',be),...trk('Kick',ke)]);
+}
+let dl=null;
+{try{dl={save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:'audio/midi'}));a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}}}catch(e){dl=null}if(dl)$('Ldlb').hidden=false}
+$('Ldlb').onclick=async()=>{
+ if(!dl)return;const f=fname();
+ try{await dl.save({filename:f+'.mid',data:midi()});$('Lmsg').textContent='Saved. Drag the .mid into Ableton: lead, chords, bass and kick are separate tracks.'}
+ catch(e){$('Lmsg').textContent=e&&e.code==='declined'?'Download cancelled.':'Download is not available in this view.'}
+};
+$('Lcpb').onclick=()=>{
+ const pr=prog(),t=fname()+'\nChords: '+pr.map(r=>chord(r).join(' ')).join(' | ')+'\nStep (1-64) · note · length in 16ths\n'+notes().map(n=>`${n[0]+1} · ${nn(lm(n[1]))} · ${n[2]}${n[3]==='a'?' · accent':n[3]==='s'?' · slide':n[3]==='g'?' · ghost':''}`).join('\n')+(syn().stab?'\nEach note is the bottom of a chord shape: +'+syn().stab.join(', +')+' semitones':'');
+ navigator.clipboard.writeText(t).then(()=>$('Lmsg').textContent='Copied.',()=>$('Lmsg').textContent='Copy is blocked here.');
+};
+
+/* ---------- lower sections ---------- */
+$('Ltypes').innerHTML=TYPES.map(([t,g,p,d,u])=>{const gg=G.find(x=>x.id===g);return `<button data-g="${g}" data-p="${p}"><strong>${t}</strong>${mroll(gg.pats[p].n)}<span>${d}</span><em>${u}</em></button>`}).join('');
+$('Ltypes').onclick=e=>{const b=e.target.closest('button[data-g]');if(!b)return;load(b.dataset.g,+b.dataset.p);$('Lstudio').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+{const L=f=>Math.log(f/20)/Math.log(500)*100;
+ $('Lroles').innerHTML=ROLES.map(([n,a,z,c,t])=>`<div class="fr"><strong>${n}</strong><div class="ft"><i class="${c}" style="left:${L(a)}%;width:${L(z)-L(a)}%"></i></div></div><div class="fr" style="margin-top:-6px"><span></span><small>${t}</small></div>`).join('');
+ $('Lrax').innerHTML=[[20,'20'],[50,'50'],[100,'100'],[200,'200'],[500,'500'],[1000,'1k'],[2000,'2k'],[5000,'5k'],[10000,'10k']].map(([f,l])=>`<span style="left:${L(f)}%">${l}</span>`).join('');}
+
+function roll(first){
+ const g=first?gen():G[Math.floor(Math.random()*G.length)],pi=first?st.p:Math.floor(Math.random()*g.pats.length),p=g.pats[pi];
+ const r=first?st.root:Math.floor(Math.random()*12),c=CON[Math.floor(Math.random()*CON.length)];
+ if(!first){load(g.id,pi);st.root=r;sync();renderGrid();renderMeters();save()}
+ $('LiT').textContent=`${g.name}: ${SN[p.sy]}`;
+ $('LiM').innerHTML=`<span>${NAMES[r]} ${MODES[g.mode][0].toLowerCase()}</span><span>${g.bpm} BPM</span><span>${g.role}</span>`;
+ $('LiC').textContent=c;
+ $('LiS').innerHTML=[`Set Ableton to ${g.bpm} BPM in ${NAMES[r]} ${MODES[g.mode][0].toLowerCase()}. Write the chords first: ${prog().map(x=>chord(x)[0]).join(' – ')}.`,g.s,`Apply the rule for 8 bars before breaking it. Then build the sound: ${g.r.split('.')[0]}.`].map(x=>`<li>${x}</li>`).join('');
+}
+$('Lroll').onclick=()=>roll(false);
+
+if(!G.some(g=>g.id===st.g))st.g='melodic';
+if(!MODES[st.mode])st.mode='minor';
+renderAll();roll(true);
+}
+</script>
+
+
+<script>
+{
+const NAMES=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+const ROWS=[15,12,10,8,7,5,3,2,0,-2,-4,-5];
+const DEG={15:'b3+',12:'oct',10:'b7',8:'b6',7:'5',5:'4',3:'b3',2:'2',0:'root','-2':'b7-','-4':'b6-','-5':'5-'};
+const K4=[0,4,8,12,16,20,24,28];
+const per=f=>{const o=[];for(let b=0;b<8;b++)f(b*4,b,o);return o};
+
+const G=[
+{id:'deep',name:'Deep house',bpm:122,range:'118–124',swing:56,kick:K4,sc:[25,.12],strat:'Avoid + light duck',
+syn:{w:'triangle',sub:.7,cut:520,res:2,env:700,dec:.28,sus:.5,gl:.05,drv:.15},
+u:'Warmth and swing. Deep house borrows from jazz, soul and gospel: minor 7th and 9th chords, Rhodes, round analogue bass. The bassline is a melodic part that moves with the chords and answers the keys or vocal rather than just pumping.',
+k:'The kick is soft and round, so the bass mostly plays in the gaps, on the & and the a of each beat, and leaves the downbeat to the kick. When a note does cross a kick, a gentle sidechain (2–4 dB) stops the low end piling up without killing the warmth.',
+r:'Analog or Drift. Osc 1 triangle or soft saw, Osc 2 sine for the sub. 24 dB low-pass at 300–600 Hz with a little filter envelope (decay about 200 ms) for the round "bwop". Amp: fast attack, decay 300 ms, sustain 50%. Glide 30–60 ms on legato notes. Saturator (Analog Clip, low drive) so it reads on small speakers.',
+no:'Root, fifth, flat seventh and octave. Follow the chord roots (i–iv or i–VI–VII are everywhere). Use one passing note to lead into each new chord.',
+a:'Too many notes. Deep house bass breathes. Fill every 16th and it turns into tech house.',
+l:'Kerri Chandler, Larry Heard (Mr. Fingers), Dennis Ferrer, Session Victim.',
+s:'Program the chords first. Play the bass on the root of each chord, then move every note off the beat by one or two 16ths.',
+pats:[
+{name:'Offbeat skip',n:[[2,0,2],[7,0,1],[10,0,2],[14,10,2],[18,0,2],[23,0,1],[26,7,2],[30,5,2]],
+w:'Notes start on the & and the a, right after each kick has decayed, so nothing collides. The jump to the flat seventh at the end of bar one sets up the fifth and fourth in bar two, which gives the line somewhere to go.'},
+{name:'Chord-root walk',n:[[2,0,2],[7,0,1],[11,12,1],[14,0,2],[18,-4,2],[23,-4,1],[27,8,1],[30,-2,2]],
+w:'The same rhythm across two chords, i then VI. The octave pop adds lift without adding low end, because the higher note\'s fundamental sits above the kick. The flat seventh at the end walks back to the root.'},
+{name:'Long and round',n:[[2,0,6],[10,0,5],[15,3,1],[18,-4,6],[26,-2,5],[31,-2,1]],
+w:'Fewer, longer notes that cross the kicks on purpose. The sidechain creates the pulse instead of the notes. Use this under busy chords or a vocal, and try the sidechain slider at 0% to hear why it is needed.'}]},
+
+{id:'deeptech',name:'Deep tech',bpm:124,range:'122–126',swing:55,kick:K4,sc:[45,.08],strat:'Avoid + fast duck',
+syn:{w:'sawtooth',sub:.8,cut:360,res:4,env:900,dec:.3,sus:.35,gl:.05,drv:.35},
+u:'Darker and more hypnotic than deep house. Fewer chords, more sub, and a bass that carries the whole track: often one or two notes, with the movement coming from the filter, rolling between the kicks for minutes at a time.',
+k:'The kick is tight and short so the bass can be big. The bass sits in every gap the kick leaves, and a fast sidechain (release 60–100 ms) locks the two into one rolling shape.',
+r:'Wavetable or Analog: saw plus square, slightly detuned, into a 24 dB low-pass at 250–450 Hz with some resonance. Filter envelope decay 150–250 ms. Automate cutoff slowly over 16–32 bars; that movement is the melody. Roar or Saturator for grit, then EQ Eight to keep the sub clean below 80 Hz.',
+no:'Root, with the minor third or flat seventh as a once-per-bar answer. Keep everything inside one octave.',
+a:'Changing notes too often. The tension comes from repetition plus filter movement, not from melody.',
+l:'Hot Since 82, Darius Syrossian, Steve Lawler.',
+s:'Pick one note. Put it on the & and the a of every beat, then add a single answer note at the end of each bar.',
+pats:[
+{name:'Rolling gaps',n:[[2,0,1],[3,0,1],[6,0,1],[7,0,1],[10,0,1],[11,0,1],[14,0,1],[15,3,1],[18,0,1],[19,0,1],[22,0,1],[23,0,1],[26,0,1],[27,0,1],[30,0,1],[31,-2,1]],
+w:'Two 16ths on the & and a of every beat. The bass speaks just as the kick dies, so the two interlock into one continuous rhythm. The last note of each bar is the only melody it needs.'},
+{name:'Sub pressure',n:[[1,0,3],[5,0,3],[9,0,3],[13,0,2],[15,3,1],[17,0,3],[21,0,3],[25,0,3],[29,-2,3]],
+w:'Each note starts one 16th after the kick and stops just before the next one. It is dense but never collides, and that tiny gap before each kick is what lets the kick punch through.'}]},
+
+{id:'tech',name:'Tech house',bpm:126,range:'124–128',swing:58,kick:K4,sc:[60,.06],strat:'Avoid + hard duck',
+syn:{w:'square',sub:.6,cut:650,res:3,env:1900,dec:.11,sus:.08,gl:0,drv:.45},
+u:'Groove first. Tech house basslines are short, bouncy and almost percussive: a hook built from two or three notes, heavy swing, and a pluck that clicks like a drum. The bassline is often the main hook of the whole track.',
+k:'The kick is loud with plenty of sub, so the bass is short and almost never sustains through a kick. Notes are usually 1/16 long on the offbeat 16ths, and a hard sidechain or volume shaper removes anything that does overlap.',
+r:'Drift or Operator: square or saw with a fast filter envelope (decay 80–150 ms, sustain near zero) for the pluck, short amp decay. Roar or Saturator, then Multiband Dynamics (OTT preset) for bite. High-pass the bass at about 35–40 Hz so the kick owns the very bottom.',
+no:'Root plus octave, with a minor third or fifth as the hook note. Octave jumps are the signature bounce.',
+a:'Long notes. If a tech house bass note rings into the next kick, the groove turns to mud.',
+l:'Fisher, Chris Lake, Michael Bibi, Cloonee.',
+s:'Put short notes on the & and a of every beat, set swing to 58%, then delete notes until it grooves.',
+pats:[
+{name:'Octave bounce',n:[[2,0,1],[3,12,1,'a'],[6,0,1],[10,0,1],[11,12,1,'a'],[13,0,1],[15,3,1],[18,0,1],[19,12,1,'a'],[22,0,1],[26,0,1],[27,12,1,'a'],[29,7,1],[30,5,1]],
+w:'Root then octave on the & and a. The low note gives weight, the octave gives the bounce. Every note is one 16th long, so each one is gone before the kick returns.'},
+{name:'Two-note hook',n:[[1,0,1],[3,0,1],[6,3,1],[9,0,1],[11,0,1],[14,-2,1],[17,0,1],[19,0,1],[22,3,1],[25,0,1],[27,5,1],[30,3,1]],
+w:'A syncopated rhythm on the e and a of the beat that ignores the obvious grid. It is short enough never to touch the kick and interesting enough to be the main hook.'},
+{name:'Offbeat stab',n:[[2,0,1],[6,0,1],[10,0,1],[14,0,1],[18,0,1],[22,0,1],[26,0,1],[30,7,1]],
+w:'The simplest tech house bass: one stab on every &. Kick down, bass up, hat on top. That is the classic up-down pump, and it is impossible for it to clash with the kick.'}]},
+
+{id:'melodic',name:'Melodic house & techno',bpm:122,range:'120–126',swing:50,kick:K4,sc:[50,.09],strat:'Avoid + sidechain',
+syn:{w:'sawtooth',sub:.5,cut:850,res:5,env:1500,dec:.17,sus:.22,gl:0,drv:.2},
+u:'Emotion and momentum. The bass is a rolling sequence, usually steady 16ths, that follows a slow minor chord progression. It carries the energy while pads and leads carry the emotion, and filter sweeps over long builds do the storytelling.',
+k:'The rolling 16ths skip the downbeat, so every beat becomes kick → bass → bass → bass. Kick and bass sound like one instrument playing a continuous stream, which is why it hypnotises.',
+r:'Analog or Wavetable: one saw (or two slightly detuned) into a 24 dB low-pass, resonance 20–30%, filter envelope decay 150–200 ms. Map cutoff to a macro and ride it up through the build. Sidechain with Glue Compressor or a volume shaper.',
+no:'Follow the chord roots. i–VI–III–VII is everywhere. Put the octave on the last 16th of each beat to make the roll ripple.',
+a:'Writing the bass before the chords. In this genre the bass is the progression, so decide the chords first.',
+l:'Tale Of Us, Adriatique, Mind Against, Innellea.',
+s:'Write four chords, one per half bar. Fill the three 16ths after each kick with the chord root, with the octave on the last one.',
+pats:[
+{name:'Rolling progression',n:per((s,b,o)=>{const c=[0,-4,3,-2][b>>1];o.push([s+1,c,1],[s+2,c,1,'a'],[s+3,c+12,1])}),
+w:'Three 16ths after every kick, the last one an octave up. The kick fills the fourth slot, so kick and bass make one unbroken 16th stream. The chord changing every half bar (i–VI–III–VII) gives it the emotion.'},
+{name:'Pulsing offbeats',n:per((s,b,o)=>{const c=[0,-4,3,-2][b>>1];o.push([s+2,c,2])}),
+w:'The half-speed version for intros and breakdowns: the & of each beat, held for an 8th. Same progression, much more space for a lead to breathe.'}]},
+
+{id:'prog',name:'Progressive house',bpm:123,range:'120–126',swing:50,kick:K4,sc:[40,.1],strat:'Avoid + sidechain',
+syn:{w:'sawtooth',sub:.6,cut:620,res:3,env:900,dec:.24,sus:.3,gl:.03,drv:.15},
+u:'Long journeys. Progressive basslines are hypnotic engines, often an offbeat or galloping pattern that stays almost the same for minutes while chords and textures evolve on top. The bass drives; it is not the hook.',
+k:'The galloping bass sits on the & and a after each kick, so the rhythm leans forward into the next beat. That forward lean is the progressive feel, and the kick never shares a step with the bass.',
+r:'Saw through a gentle low-pass plus a sine sub layer, medium decay (200–300 ms). Slow LFO or automation on cutoff across 32–64 bars. A touch of Chorus-Ensemble above 200 Hz only.',
+no:'Chord roots changing every bar or two. Fifths add drive without darkening the mood.',
+a:'Breaking the pattern every four bars. The genre rewards patience.',
+l:'Lane 8, Eric Prydz, Guy J, Yotto.',
+s:'Gallop: notes on the & and a after every kick. Change the note once per bar to follow your chords.',
+pats:[
+{name:'Gallop',n:per((s,b,o)=>{const c=[0,0,0,0,-4,-4,-2,-2][b];o.push([s+2,c,1,'a'],[s+3,c,1])}),
+w:'An 8th and a 16th after every kick: da-DUM-da, da-DUM-da. The pattern rushes toward each downbeat and the kick catches it. Chord changes are slow, so the motion feels endless.'},
+{name:'Offbeat with fifths',n:per((s,b,o)=>{const c=b<4?0:-4;o.push([s+2,b%2?c+7:c,2])}),
+w:'Offbeat 8ths alternating root and fifth. The fifth adds energy without changing the chord, so it works under any pad.'}]},
+
+{id:'techno',name:'Techno',bpm:132,range:'128–140',swing:50,kick:K4,sc:[55,.07],strat:'Tune + duck',
+syn:{w:'sawtooth',sub:.7,cut:400,res:3,env:700,dec:.09,sus:.04,gl:0,drv:.6},
+u:'Function and pressure. Techno bass is rarely a melody. It is either a rolling pulse locked to the kick or a low rumble made from the kick itself. Tension comes from repetition, distortion and slow change over many bars.',
+k:'The kick is the lead instrument. The bass fills the 16ths between kicks with very short notes in the same key as the kick, or it literally is the kick\'s tail. Tune the kick: with so few notes, a kick two semitones off the bass is all you hear.',
+r:'Operator or Analog: short saw or FM sine with fast pitch and filter envelopes, decay 60–120 ms, heavy Roar or Saturator. For rumble: send the kick to Hybrid Reverb (2–4 s), low-pass the return at about 200 Hz, saturate it, then sidechain it to the dry kick.',
+no:'One note, the key of the kick. Pitch movement is rare; change filter and distortion instead.',
+a:'A bass in a different key from the kick. Turn on "Tune kick to key" and hear how much tighter it gets.',
+l:'Ben Klock, Amelie Lens, Charlotte de Witte, Oscar Mulero.',
+s:'Turn on "Tune kick to key", put a note on the e, & and a of every beat, then shorten the notes until they tick.',
+pats:[
+{name:'Berlin roll',n:per((s,b,o)=>o.push([s+1,0,1,'g'],[s+2,0,1,'a'],[s+3,0,1])),
+w:'The bass fills the three 16ths after each kick, the classic rolling techno shape. Accents on the & make it push. With the kick tuned to the same note, the low end feels like one pulsing instrument.'},
+{name:'Rumble',syn:{w:'sine',sub:1,cut:170,res:1,env:60,dec:.25,sus:.4,drv:.7},n:per((s,b,o)=>o.push([s+1,0,3])),
+w:'A low, distorted tone that blooms after every kick and is ducked away before the next. In a real track you make this from the kick\'s reverb tail. Set sidechain to 0% and it becomes a drone; the ducking is the rhythm.'},
+{name:'Offbeat drive',n:per((s,b,o)=>{o.push([s+2,0,1,'a']);if(b%2)o.push([s+3,0,1,'g'])}),
+w:'Short offbeat hits with a ghost note every other beat. Hard and minimal, leaving room for percussion and stabs on top.'}]},
+
+{id:'downtempo',name:'Downtempo',bpm:98,range:'85–110',swing:60,kick:[0,7,10,16,26],clap:[8],hats:'8',sc:[15,.2],strat:'Share + light duck',
+syn:{w:'sine',sub:1,cut:320,res:1,env:250,dec:.9,sus:.85,gl:.11,drv:.12},
+u:'Space and weight. Slower tempos and broken beats leave long gaps, so the bass can sustain, slide and sing. Think sub-heavy sine basses and melodic lines borrowed from hip-hop, dub and trip-hop.',
+k:'With no four-on-the-floor, bass and kick often hit together on the downbeat and work as one sound. The bass then keeps sounding while the kick drops out. Use only a light sidechain; the long notes are the groove.',
+r:'Operator: sine or triangle with light saturation for harmonics, long decay and high sustain. Glide 80–150 ms with legato on for slides. A little chorus is fine above 200 Hz but keep the sub mono.',
+no:'Minor pentatonic works everywhere (root, b3, 4, 5, b7). Slide between root and fifth or flat seventh. Rests are part of the line.',
+a:'Filling the space with 16ths. Downtempo bass should feel unhurried.',
+l:'Bonobo, Nightmares on Wax, Massive Attack, Emancipator.',
+s:'Play a long root note on beat one with the kick, then slide to the fifth or seventh in the gap before the next kick.',
+pats:[
+{name:'Slide and hold',n:[[0,0,6],[8,-2,2,'s'],[12,0,4,'s'],[16,-4,6],[22,-5,2,'s'],[24,-2,6,'s']],
+w:'Bass and kick land together on beat one, then the bass keeps sounding through the gaps the broken beat leaves. Slides fill the spaces where a house bassline would add more notes.'},
+{name:'Dub walk',n:[[0,0,3],[6,3,2],[8,5,2],[11,7,3],[14,5,2],[16,0,3],[22,-2,2],[24,0,2],[27,-2,1],[28,-5,4]],
+w:'A melodic dub-style line in minor pentatonic. The notes all have different lengths, and that variety is what makes it sing.'}]},
+
+{id:'nudisco',name:'Nu disco',bpm:118,range:'110–122',swing:52,kick:K4,sc:[20,.1],strat:'Share + duck',
+syn:{w:'sawtooth',sub:.35,cut:1200,res:2,env:1600,dec:.15,sus:.3,gl:.03,drv:.25},
+u:'Disco\'s DNA through modern production: octave-jumping basslines, funk syncopation, and a bright, plucky tone (bass guitar, Juno or Moog). The bass is a lead instrument with real chord movement.',
+k:'The low note usually lands with the kick and the octave on the offbeat. It works because the low note is short and the octave\'s energy sits around 100–200 Hz, above the kick. A gentle sidechain keeps the downbeats from stacking up.',
+r:'Analog or Drift: saw plus pulse, low-pass at 1–1.5 kHz with a snappy filter envelope (decay 120–180 ms) and short amp decay. For bass-guitar flavour, use a plucky Operator patch through Amp and Cabinet. Chorus on a parallel high band only.',
+no:'Root–octave alternation, then walk between chord roots with passing notes. Major or minor, but always moving.',
+a:'Over-sidechaining. Disco should bounce, not pump.',
+l:'Purple Disco Machine, Todd Terje, Breakbot, Dimitri From Paris.',
+s:'Play 8ths alternating root (on the beat) and octave (off the beat). Change the root with the chords, then add a 16th pickup before each change.',
+pats:[
+{name:'Disco octaves',n:(()=>{const o=per((s,b,o)=>{const c=[0,0,0,0,-4,-4,-2,-2][b];o.push([s,c,1,'a'],[s+2,c+12,1])});o.push([15,-5,1],[31,-4,1]);return o.sort((x,y)=>x[0]-y[0])})(),
+w:'The low note shares the beat with the kick but is cut short; the octave lands on the &. Your ear hears one bouncing line, and the kick still punches through. Pickup notes lead into each chord change.'},
+{name:'Italo motor',syn:{dec:.07,sus:0,cut:900},n:per((s,b,o)=>{const c=b<4?0:-4;o.push([s,c,1,'a'],[s+1,c,1,'g'],[s+2,c+12,1],[s+3,c,1,'g'])}),
+w:'Constant 16ths, the engine of Italo and space disco. It works over a kick because every note is staccato, so the kick becomes one more 16th in the chain.'},
+{name:'Funk syncopation',n:[[0,0,1,'a'],[3,0,1],[5,12,1],[6,10,1],[8,7,1],[11,0,1],[14,3,1],[15,5,1],[16,-4,1,'a'],[19,-4,1],[21,8,1],[22,7,1],[24,5,1],[27,-2,1],[30,0,1],[31,-2,1]],
+w:'Downbeats mixed with notes on the e and a, plus quick passing notes, borrowed from funk bass players. The short notes and the gaps after them are the groove.'}]},
+
+{id:'garage',name:'UK garage',bpm:132,range:'128–136',swing:62,kick:[0,10,16,26],sc:[20,.1],strat:'Take turns',
+syn:{w:'square',sub:.9,cut:520,res:2,env:500,dec:.3,sus:.6,gl:.06,drv:.3},
+u:'Swung, skippy and bass-forward. The kick drops beats (the 2-step), so the bass fills where the kick isn\'t, often a sub with a little growl or an organ-style bass, in syncopated phrases with lots of swing.',
+k:'The kick only hits twice per bar, so the bass takes the spaces the kick leaves. Bass and kick take turns, which is exactly what creates the skip.',
+r:'Operator: sine plus a little saturation, or a square through a low-pass for a light growl. Medium decay. Pitch bends and slides into notes are classic.',
+no:'Root, minor third, fifth and flat seventh. Short phrases that answer each other from bar to bar.',
+a:'A straight grid. Without swing of about 60% or more, garage loses its skip.',
+l:'MJ Cole, Todd Edwards, El-B, Sammy Virji.',
+s:'Program the 2-step kick first. Put bass notes only where the kick isn\'t, then swing everything to about 62%.',
+pats:[
+{name:'Fill the gaps',n:[[3,0,2],[6,0,2],[12,3,2],[14,0,1],[19,0,2],[22,-2,2],[28,-5,2],[31,-4,1,'s']],
+w:'The 2-step kick hits beat one and the & of beat three. Every bass note lands where the kick isn\'t, so the two trade places and the bar skips instead of marching.'},
+{name:'Sub answer',n:[[4,0,3],[7,3,1],[12,5,2],[14,3,1],[20,0,3],[23,-2,1],[28,-4,2],[30,-5,2]],
+w:'Longer sub notes on beats two and four (where house would put the clap) answer the broken kick. The short note after each one gives the swing something to push against.'}]},
+
+{id:'afro',name:'Afro house',bpm:122,range:'118–124',swing:54,kick:K4,hats:'16',sc:[25,.08],strat:'Polyrhythm',
+syn:{w:'sine',sub:.9,cut:460,res:4,env:900,dec:.18,sus:.2,gl:.02,drv:.22,pe:12},
+u:'Polyrhythm. Afro house basslines are percussive and lock to the drums like another tom or conga. They are built on African rhythmic cells such as the 3-3-2, with call-and-response phrasing and a deep, rubbery sub.',
+k:'The four-on-the-floor kick is the steady grid and the bass plays a 3-3-2 cell against it. Only the first note of each cell lines up with a kick; the other two fall between kicks and pull against the grid, which creates forward motion.',
+r:'Operator: sine with a fast pitch envelope (+12 down to 0 in about 30 ms) for a tom-like boom, decay 150–250 ms, a little saturation. Many producers layer a marimba or log drum an octave up.',
+no:'Mostly root and fifth, with the flat seventh or octave as answers. Minor or Dorian chords on top.',
+a:'Quantising the life out of it. Nudge a few notes 5–15 ms late and vary velocity.',
+l:'Black Coffee, Keinemusik, Enoo Napa, Culoe De Song.',
+s:'Place notes on steps 1, 4 and 7 of every half bar (3-3-2). Then change the last note of each cell to answer the one before.',
+pats:[
+{name:'3-3-2 cell',n:[[0,0,1],[3,0,1,'a'],[6,7,1],[8,0,1],[11,0,1,'a'],[14,10,1],[16,0,1],[19,0,1,'a'],[22,7,1],[24,0,1],[27,5,1,'a'],[30,3,1]],
+w:'Three-three-two in every half bar. Only the first note of each cell sits on a kick, and it is short. The other two fall between kicks and pull against the straight grid.'},
+{name:'Call and response',n:[[3,0,1],[6,0,1],[10,3,1],[11,5,1,'a'],[14,0,2],[19,7,1,'a'],[22,5,1],[26,3,1],[27,0,1],[29,-2,2]],
+w:'Bar one asks, rising to the fourth. Bar two answers, falling back home from the fifth. That conversation, like two percussionists trading phrases, is the heart of afro house.'}]},
+
+{id:'acid',name:'Acid',bpm:128,range:'120–135',swing:52,kick:K4,sc:[20,.08],strat:'Split frequencies',
+syn:{w:'sawtooth',sub:0,cut:320,res:16,env:2600,dec:.16,sus:.15,gl:.08,drv:.55,hp:90},
+u:'The TB-303 sound: one saw or square through a screaming resonant filter, constant 16ths, with accents and slides programmed into the pattern. The squelch is the hook; the notes are almost secondary.',
+k:'Acid lines live mostly above the kick. The resonant peak at 300 Hz–2 kHz is where your ear goes. Keep the 303\'s low end modest (high-pass at 60–100 Hz, or let a separate sub do that job) and the kick keeps the bottom to itself, even though notes land on every kick.',
+r:'Any 303-style mono synth (Analog, Drift or a dedicated 303 plugin): saw, 24 dB low-pass, resonance 70–90%, high envelope amount, short decay. Accents raise volume and filter; slides tie notes with glide. Distort after the filter. Ride cutoff and resonance by hand.',
+no:'Root, octave, minor third and flat seventh. Jump to the octave on accents, slide between neighbours.',
+a:'Programming every note the same. Accents and slides make it talk.',
+l:'Phuture, DJ Pierre, Hardfloor, Josh Wink.',
+s:'Program 16 straight 16ths on the root. Move 3–4 of them to the octave with accents, and add slides on two.',
+pats:[
+{name:'Squelch',n:[[0,0,1],[1,0,1,'g'],[2,12,1,'a'],[3,0,1],[4,0,1],[5,10,1,'s'],[6,12,1,'a'],[7,0,1],[8,0,1],[9,3,1],[10,0,1,'a'],[11,15,1,'s'],[12,12,1],[13,0,1],[14,7,1,'a'],[15,10,1,'s'],[16,0,1],[17,0,1,'g'],[18,12,1,'a'],[19,0,1],[20,3,1],[21,5,1,'s'],[22,7,1,'a'],[23,0,1],[24,0,1],[25,12,1,'a'],[26,10,1,'s'],[27,7,1],[28,0,1],[29,3,1,'a'],[30,0,1],[31,-2,1,'s']],
+w:'Every 16th is filled, yet it never fights the kick, because the line is high-passed and its energy sits in the resonant peak far above 60 Hz. Accents (light top edge) open the filter; slides glide into the next pitch.'},
+{name:'Sparse acid',n:[[2,0,1],[3,12,1,'a'],[6,0,1],[7,10,1,'s'],[10,0,1],[11,12,1,'a'],[14,3,1,'s'],[15,0,1],[18,0,1],[19,15,1,'a'],[22,12,1,'s'],[23,10,1,'s'],[26,0,1],[27,12,1,'a'],[30,7,1,'s'],[31,0,1]],
+w:'The same vocabulary in the offbeat pairs only. Good for house tempos and for letting a vocal or chord sit on the downbeats.'}]},
+
+{id:'minimal',name:'Minimal',bpm:126,range:'124–128',swing:57,kick:K4,sc:[0,.08],strat:'Avoid',
+syn:{w:'sine',sub:.8,cut:520,res:6,env:600,dec:.09,sus:0,gl:0,drv:.1,pe:7},
+u:'Micro-groove. Tiny, dry sub blips, lots of silence, and long loops that change almost invisibly. The Romanian strain (rominimal) adds jazzy samples and shuffled, off-grid placement. The bass is often just a few short notes across a 2- or 4-bar phrase.',
+k:'With so little going on, every bass note is exposed against the kick, so notes go where the kick isn\'t and stay very short (under 100 ms). Often there is no sidechain at all, because the arrangement already leaves room.',
+r:'Operator: sine with a small pitch envelope for a blip and a very short decay, or a filtered square with resonance for a rubbery "boing". Dry and mono: no reverb on the low end.',
+no:'Two or three notes across a long phrase, with small intervals: root, b3, b7.',
+a:'Symmetry. Make bar two different from bar one, and leave one obvious gap.',
+l:'Ricardo Villalobos, Raresh, Rhadoo, Petre Inspirescu.',
+s:'Put three short notes in two bars, none on a kick. Swing to about 57% and nudge one note late.',
+pats:[
+{name:'Blips',n:[[3,0,1],[9,0,1],[14,3,1],[22,0,1],[27,-2,1],[29,0,1]],
+w:'Six notes in two bars, none on a kick, and bar two is not a copy of bar one. The silence makes each blip feel placed rather than programmed.'},
+{name:'Rubber',syn:{w:'square',cut:380,res:9,env:500,pe:0},n:[[1,0,1],[6,0,1],[11,10,1],[13,0,1],[19,0,1],[25,3,1],[30,0,1]],
+w:'A resonant square in place of the sine gives the boing. The placement is irregular (the e of one beat, the & of another), so the loop feels longer than two bars.'}]}
+];
+
+const LEN={
+deep:['Usually 2 or 4 bars. When the chords run over four bars, the bass loop does too. Expect a small change (a fill or a different last note) every 4th or 8th bar.',
+[['Intro',0,'Out'],['Groove',2,'Full'],['Break',1,'Long notes'],['Main',3,'Full + fills'],['Outro',0,'Out']],
+'Of all these genres, deep house changes least. The same line usually runs through the whole track. In the breakdown it either drops out or switches to long notes on the chord roots, then the groove version comes back. Intros and outros are often 16–32 bars of drums only so DJs can mix.'],
+deeptech:['1 or 2 bars, repeated for a very long time. The note pattern barely changes.',
+[['Intro',1,'Filtered'],['Build',2,'Opening'],['Break',0,'Out'],['Drop',3,'Full sub'],['Outro',1,'Filtered']],
+'The movement comes from automation rather than new notes: cutoff, drive and envelope amount change slowly over 16–64 bars. The breakdown pulls the bass out or leaves a filtered hint, so its return on the drop is the big moment.'],
+tech:['1 or 2 bars. The hook has to be recognisable instantly, so it stays short. A fill or variation at the end of each 8-bar phrase is common.',
+[['Intro',0,'Out'],['Groove',2,'Full'],['Build',1,'High-passed'],['Drop',3,'Full'],['Drop 2',3,'Variation']],
+'In tech house the bassline usually is the drop. Before it, the bass is removed or high-passed under a riser, and the drop hits when the full bass comes back with the kick. A second drop often keeps the rhythm but changes a note or adds an octave jump so it feels new.'],
+melodic:['Set by the chord progression, usually 4 or 8 bars. The examples here fit four chords into 2 bars. With one chord per bar the loop is 4 bars, and with two bars per chord it is 8.',
+[['Intro',1,'Low-passed'],['Groove',2,'Full'],['Break',0,'Out'],['Build',1,'Filter rising'],['Drop',3,'Full roll']],
+'The rhythm stays the same throughout and the filter tells the story. The breakdown drops the bass for pads and the lead. The build brings the roll back low-passed and opens the cutoff over 8–16 bars, so the drop is the moment it is fully open.'],
+prog:['4 or 8 bars, following slow chord changes. Some tracks hold one line for the whole track and change only the chords above it.',
+[['Intro',1,'Filtered'],['Groove',2,'Full'],['Break',1,'Held notes'],['Build',2,'Opening'],['Drop',3,'Full']],
+'Progressive changes the bass very gradually. The filter opens over 32–64 bars, and the breakdown often swaps the gallop for long held notes under the chords before the gallop returns.'],
+techno:['1 bar, sometimes a single beat repeated. In techno the loop is a texture, not a phrase.',
+[['Intro',1,'Rumble only'],['Groove',2,'Full'],['Peak',3,'More drive'],['Break',1,'Rumble'],['Outro',1,'Thinned']],
+'Many techno tracks have no real drop. They are built for DJs, so the bass changes through slow automation (distortion, cutoff, decay) and by adding or muting layers every 8–16 bars. Where there is a breakdown, the rumble often keeps going while the rolling bass is muted.'],
+downtempo:['4 to 8 bars, written more like a song. Different sections can have different lines.',
+[['Intro',0,'Out'],['Verse',2,'Main line'],['Chorus',3,'New line'],['Bridge',1,'Sparse'],['Outro',2,'Main line']],
+'Downtempo follows song structure more than club structure. The bass often changes between verse and chorus, and taking it out for a section is one of the strongest moves you have.'],
+nudisco:['4 or 8 bars, following the chords, with a fill at the end of each 8-bar phrase, the way a disco bass player would play it.',
+[['Intro',1,'Roots only'],['Verse',2,'Groove'],['Chorus',3,'Busier'],['Break',0,'Out'],['Chorus',3,'Full + fills']],
+'Nu disco treats the bass like a band\'s bass player. The rhythm stays recognisable, but the line changes with the sections: simpler in the verse, busier in the chorus, out or just roots in the break.'],
+garage:['2 or 4 bars, with the last bar answering the first. Vocal garage often runs 8 bars.',
+[['Intro',1,'Filtered'],['Verse',2,'Main line'],['Build',0,'Out'],['Drop',3,'Heavier line'],['Outro',2,'Main line']],
+'In vocal garage the bass follows the song: one line under the verse, often a heavier or different line for the drop or hook. In speed garage and bassline styles the drop is a completely new, louder bass riff.'],
+afro:['2 or 4 bars, and very consistent. The variation lives in the percussion, not the bass.',
+[['Intro',0,'Out'],['Groove',2,'Full'],['Break',0,'Out'],['Build',1,'Filtered'],['Drop',2,'Full']],
+'The bass cell usually stays the same all the way through so it can lock with the percussion. Energy comes from adding and removing percussion layers. The bass drops out in the breakdown and returns unchanged on the drop.'],
+acid:['1 or 2 bars. A 303 pattern is natively 16 steps (one bar), and many classics loop one bar the whole way through.',
+[['Intro',1,'Filter closed'],['Groove',2,'Half open'],['Build',3,'Resonance up'],['Peak',3,'Wide open'],['Outro',1,'Closing']],
+'The notes rarely change; the cutoff, resonance and envelope knobs do. A typical acid track keeps the filter closed in the quiet parts and opens it over 16–32 bars toward the peak. Record that automation live.'],
+minimal:['2 to 4 bars, sometimes odd lengths (3, 5 or 6 bars) that drift against the 4-bar drum loop, so the line lands differently each time round.',
+[['Intro',1,'Hint'],['Groove',2,'Full'],['Shift',2,'Small change'],['Groove',2,'Full'],['Outro',1,'Hint']],
+'Minimal has no big drops. The bass changes in tiny steps every 16–32 bars: one note moved, one added, the filter opened slightly. Each change is small, but together they keep the track moving.']
+};
+
+const ARCH=[
+['Offbeat pump','tech',2,'One short note on every &. The simplest way to stay out of the kick\'s way.','Tech house, techno, progressive'],
+['Rolling 16ths','techno',0,'Three notes after every kick. Kick and bass merge into one stream.','Techno, melodic, deep tech'],
+['Gallop','prog',0,'The & and a after each kick. Leans forward into the next beat.','Progressive, melodic, trance'],
+['Syncopated skip','deep',0,'Notes on the & and a, changing rhythm from bar to bar.','Deep house, garage'],
+['Octave bounce','tech',0,'Low note then octave on adjacent 16ths. Weight then lift.','Tech house, nu disco'],
+['Disco octaves','nudisco',0,'Root on the beat, octave on the &. Short low note under the kick.','Nu disco, disco house, funky house'],
+['Long and ducked','deep',2,'Sustained notes, with the sidechain making the pulse.','Deep house, melodic intros, dub techno'],
+['Sustain and slide','downtempo',0,'Long notes that glide. Space instead of density.','Downtempo, organic house, trip-hop'],
+['Take turns','garage',0,'The bass fills only where a broken kick isn\'t.','UK garage, breaks, bass music'],
+['3-3-2 polyrhythm','afro',0,'Notes on steps 1, 4 and 7. Rubs against the four-on-the-floor.','Afro house, Latin house, tribal'],
+['303 squelch','acid',0,'Every 16th with accents and slides. Lives above the kick.','Acid house, acid techno'],
+['Sparse blips','minimal',0,'Few, tiny notes. Silence does the work.','Minimal, rominimal, microhouse']
+];
+
+const FIVE=[
+['Avoid','Place notes only between kicks. Nothing to fix later, because they never meet.','deeptech',0],
+['Duck','Let notes cross the kick and sidechain the bass down for 60–150 ms on each hit. The ducking itself becomes the pulse.','deep',2],
+['Tune','Tune the kick\'s tail to the root (or fifth) of the bass, so where they overlap they reinforce each other instead of beating.','techno',0],
+['Split','Give the kick the sub and keep the bass\'s energy above 100 Hz. That is how acid and most leads get away with notes on every kick.','acid',0],
+['Take turns','Move the kick. With a broken kick, bass and kick alternate, and the gaps become the groove.','garage',0]
+];
+
+const CON=['Use only the root and its octave for the first 8 bars.','Leave beat one empty in every bar. The kick owns it.','Every note must be one 16th long. Get the groove from placement only.','Write the chords first, then play only their roots.','One note only. Make it move with filter automation over 16 bars.','Bar two must answer bar one: same rhythm, different last note.','No note may sound on the step right before a kick.','The flat seventh is your only passing note.','Swing to 60% and nudge one note 10 ms late.','Start with a long note and halve its length until the kick punches through.','Copy the rhythm of your hi-hat or percussion, then choose notes for it.','Mute the kick, write a line you would hum, then bring the kick back and delete the notes that clash.'];
+
+const $=id=>document.getElementById(id);
+let st={g:'deep',p:0,root:5,oct:0,bpm:122,swing:56,sc:25,kick:true,bass:true,hats:true,tune:false,len:1};
+try{Object.assign(st,JSON.parse(localStorage.getItem('basslab1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('basslab1',JSON.stringify(st))}catch(e){}};
+const edits={},hist={};
+const gen=()=>G.find(g=>g.id===st.g)||G[0];
+const pat=()=>gen().pats[st.p]||gen().pats[0];
+const key=()=>st.g+':'+st.p;
+const notes=()=>(edits[key()]&&edits[key()].n)||pat().n;
+const kicks=()=>(edits[key()]&&edits[key()].k)||gen().kick;
+const syn=()=>Object.assign({},gen().syn,pat().syn||{});
+const rootMidi=()=>29+((st.root-5+12)%12);
+const baseMidi=()=>rootMidi()+12*st.oct;
+const mtof=m=>440*2**((m-69)/12);
+const nn=m=>NAMES[((m%12)+12)%12]+(Math.floor(m/12)-1);
+const kickF=()=>{const r=mtof(rootMidi());return st.tune?(r>66?r/2:r):50};
+const hz=f=>f<100?f.toFixed(1):Math.round(f);
+
+/* ---------- audio ---------- */
+let ctx,master,bus,hp,shp,trim,duck,noise,timer,next=0,cur=0,q=[],playing=false;
+function initAudio(){
+ ctx=new (window.AudioContext||window.webkitAudioContext)();
+ master=ctx.createGain();master.gain.value=.75;
+ const comp=ctx.createDynamicsCompressor();comp.threshold.value=-8;comp.ratio.value=4;
+ master.connect(comp);comp.connect(ctx.destination);
+ bus=ctx.createGain();bus.gain.value=.55;hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=25;
+ shp=ctx.createWaveShaper();trim=ctx.createGain();duck=ctx.createGain();
+ bus.connect(hp);hp.connect(shp);shp.connect(trim);trim.connect(duck);duck.connect(master);
+ noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ applySyn();
+}
+function applySyn(){
+ if(!ctx)return;const s=syn();hp.frequency.value=s.hp||25;
+ const k=(s.drv||0)*40,c=new Float32Array(1024);
+ for(let i=0;i<1024;i++){const x=i/511.5-1;c[i]=(1+k)*x/(1+k*Math.abs(x))}
+ shp.curve=c;trim.gain.value=1/(1+(s.drv||0)*.9);
+}
+function nz(t,type,f,qv,dec,vol){
+ const s=ctx.createBufferSource();s.buffer=noise;const fl=ctx.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=qv;
+ const g=ctx.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dec);
+ s.connect(fl);fl.connect(g);g.connect(master);s.start(t,Math.random()*.5);s.stop(t+dec+.02);
+}
+function kick(t){
+ const o=ctx.createOscillator(),g=ctx.createGain(),f=kickF();
+ o.frequency.setValueAtTime(175,t);o.frequency.exponentialRampToValueAtTime(f,t+.07);
+ g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.001,t+.42);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+.45);
+ nz(t,'highpass',3500,.7,.012,.22);
+}
+function duckAt(t){
+ const a=st.sc/100;if(!a)return;const r=gen().sc[1];
+ duck.gain.cancelScheduledValues(t);duck.gain.setTargetAtTime(1-a*.95,t,.004);duck.gain.setTargetAtTime(1,t+.025,r/3);
+}
+function voice(n,t,sd,prevOff){
+ const s=syn(),f=mtof(baseMidi()+n[1]),v=n[3]==='a'?1:n[3]==='g'?.42:.72,dur=Math.max(.03,n[2]*sd-.006);
+ const o=ctx.createOscillator(),o2=ctx.createOscillator(),og=ctx.createGain(),sg=ctx.createGain(),lp=ctx.createBiquadFilter(),g=ctx.createGain();
+ o.type=s.w;o2.type='sine';og.gain.value=.7;sg.gain.value=s.sub*.7;
+ for(const x of [o,o2]){
+  if(n[3]==='s'&&prevOff!=null){const pf=mtof(baseMidi()+prevOff);x.frequency.setValueAtTime(pf,t);x.frequency.exponentialRampToValueAtTime(f,t+(s.gl||.06))}
+  else if(s.pe){x.frequency.setValueAtTime(f*2**(s.pe/12),t);x.frequency.exponentialRampToValueAtTime(f,t+.035)}
+  else x.frequency.setValueAtTime(f,t);
+ }
+ lp.type='lowpass';lp.Q.value=s.res;
+ lp.frequency.setValueAtTime(Math.min(s.cut+s.env*(n[3]==='a'?1.6:1),16000),t);lp.frequency.setTargetAtTime(s.cut,t+.002,s.dec/3);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.setTargetAtTime(v*s.sus,t+.004,s.dec/3);g.gain.setTargetAtTime(0,t+dur,.012);
+ o.connect(og);o2.connect(sg);og.connect(lp);sg.connect(lp);lp.connect(g);g.connect(bus);
+ o.start(t);o2.start(t);o.stop(t+dur+.12);o2.stop(t+dur+.12);
+}
+function step(s,t){
+ const g=gen(),sd=60/st.bpm/4,ks=kicks();
+ if(st.kick&&ks.includes(s)){kick(t);duckAt(t)}
+ if(st.hats){
+  const h=g.hats||'off';
+  if(h==='16')nz(t,'highpass',8000,.7,.04,s%4===2?.16:.05);
+  else if(h==='8'){if(s%2===0)nz(t,'highpass',7500,.7,.05,s%4===2?.15:.07)}
+  else if(s%4===2)nz(t,'highpass',7500,.7,.05,.16);
+  const cl=g.clap||[4,12];if(cl.includes(s%16))nz(t,'bandpass',1300,.9,.16,.45);
+ }
+ if(st.bass){const ns=notes();ns.forEach((n,i)=>{if(n[0]===s){const p=i>0?ns[i-1]:ns[ns.length-1];voice(n,t,sd,p?p[1]:null)}})}
+}
+function sched(){
+ const sd=60/st.bpm/4,sw=st.swing/100;
+ while(next<ctx.currentTime+.12){step(cur,next);q.push([cur,next]);next+=2*sd*(cur%2?1-sw:sw);cur=(cur+1)%32}
+}
+function draw(){
+ if(!playing)return;
+ while(q.length&&q[0][1]<=ctx.currentTime){const ph=$('ph');if(ph){ph.style.gridColumn=String(q[0][0]+2);ph.hidden=false}q.shift()}
+ requestAnimationFrame(draw);
+}
+function play(){
+ try{if(!ctx)initAudio();ctx.resume()}catch(e){$('msg').textContent='Audio is not available in this browser.';return}
+ if(playing){stop();return}
+ playing=true;cur=0;q=[];next=ctx.currentTime+.06;timer=setInterval(sched,25);sched();requestAnimationFrame(draw);
+ $('play').textContent='Stop';$('play').setAttribute('aria-pressed','true');
+}
+function stop(){
+ playing=false;clearInterval(timer);const ph=$('ph');if(ph)ph.hidden=true;
+ $('play').textContent='Play';$('play').setAttribute('aria-pressed','false');
+}
+
+/* ---------- render ---------- */
+const mini=(ks,ns)=>{let a='',b='';for(let s=0;s<16;s++){a+=`<i class="${ks.includes(s)?'k':''}"></i>`;b+=`<i class="${ns.some(n=>s>=n[0]&&s<n[0]+n[2])?'n':''}"></i>`}return `<div class="mini" aria-hidden="true">${a}${b}</div>`};
+function renderChips(){
+ $('chips').innerHTML=G.map(g=>`<button data-g="${g.id}" aria-pressed="${g.id===st.g}">${g.name}</button>`).join('');
+ const on=$('chips').querySelector('[aria-pressed=true]');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function renderPats(){$('pats').innerHTML=gen().pats.map((p,i)=>`<button data-p="${i}" aria-pressed="${i===st.p}">${p.name}</button>`).join('')}
+function renderGrid(){
+ const ns=notes(),ks=kicks(),b=baseMidi();let h='';
+ for(let s=0;s<32;s++)h+=`<div class="hd" style="grid-row:1;grid-column:${s+2}">${s%4===0?(s<16?'1.':'2.')+(s%16/4+1):''}</div>`;
+ h+=`<div class="lb" style="grid-row:2;grid-column:1">Kick</div>`;
+ for(let s=0;s<32;s++)h+=`<div class="c kc${s%4===0?' bt':''}${s===16?' br':''}${ks.includes(s)?' hit':''}" data-r="k" data-s="${s}" style="grid-row:2;grid-column:${s+2}"></div>`;
+ ROWS.forEach((off,r)=>{
+  h+=`<div class="lb" style="grid-row:${r+3};grid-column:1">${NAMES[((b+off)%12+12)%12]}<small>${DEG[off]}</small></div>`;
+  for(let s=0;s<32;s++)h+=`<div class="c${off===0?' root':''}${s%4===0?' bt':''}${s===16?' br':''}" data-r="${off}" data-s="${s}" style="grid-row:${r+3};grid-column:${s+2}"></div>`;
+ });
+ ns.forEach((n,i)=>{
+  const x=ks.some(k=>k>=n[0]&&k<n[0]+n[2]);
+  h+=`<div class="nt${n[3]?' f'+n[3]:''}${x?' x':''}" data-i="${i}" title="${nn(b+n[1])}, ${n[2]}/16" style="grid-row:${ROWS.indexOf(n[1])+3};grid-column:${n[0]+2}/span ${Math.min(n[2],32-n[0])}"></div>`;
+ });
+ h+=`<div id="ph" hidden style="grid-row:1/-1;grid-column:2"></div>`;
+ const gr=$('grid');gr.innerHTML=h;gr.style.gridTemplateRows=`20px 30px repeat(${ROWS.length},22px)`;
+}
+function renderMeters(){
+ const ns=notes(),ks=kicks(),hit=ks.filter(k=>ns.some(n=>k>=n[0]&&k<n[0]+n[2])).length;
+ $('colT').textContent=`${hit} of ${ks.length} kicks share a step with the bass`;
+ $('colB').style.width=(hit/ks.length*100)+'%';
+ $('colP').textContent=hit===0?'Clean: the bass never sounds on a kick step, so this pattern needs little or no sidechain.':
+  gen().strat==='Split frequencies'?'These overlaps are fine because the bass is high-passed and its energy sits above the kick.':
+  `These overlaps rely on ${st.sc>0?'the sidechain':'short notes'}. Set sidechain to 0% and then back to ${gen().sc[0]||40}% to hear the difference.`;
+ const b=baseMidi(),fs=ns.map(n=>mtof(b+n[1])),lo=Math.min(...fs),hi=Math.max(...fs),kf=kickF(),s=syn();
+ const L=f=>Math.max(0,Math.min(100,Math.log(f/20)/Math.log(40)*100));
+ const row=(lab,a,z,c,txt)=>`<div class="fr"><span>${lab}</span><div class="ft"><i class="${c}" style="left:${L(a)}%;width:${Math.max(1.2,L(z)-L(a))}%"></i><span style="left:${Math.min(L(z)+1,78)}%">${txt}</span></div></div>`;
+ $('fq').innerHTML=row('Kick tail',kf*.94,kf*1.06,'',`${hz(kf)} Hz${st.tune?' (tuned)':''}`)+
+  row('Kick punch',kf,175,'',`sweeps 175 → ${hz(kf)} Hz`)+
+  row('Bass notes',lo,hi,'b',`${hz(lo)}–${hz(hi)} Hz`)+
+  row('Bass harmonics',lo*2,Math.min(800,(s.w==='sine'?3:8)*hi),'h',s.w==='sine'?'few (sine)':'rich, add saturation')+
+  (s.hp&&s.hp>40?row('Bass high-pass',20,s.hp,'h',`cut below ${s.hp} Hz`):'');
+ $('ax').innerHTML=[20,40,60,100,200,400,800].map(f=>`<span style="left:${L(f)}%">${f}</span>`).join('');
+}
+function renderInfo(){
+ const g=gen(),p=pat();
+ $('gN').textContent=g.name;
+ $('gM').innerHTML=`<span>${g.range} BPM</span><span>Swing ${g.swing}%</span><span class="s">Kick strategy: ${g.strat}</span>`;
+ $('gU').textContent=g.u;$('gK').textContent=g.k;$('pN').textContent='This pattern: '+p.name;$('pW').textContent=p.w;
+ const le=LEN[g.id];$('gLe').textContent=le[0];$('gAt').textContent=le[2];
+ $('gAr').innerHTML=le[1].map(([n,l,t])=>`<div><u><i class="${l?'':'z'}" style="height:${[4,18,36,54][l]}px"></i></u><b>${n}</b><span>${t}</span></div>`).join('');
+ $('gS').textContent=g.s;$('gR').textContent=g.r;$('gNo').textContent=g.no;$('gA').textContent=g.a;$('gL').textContent=g.l;
+}
+function sync(){
+ $('bpm').value=st.bpm;$('key').value=st.root;$('oct').value=st.oct;$('sw').value=st.swing;$('swv').textContent=st.swing+'%';
+ $('sc').value=st.sc;$('scv').textContent=st.sc+'%';$('len').value=st.len;
+ [['tk','kick'],['tb','bass'],['th','hats'],['tt','tune']].forEach(([id,k])=>$(id).setAttribute('aria-pressed',String(!!st[k])));
+}
+function renderAll(){renderChips();renderPats();renderGrid();renderMeters();renderInfo();sync();applySyn()}
+function load(id,pi){
+ st.g=id;st.p=pi||0;const g=gen();st.bpm=g.bpm;st.swing=g.swing;st.sc=g.sc[0];renderAll();save();
+}
+
+/* ---------- editing ---------- */
+function edit(fn){
+ const k=key();(hist[k]=hist[k]||[]).push(edits[k]?JSON.stringify(edits[k]):null);
+ const c={n:notes().map(a=>a.slice()),k:kicks().slice()};fn(c);c.n.sort((x,y)=>x[0]-y[0]);c.k.sort((x,y)=>x-y);edits[k]=c;
+ renderGrid();renderMeters();
+}
+$('grid').addEventListener('click',e=>{
+ const nt=e.target.closest('.nt');
+ if(nt){const i=+nt.dataset.i;edit(c=>c.n.splice(i,1));return}
+ const c=e.target.closest('.c');if(!c)return;const s=+c.dataset.s;
+ if(c.dataset.r==='k'){edit(x=>{const j=x.k.indexOf(s);j<0?x.k.push(s):x.k.splice(j,1)});return}
+ const off=+c.dataset.r,len=Math.min(st.len,32-s);
+ edit(x=>{x.n=x.n.filter(n=>!(n[0]>=s&&n[0]<s+len)&&!(s>=n[0]&&s<n[0]+n[2]));x.n.push([s,off,len])});
+});
+$('undo').onclick=()=>{const k=key(),h=hist[k];if(!h||!h.length)return;const v=h.pop();if(v)edits[k]=JSON.parse(v);else delete edits[k];renderGrid();renderMeters()};
+$('reset').onclick=()=>{delete edits[key()];hist[key()]=[];renderGrid();renderMeters()};
+
+/* ---------- controls ---------- */
+$('key').innerHTML=NAMES.map((n,i)=>`<option value="${i}">${n} minor</option>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)load(b.dataset.g,0)};
+$('pats').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.p=+b.dataset.p;renderPats();renderGrid();renderMeters();renderInfo();applySyn();save()};
+$('play').onclick=play;
+$('bpm').onchange=()=>{st.bpm=Math.max(60,Math.min(180,+$('bpm').value||120));$('bpm').value=st.bpm;save()};
+$('key').onchange=()=>{st.root=+$('key').value;renderGrid();renderMeters();save()};
+$('oct').onchange=()=>{st.oct=+$('oct').value;renderGrid();renderMeters();save()};
+$('sw').oninput=()=>{st.swing=+$('sw').value;$('swv').textContent=st.swing+'%';save()};
+$('sc').oninput=()=>{st.sc=+$('sc').value;$('scv').textContent=st.sc+'%';renderMeters();save()};
+$('len').onchange=()=>{st.len=+$('len').value;save()};
+[['tk','kick'],['tb','bass'],['th','hats'],['tt','tune']].forEach(([id,k])=>$(id).onclick=()=>{st[k]=!st[k];sync();renderMeters();save()});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('bassApp').hidden&&!e.target.closest('input,select,button,textarea,a')){e.preventDefault();play()}});
+
+/* ---------- export ---------- */
+const fname=()=>`${gen().name} - ${pat().name} - ${NAMES[st.root]} minor ${st.bpm} bpm`.replace(/[^A-Za-z0-9 ._-]/g,'').replace(/\s+/g,' ').trim();
+function midi(){
+ const T=24,b=baseMidi(),ns=notes(),ks=kicks(),u=[];
+ const vlq=n=>{const a=[n&127];while(n>>=7)a.unshift((n&127)|128);return a};
+ const txt=s=>[...new TextEncoder().encode(s)];
+ const trk=(name,ev)=>{
+  ev.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);let t=0,d=[0,255,3,...vlq(name.length),...txt(name)];
+  for(const e of ev){d.push(...vlq(e[0]-t),...e[2]);t=e[0]}
+  d.push(0,255,47,0);return [77,84,114,107,(d.length>>>24)&255,(d.length>>16)&255,(d.length>>8)&255,d.length&255,...d];
+ };
+ const us=Math.round(6e7/st.bpm);
+ const t0=trk('Tempo',[[0,0,[255,81,3,(us>>16)&255,(us>>8)&255,us&255]],[0,0,[255,88,4,4,2,24,8]]]);
+ const be=[];ns.forEach((n,i)=>{
+  const m=b+n[1],v=n[3]==='a'?120:n[3]==='g'?60:95,nx=ns[i+1];
+  const off=(n[0]+n[2])*T+(nx&&nx[3]==='s'&&nx[0]===n[0]+n[2]?6:-2);
+  be.push([n[0]*T,1,[144,m,v]],[off,0,[128,m,0]]);
+ });
+ const ke=[];ks.forEach(k=>ke.push([k*T,1,[153,36,110]],[k*T+12,0,[137,36,0]]));
+ const hd=[77,84,104,100,0,0,0,6,0,1,0,3,0,96];
+ return new Uint8Array([...hd,...t0,...trk('Bass',be),...trk('Kick',ke)]);
+}
+let dl=null;
+{try{dl={save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:'audio/midi'}));a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}}}catch(e){dl=null}if(dl)$('dlb').hidden=false}
+$('dlb').onclick=async()=>{
+ if(!dl)return;const f=fname();
+ try{await dl.save({filename:f+'.mid',data:midi()});$('msg').textContent='Saved. Drag the .mid into Ableton.'}
+ catch(e){$('msg').textContent=e&&e.code==='declined'?'Download cancelled.':'Download is not available in this view.'}
+};
+$('cpb').onclick=()=>{
+ const b=baseMidi(),t=fname()+'\nStep (1-32) · note · length in 16ths\n'+notes().map(n=>`${n[0]+1} · ${nn(b+n[1])} · ${n[2]}${n[3]==='a'?' · accent':n[3]==='s'?' · slide':n[3]==='g'?' · ghost':''}`).join('\n')+'\nKick steps: '+kicks().map(k=>k+1).join(', ');
+ navigator.clipboard.writeText(t).then(()=>$('msg').textContent='Copied.',()=>$('msg').textContent='Copy is blocked here.');
+};
+
+/* ---------- lower sections ---------- */
+$('five').innerHTML=FIVE.map(([t,d,g,p])=>{const gg=G.find(x=>x.id===g);return `<article><b>${t}</b>${mini(gg.kick,gg.pats[p].n)}<p>${d}</p><button data-g="${g}" data-p="${p}">Hear it: ${gg.name}</button></article>`}).join('');
+$('archG').innerHTML=ARCH.map(([t,g,p,d,u])=>{const gg=G.find(x=>x.id===g);return `<button data-g="${g}" data-p="${p}"><strong>${t}</strong>${mini(gg.kick,gg.pats[p].n)}<span>${d}</span><em>${u}</em></button>`}).join('');
+const jump=e=>{const b=e.target.closest('button[data-g]');if(!b)return;load(b.dataset.g,+b.dataset.p);$('studio').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('five').onclick=jump;$('archG').onclick=jump;
+
+function roll(first){
+ const g=first?gen():G[Math.floor(Math.random()*G.length)],pi=first?st.p:Math.floor(Math.random()*g.pats.length),p=g.pats[pi];
+ const r=first?st.root:Math.floor(Math.random()*12),c=CON[Math.floor(Math.random()*CON.length)];
+ if(!first){load(g.id,pi);st.root=r;sync();renderGrid();renderMeters();save()}
+ $('iT').textContent=`${g.name}: ${p.name}`;
+ $('iM').innerHTML=`<span>${NAMES[r]} minor</span><span>${g.bpm} BPM</span><span>${g.strat}</span>`;
+ $('iC').textContent=c;
+ $('iS').innerHTML=[`Set Ableton to ${g.bpm} BPM, swing ${g.swing}%, and tune your kick to ${NAMES[r]} (or check its pitch with Spectrum).`,g.s,`Apply the constraint for 8 bars before breaking it. Then build the sound: ${g.r.split('.')[0]}.`].map(x=>`<li>${x}</li>`).join('');
+}
+$('roll').onclick=()=>roll(false);
+
+addEventListener('labswitch',()=>{if(playing)stop()});
+if(!G.some(g=>g.id===st.g))st.g='deep';
+renderAll();roll(true);
+}
+</script>
+<script>
+{
+const show=h=>{const lead=(h||location.hash)==='#lead';document.getElementById('bassApp').hidden=lead;document.getElementById('leadApp').hidden=!lead;
+ document.title=(lead?'Lead lab':'Bassline lab')+' | Sights in Sound';dispatchEvent(new Event('labswitch'))};
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+document.addEventListener('click',e=>{const a=e.target.closest('.labsw a[href^="#"]');if(!a)return;e.preventDefault();const h=a.getAttribute('href');try{if(location.hash!==h)history.replaceState(null,'',h)}catch(x){}show(h);scrollTo(0,0)});
+show();
+}
+</script>
+</body>
+</html>

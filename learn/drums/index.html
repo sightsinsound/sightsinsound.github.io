@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drum and groove lab | Sights in Sound</title>
+<meta name="description" content="Program drums in nine electronic styles and hear what swing, velocity, ghost notes and layering each contribute.">
+<meta property="og:title" content="Drum and groove lab">
+<meta property="og:description" content="Program drums in nine electronic styles and hear what swing, velocity, ghost notes and layering each contribute.">
+<meta property="og:url" content="https://sightsinsound.com/learn/drums/">
+<meta property="og:image" content="https://sightsinsound.com/assets/cover.png">
+<link rel="canonical" href="https://sightsinsound.com/learn/drums/">
+<link rel="icon" type="image/png" href="../../assets/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../learn.css">
+<style>:root{--b:#ff8fc7;--dk:#230b18}</style>
+<style>
+#gr{display:grid;grid-template-columns:112px repeat(32,minmax(20px,1fr));min-width:780px;gap:2px}
+#gr .l{font-size:14px;color:var(--ink)!important;white-space:nowrap;padding:0 8px 0 0;min-height:34px;justify-content:start;background:none;border-color:transparent;text-align:left}
+#gr .l[aria-pressed=false]{color:var(--mu)!important;text-decoration:line-through}
+#gr .c{min-height:34px;padding:0;border-radius:4px;border:0;background:#1b1d23;display:flex;align-items:flex-end;overflow:hidden}
+#gr .c.q{background:#262932}#gr .c.b2{margin-left:4px}
+#gr .c:hover{outline:1px solid var(--mu)}
+#gr .c i{display:block;width:100%;background:var(--b);border-radius:3px}
+#gr .c.now{box-shadow:inset 0 0 0 2px var(--ink)}
+#gr .n{font-size:12px;color:var(--mu);text-align:center}
+.lay{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:22px 0}
+.lay button{display:grid;justify-content:start;text-align:left;gap:4px;padding:16px;align-content:start}
+.lay span{font-weight:400;font-size:15px;opacity:.8}
+</style>
+</head>
+<body>
+<header class="top band" style="padding-block:clamp(24px,3vw,40px)"><div class="in">
+ <a class="home" href="../">All lessons</a>
+ <div class="ttl"><h1>Drum and groove lab</h1><nav class="labsw" aria-label="Lessons"><a href="../labs/#bassline">Bass</a><a href="../labs/#lead">Lead</a><a href="../chords/">Chords</a><a href="../drums/" aria-current="page">Drums</a><a href="../low-end/">Kick and bass</a><a href="../arrangement/">Arrange</a><a href="../mixing/">Mix</a><a href="../translation/">Translate</a></nav></div>
+ <p>Most grooves come from quiet hits and small timing moves. Take them away one at a time and hear what each was doing.</p>
+</div></header>
+<main>
+<section class="band"><div class="in">
+ <div class="row" id="gs" role="group" aria-label="Genre"></div>
+ <div class="row"><button class="go" id="pl" aria-pressed="false">Play</button><label class="fl">Tempo<input id="bpm" type="number" min="60" max="180" style="width:88px"></label>
+  <label class="rng"><span>Swing <b id="swv"></b></span><input id="sw" type="range" min="50" max="70"></label>
+  <label class="rng"><span>Hats and shaker timing <b id="lav"></b></span><input id="la" type="range" min="-20" max="20"></label></div>
+ <div class="scroll"><div id="gr"></div></div>
+ <p class="mu sm">Click a step to cycle through normal, accent, ghost and off. Bar height shows how hard it hits. Click a name to mute that part.</p>
+ <div class="lab2" style="margin-top:20px"><div>
+   <h3>Take one thing away and listen</h3><p class="mu">Each button removes one part of the groove while it plays. Press it again to bring it back.</p>
+   <div class="row" id="ab" style="margin-top:12px"><button data-k="flat" aria-pressed="false">Same velocity on every hit</button><button data-k="ghost" aria-pressed="false">No ghost notes</button><button data-k="straight" aria-pressed="false">No swing</button><button data-k="bar2" aria-pressed="false">Bar 2 copies bar 1</button></div>
+   <p id="abt" aria-live="polite" style="min-height:3em"></p>
+   <div class="row"><button id="dl">Download MIDI</button><button id="rs">Reset pattern</button><span class="mu sm" id="msg" aria-live="polite"></span></div>
+  </div>
+  <aside class="card"><h2 id="gn"></h2><p id="gw"></p><h3>Start here</h3><p id="gh"></p></aside></div>
+</div></section>
+<section class="band alt"><div class="in">
+ <h2>Layer a clap that cuts through</h2>
+ <p class="lead">Good layers do different jobs. If two layers do the same job, remove one. Turn these on and off while the clap plays, then slide them out of time.</p>
+ <div class="lay"><button data-l="snap" aria-pressed="true"><strong>Snap</strong><span>A few milliseconds of bright noise. It decides how sharp the hit feels.</span></button><button data-l="body" aria-pressed="true"><strong>Body</strong><span>Mid-range around 200 Hz to 1.5 kHz. It gives the hit its size.</span></button><button data-l="tail" aria-pressed="true"><strong>Tail</strong><span>A short room or noise tail. It places the clap in a space.</span></button></div>
+ <div class="row"><button class="go" id="lp" aria-pressed="false">Play the clap</button><label class="rng"><span>Delay the body <b id="fv"></b></span><input id="fl" type="range" min="0" max="40" value="0"></label></div>
+ <p id="lt" aria-live="polite" style="max-width:70ch"></p>
+ <ul class="where">
+  <li><strong>Kick</strong>Usually one good sample. If you layer, use a click above 1 kHz over one low layer, and high-pass the click so there is only ever one sub.</li>
+  <li><strong>Hats</strong>If an open hat sounds soft, put a short closed hat under it for attack and keep the open hat's length.</li>
+  <li><strong>Group and glue</strong>Send the layers to one group and process them together, so they move as a single sound.</li>
+ </ul>
+</div></section>
+<section class="band"><div class="in">
+ <h2>Build a groove in this order</h2>
+ <ol class="do">
+  <li><strong>Kick and clap</strong><span>These fix the style. Get the samples right now, because nothing later will rescue them.</span></li>
+  <li><strong>Offbeat hat</strong><span>The hat between the kicks gives house and techno their lift.</span></li>
+  <li><strong>One 16th part</strong><span>A shaker or closed hat with uneven velocities. This is where most of the groove lives.</span></li>
+  <li><strong>Ghost notes</strong><span>Quiet hits just before or after the main ones. You should miss them when muted, not notice them when on.</span></li>
+  <li><strong>Swing and timing</strong><span>Swing the 16ths, then nudge one part a few milliseconds early or late. Leave the kick on the grid.</span></li>
+  <li><strong>A two-bar answer</strong><span>Change one or two hits in bar 2 so the loop takes longer to feel repetitive.</span></li>
+ </ol>
+ <p class="lead mu">In Live, drag a groove from the Groove Pool onto the clip and use its Timing and Velocity amounts, or edit velocities in the clip view. To borrow a groove from a record, turn its drum stem into a Drum Rack with <a href="https://sightsinsound.com/rekit-site/">Rekit</a>.</p>
+</div></section>
+</main>
+<footer class="band" style="padding-block:24px"><div class="in"><p>All sounds are made in your browser as teaching examples, not transcriptions of records. Ableton and Live are trademarks of Ableton AG.</p></div></footer>
+<script src="../kit.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const LN=[['kick','Kick',36],['clap','Clap',39],['snare','Snare ghosts',38],['hat','Closed hat',42],['open','Open hat',46],['shaker','Shaker',70],['perc','Percussion',62]];
+/* x normal, o accent, g ghost, . off */
+const K='x...x...x...x...',C='....x.......x...',O='..x...x...x...x.',SH='gxoggxoggxoggxog',Z='................';
+const G={
+ deep:['Deep house',122,57,{kick:K,clap:C,snare:'.......g.g....../.......g.g....g.',hat:'x.gxx.gxx.gxx.gx',open:O,shaker:SH,perc:'...x......x...../...x......x..g..'},'Loose and warm. The swing is easy to hear and the quiet snare hits around the clap make it lean back.','Swing the 16ths to about 57%, then add two ghost snares around the second clap.'],
+ deeptech:['Deep tech',124,55,{kick:K,clap:C,snare:'...g.......g..../...g.......g..g.',hat:'g.x.g.x.g.x.g.xg',open:'......x.......x.',shaker:SH,perc:'x..x..x.....x.../x..x..x...x..x..'},'Rolling and tight. A percussion loop crosses the kick in groups of three and keeps the long sections moving.','Write one percussion pattern in groups of three steps and let it run against the straight kick.'],
+ tech:['Tech house',126,58,{kick:K,clap:C,snare:'.......g......g./.......g...g..gg',hat:'ggxgggxgggxgggxg',open:O,shaker:'x.gxx.gxx.gxx.gx',perc:'..x..x....x..x../..x..x....x.xx.x'},'Bouncy. Strong offbeat hats, heavy swing and short percussion that answers the bassline.','Make the offbeat hat louder than you think it should be, then swing everything around it.'],
+ melodic:['Melodic house',122,51,{kick:K,clap:C,snare:Z+'/'+'..............g.',hat:'..x...x...x...xg',open:Z+'/'+'..............x.',shaker:'gxoggxoggxoggxog'.replace(' ',''),perc:'.......x......../.......x..x.....'},'Restrained. The drums leave room for the chords, so the shaker does most of the moving.','Keep hats soft and nearly straight, and put your effort into shaker velocities.'],
+ techno:['Techno',132,50,{kick:K,clap:Z+'/'+'............g...',snare:Z,hat:'gxoggxoggxoggxog',open:O,shaker:'g.g.g.g.g.g.g.g.',perc:'...x..x....x..x./...x..x....x.xx.'},'Straight and driving. No swing, so the movement comes from accents and from patterns that repeat at odd lengths.','Leave swing at 50%. Accent the third 16th of each beat on the closed hat.'],
+ afro:['Afro house',122,54,{kick:K,clap:'............x...',snare:'...x..g...x...../...x..g...x..g.g',hat:'..x...x...x...x.',open:Z,shaker:'xgoxxgoxxgoxxgox',perc:'x..x..x.x..x..x./x..x..x.x..xx.xg'},'Built from hand percussion. The three-three-two pattern pulls against the even kick.','Put percussion on steps 1, 4 and 7 of each half bar, then vary its velocity.'],
+ garage:['UK garage',132,63,{kick:'x.........x...../x.........x..g..',clap:C,snare:'.......g.g.....g/.......g.g...g.g',hat:'x.xgx.xgx.xgx.xg',open:'......x........./......x.......x.',shaker:Z,perc:'...x.........x../...x......x..x..'},'Skippy. The kick leaves out beats and the heavy swing turns the 16ths into a shuffle.','Remove the kick from beats 2, 3 and 4, add one just after beat 3, and swing past 60%.'],
+ downtempo:['Downtempo',96,60,{kick:'x......x..x...../x.........x..x..',clap:C,snare:'.......g.g....../.......g.g....g.',hat:'x.x.x.x.x.x.x.xg',open:'..............x.',shaker:Z,perc:'.....g.....x..../.....g.....x.g..'},'Slow and heavy. There is a lot of space, so every ghost note is heard.','Play the hats slightly late and keep them quieter than the snare ghosts suggest.'],
+ minimal:['Minimal',126,57,{kick:K,clap:'............x...',snare:'.....g.....g..../.....g..g.......',hat:'..x..gx...x..gx.',open:Z,shaker:Z,perc:'...g..x....g...../.x....g..x..g..x'.replace('.....'+'/','..../')},'Dry and small. Few sounds, placed carefully, with changes you feel more than hear.','Use only four sounds and change one hit every two bars.']};
+const VEL={x:.72,o:1,g:.28},CY={'.':'x',x:'o',o:'g',g:'.'};
+const pat=g=>Object.fromEntries(LN.map(([k])=>{let [a,b]=G[g][3][k].split('/');a=a.padEnd(16,'.').slice(0,16);b=(b||a).padEnd(16,'.').slice(0,16);return [k,[...a+b]]}));
+let st={g:'tech',bpm:126,sw:58,la:0,p:pat('tech')},mute={},ab={},cells={};
+const AB={flat:['Every hit now has the same velocity. The notes are the same, but the groove turns stiff. Velocity is the cheapest groove tool you have.'],ghost:['The ghost notes are gone. The beat still works, but there is less pulling you from one clap to the next.'],straight:['Swing is off. Every 16th sits exactly on the grid. That suits techno, and flattens most house.'],bar2:['Bar 2 now repeats bar 1. Notice how much sooner the loop feels repetitive.']};
+$('gs').innerHTML=Object.entries(G).map(([k,v])=>`<button data-g="${k}">${v[0]}</button>`).join('');
+const vel=(k,i)=>{const c=st.p[k][ab.bar2?i%16:i];if(c==='.'||(ab.ghost&&c==='g'))return 0;return ab.flat?.72:VEL[c]};
+function grid(){
+ let h='<span></span>';for(let i=0;i<32;i++)h+=`<span class="n">${i%4===0?(Math.floor(i/16)+1)+'.'+(i%16/4+1):''}</span>`;
+ LN.forEach(([k,n])=>{h+=`<button class="l" data-m="${k}" aria-pressed="${!mute[k]}">${n}</button>`;for(let i=0;i<32;i++)h+=`<button class="c${i%4===0?' q':''}${i===16?' b2':''}" data-k="${k}" data-i="${i}"><i></i></button>`});
+ $('gr').innerHTML=h;cells=[...document.querySelectorAll('#gr .c')];fill();
+}
+function fill(){cells.forEach(c=>{const v=vel(c.dataset.k,+c.dataset.i);c.firstChild.style.height=v*100+'%';c.setAttribute('aria-label',`${LN.find(x=>x[0]===c.dataset.k)[1]}, step ${+c.dataset.i+1}, ${v?v>.9?'accent':v>.5?'normal':'ghost':'off'}`)})}
+function sync(){const g=G[st.g];$('bpm').value=st.bpm;$('sw').value=st.sw;$('swv').textContent=(ab.straight?50:st.sw)+'%';$('la').value=st.la;$('lav').textContent=st.la===0?'On the grid':Math.abs(st.la)+' ms '+(st.la>0?'late':'early');
+ $('gn').textContent=g[0];$('gw').textContent=g[4];$('gh').textContent=g[5];document.querySelectorAll('#gs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===st.g))}
+const load=g=>{st={g,bpm:G[g][1],sw:G[g][2],la:0,p:pat(g)};fill();sync()};
+let lastUi=[];
+const T=Kit.transport({bpm:()=>st.bpm,steps:()=>32,swing:()=>ab.straight?50:st.sw,
+ on(s,t){LN.forEach(([k])=>{const v=vel(k,s);if(v&&!mute[k])Kit.V[k](Math.max(Kit.now,t+(['hat','open','shaker'].includes(k)?st.la/1000:0)),k==='snare'?v*.8:v)})},
+ ui(s){lastUi.forEach(c=>c.classList.remove('now'));lastUi=s<0?[]:cells.filter(c=>+c.dataset.i===s);lastUi.forEach(c=>c.classList.add('now'))},
+ state(p){$('pl').textContent=p?'Stop':'Play';$('pl').setAttribute('aria-pressed',p);if(p&&L.playing)L.stop()}});
+$('pl').onclick=()=>T.toggle();$('gs').onclick=e=>{const b=e.target.closest('button');if(b)load(b.dataset.g)};
+$('gr').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){const k=b.dataset.m;mute[k]=!mute[k];b.setAttribute('aria-pressed',!mute[k]);return}const a=st.p[b.dataset.k],i=ab.bar2?b.dataset.i%16:+b.dataset.i;a[i]=CY[a[i]];fill();if(!T.playing&&a[i]!=='.'){const c=Kit.ac();Kit.V[b.dataset.k](c.currentTime+.02,VEL[a[i]])}};
+$('bpm').onchange=()=>{st.bpm=Math.max(60,Math.min(180,+$('bpm').value||120));sync()};$('sw').oninput=()=>{st.sw=+$('sw').value;sync()};$('la').oninput=()=>{st.la=+$('la').value;sync()};
+$('ab').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;ab[k]=!ab[k];b.setAttribute('aria-pressed',ab[k]);$('abt').textContent=ab[k]?AB[k][0]:'Back in. Listen for what returned.';fill();sync();if(!T.playing)T.play()};
+$('rs').onclick=()=>load(st.g);
+$('dl').onclick=()=>{const sw=((ab.straight?50:st.sw)*2/100-1),off=st.la/1000/(60/st.bpm/4),n=[];LN.forEach(([k,,p])=>{for(let i=0;i<32;i++){const v=vel(k,i);if(v&&!mute[k])n.push([i+(i%2?sw:0)+(['hat','open','shaker'].includes(k)?off:0),.5,p,Math.round(v*120)])}});Kit.save(`drums-${st.g}-${st.bpm}bpm.mid`,Kit.midi(st.bpm,[{name:'Drums',ch:9,notes:n}]));$('msg').textContent='Saved. Drag it onto a Drum Rack. Swing is already in the note timing.'};
+/* clap layers */
+const la={snap:true,body:true,tail:true};
+const L=Kit.transport({bpm:()=>100,steps:()=>8,on(s,t){if(s!==4&&s!==0)return;const d=+$('fl').value/1000;
+  if(la.snap)Kit.noise(t,{g:.35,d:.012,f:4500});
+  if(la.body){Kit.tone(t+d,{f:240,f2:190,g:.25,d:.07});Kit.noise(t+d,{g:.4,d:.07,type:'bandpass',f:1200,q:.8})}
+  if(la.tail)Kit.noise(t+.01,{g:.13,a:.01,d:.32,type:'bandpass',f:2200,q:.4})},
+ state(p){$('lp').textContent=p?'Stop':'Play the clap';$('lp').setAttribute('aria-pressed',p);if(p&&T.playing)T.stop()}});
+function lay(){const d=+$('fl').value,n=Object.values(la).filter(Boolean).length;$('fv').textContent=d+' ms';$('lt').textContent=n===0?'Nothing left. Turn a layer back on.':n===1?'One layer alone usually sounds thin or dull. Add the others back one at a time and notice what each brings.':la.snap&&la.body&&d>20?'Now you hear two hits. That is a flam. It can be a style choice, but it weakens the backbeat.':la.snap&&la.body&&d>6?'The hit is getting wider and softer. A few milliseconds is how real claps spread out.':!la.snap?'Without the snap the clap has size but no edge, so it hides behind the hats.':!la.body?'Without the body the clap is sharp but small.':!la.tail?'Dry and close. This works for minimal and tight tech house.':'All three start together, so they read as one sound.'}
+document.querySelector('.lay').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.l;la[k]=!la[k];b.setAttribute('aria-pressed',la[k]);lay()};$('fl').oninput=lay;$('lp').onclick=()=>L.toggle();lay();
+grid();sync();
+}
+</script>
+</body>
+</html>

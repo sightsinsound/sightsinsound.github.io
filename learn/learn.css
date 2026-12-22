@@ -1,0 +1,52 @@
+:root{color-scheme:dark;--bg:#121317;--pn:#1b1d23;--ln:#2c2f37;--ink:#ede9df;--mu:#a6a6ae;--b:#c3e84a;--dk:#12170a;--hot:#ff5f4a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Syne,Inter,sans-serif;line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;font-weight:700;line-height:1.2}
+p{margin:.4em 0}a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(4vw,16px)}.in{max-width:1240px;margin:0 auto}
+.lead{max-width:70ch;margin-top:12px}
+button,input{font:inherit;color:inherit}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--pn);border:1px solid var(--ln);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer;font-size:15px;font-weight:500;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--mu)}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+.go{background:var(--b);color:var(--dk);border-color:var(--b);font-weight:600}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+input[type=range]{accent-color:var(--b);width:100%;min-height:28px;margin:0}
+.top{background:var(--b);color:var(--dk)}
+.top :focus-visible{outline-color:var(--dk)}
+.top .in{display:grid;gap:14px}
+.top h1{font-size:clamp(34px,5vw,52px)}.top p{max-width:62ch;font-size:17px;margin:0}
+.ttl{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.labsw{display:flex;flex-wrap:wrap;gap:4px;background:#00000024;padding:4px;border-radius:12px}
+.labsw a{color:var(--dk);text-decoration:none;padding:0 14px;border-radius:9px;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
+.labsw a:hover{background:#ffffff33}.labsw a[aria-current=page]{background:var(--dk);color:var(--ink)}
+@media(max-width:560px){.labsw a{padding:0 10px;font-size:14px}}
+.home{font-weight:600;font-size:15px;text-underline-offset:3px;justify-self:start}
+footer{border-top:1px solid var(--ln);color:var(--mu);font-size:14px}
+footer p{max-width:80ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* shared lesson parts */
+.lab2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 36px;align-items:start}
+@media(max-width:1000px){.lab2{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:end;margin-bottom:14px}
+.row label.fl{display:grid;gap:2px;font-size:14px;color:var(--mu)}
+.row .rng{flex:1 1 150px}
+select,input[type=number]{font:inherit;color:inherit;background:var(--pn);border:1px solid var(--ln);border-radius:10px;min-height:44px;padding:0 10px;font-size:16px}
+.rng{display:grid;gap:2px;font-size:15px}.rng>span{display:flex;justify-content:space-between;gap:10px}.rng b{font-variant-numeric:tabular-nums}
+.sls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px 24px;margin:14px 0}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:clamp(18px,2.4vw,26px);display:grid;gap:12px}
+.card p{margin:0}.card h2{font-size:clamp(26px,3vw,34px)}
+.mu{color:var(--mu)}.sm{font-size:14px}
+.scroll{overflow-x:auto}
+.where{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 32px}
+.where li{border-top:1px solid var(--ln);padding-top:12px}.where strong{display:block}
+.st{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0}.st dt{color:var(--mu)}.st dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.do{list-style:none;counter-reset:s;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px 32px}
+.do li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 10px}
+.do li::before{content:counter(s);grid-row:span 2;font:800 30px/1 Syne,sans-serif;color:var(--b)}
+.do span{color:var(--mu);font-size:15px}
+.alt{background:var(--pn)}.alt .card,.alt button:not(.go):not([aria-pressed=true]),.alt select{background:var(--bg)}
+[hidden]{display:none!important}
+.do li{align-content:start}

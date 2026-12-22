@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn electronic music production | Sights in Sound</title>
+<meta name="description" content="Free interactive lessons for electronic music producers: write basslines and leads in twelve genres, then balance, clip and limit the mix.">
+<meta property="og:title" content="Learn electronic music production">
+<meta property="og:description" content="Free interactive lessons: basslines, leads and mixing, all playable in the browser.">
+<meta property="og:url" content="https://sightsinsound.com/learn/">
+<meta property="og:image" content="https://sightsinsound.com/assets/cover.png">
+<link rel="canonical" href="https://sightsinsound.com/learn/">
+<link rel="icon" type="image/png" href="../assets/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="learn.css">
+<style>
+.top{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--ln)}
+.top h1{font-size:clamp(38px,6vw,68px);max-width:15ch}
+.top p{color:var(--mu)}
+.top :focus-visible{outline-color:var(--b)}
+.labs{display:grid;gap:14px}
+.lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 170px;gap:14px 32px;align-items:center;background:var(--c);color:var(--d);border-radius:16px;padding:clamp(18px,2vw,24px) clamp(20px,3vw,34px);text-decoration:none}
+.lab h2{font-size:clamp(26px,2.7vw,34px)}
+.lab p{margin:0;font-size:17px}
+.lab b{background:var(--d);color:var(--ink);border-radius:10px;padding:11px 18px;font-weight:600;white-space:nowrap;justify-self:start}
+.lab:hover b{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.find{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 32px}
+.find a{display:grid;gap:2px;padding:14px 0;border-top:1px solid var(--ln);text-decoration:none;height:100%;align-content:start}
+.find a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.find span{color:var(--mu);font-size:15px}
+</style>
+</head>
+<body>
+<header class="top band"><div class="in">
+ <a class="home" href="../">Sights in Sound</a>
+ <h1>Learn by hearing it</h1>
+ <p>Free lessons for producers who can finish a loop and want better tracks. Everything plays in your browser, and every recipe is written for Ableton Live.</p>
+</div></header>
+<main>
+<section class="band"><div class="in labs">
+ <a class="lab" style="--c:#ff5f4a;--d:#1a0d0b" href="labs/#bassline"><h2>Bassline lab</h2><p>Hear how bass and kick share the low end in twelve genres. Edit the pattern, read why it works, take the MIDI.</p><b>Write a bassline</b></a>
+ <a class="lab" style="--c:#4cc9f0;--d:#05171e" href="labs/#lead"><h2>Lead lab</h2><p>Plucks, stabs, arps and mono leads over real chords, with feedback on chord tones and phrase shape.</p><b>Write a lead</b></a>
+ <a class="lab" style="--c:#5fe0b0;--d:#06190f" href="chords/"><h2>Pad and chord lab</h2><p>Keep the same four chords and change how they are stacked, until they glide.</p><b>Voice some chords</b></a>
+ <a class="lab" style="--c:#ff8fc7;--d:#230b18" href="drums/"><h2>Drum and groove lab</h2><p>Nine grooves you can take apart. Remove the swing, the ghosts or the velocities and hear what each one does.</p><b>Program drums</b></a>
+ <a class="lab" style="--c:#b9a0ff;--d:#150f24" href="low-end/"><h2>Kick and bass lab</h2><p>Shape the sidechain, tune the kick and watch the overlap shrink.</p><b>Fix the low end</b></a>
+ <a class="lab" style="--c:#ffb938;--d:#1f1404" href="arrangement/"><h2>Arrangement map</h2><p>Twelve genre layouts, bar by bar. Edit one, hear it in fast-forward, copy the plan.</p><b>Finish the track</b></a>
+ <a class="lab" style="--c:#c3e84a;--d:#12170a" href="mixing/"><h2>Mix lab</h2><p>Starting levels, a checklist to run on every track, and a clipper and limiter you can hear working against each other.</p><b>Mix a track</b></a>
+ <a class="lab" style="--c:#e6d5b0;--d:#1b1609" href="translation/"><h2>Translation check</h2><p>Hear a mix as a phone, a car or a club might play it. Load your own bounce if you like.</p><b>Check a mix</b></a>
+</div></section>
+<section class="band" style="background:var(--pn)"><div class="in">
+ <h2>Start from the problem</h2>
+ <ul class="find">
+  <li><a href="low-end/"><strong>My kick and bass are fighting</strong><span>Load the muddy example and clear it one setting at a time.</span></a></li>
+  <li><a href="labs/#bassline"><strong>I can't get past an empty project</strong><span>Roll a genre, a rhythm, a key and one constraint.</span></a></li>
+  <li><a href="arrangement/"><strong>I'm stuck with an eight-bar loop</strong><span>Copy it across a full map, then mute your way to a track.</span></a></li>
+  <li><a href="drums/"><strong>My drums sound stiff</strong><span>Find out whether it's swing, velocity or missing ghost notes.</span></a></li>
+  <li><a href="chords/"><strong>My chords sound clumsy</strong><span>Turn on smooth voice leading and hear them settle.</span></a></li>
+  <li><a href="labs/#lead"><strong>My melody sounds random</strong><span>See which notes belong to the chord and which add tension.</span></a></li>
+  <li><a href="mixing/#levels"><strong>I don't know how loud anything should be</strong><span>Set the kick, then place everything else against it.</span></a></li>
+  <li><a href="mixing/#clipping"><strong>My limiter kills the drums when I go loud</strong><span>Shave the peaks first and hear the limiter relax.</span></a></li>
+  <li><a href="translation/"><strong>My bass disappears on a phone</strong><span>Add harmonics and hear it come back.</span></a></li>
+ </ul>
+</div></section>
+</main>
+<footer class="band" style="padding-block:24px"><div class="in"><p>Ableton and Live are trademarks of Ableton AG. This site is not affiliated with or endorsed by Ableton.</p></div></footer>
+</body>
+</html>
