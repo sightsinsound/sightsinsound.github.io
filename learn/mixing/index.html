@@ -35,7 +35,7 @@
 .note{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:20px;display:grid;gap:8px}
 .note p{margin:0}
 /* demo */
-#clipping{background:var(--pn)}
+#clipping{background:var(--pn)}#checklist button{background:var(--bg)}
 .ab{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
 .sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px 24px;margin-bottom:18px}
 .seg{display:flex;gap:6px}.seg button{flex:1;min-height:40px;padding:0 10px}
@@ -57,7 +57,7 @@
 .where li{border-top:1px solid var(--ln);padding-top:12px}.where strong{display:block}
 /* checklist */
 .bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:20px 0 8px}
-.pg{flex:1 1 200px;height:12px;background:var(--pn);border-radius:6px;overflow:hidden}.pg i{display:block;height:100%;width:0;background:var(--b)}
+.pg{flex:1 1 200px;height:12px;background:var(--bg);border-radius:6px;overflow:hidden}.pg i{display:block;height:100%;width:0;background:var(--b)}
 .stage{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:10px 40px;padding:26px 0;border-top:1px solid var(--ln)}
 @media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
 .stage>div p{color:var(--mu);font-size:15px}
@@ -116,7 +116,8 @@
   <button id="ps" disabled>Stop</button>
  </div>
  <div class="sl">
-  <label class="rng"><span>Clip the drum group <b id="dv"></b></span><input id="ds" type="range" min="0" max="8" step="0.5" value="3"></label>
+  <div class="rng"><span>Where the first clipper sits</span><div class="seg" role="group" aria-label="Where the first clipper sits"><button id="od" aria-pressed="true">Drum group</button><button id="ok" aria-pressed="false">Kick and bass bus</button></div></div>
+  <label class="rng"><span><span id="dn">Clip the drum group</span> <b id="dv"></b></span><input id="ds" type="range" min="0" max="8" step="0.5" value="3"></label>
   <label class="rng"><span>Clip the whole mix <b id="mv"></b></span><input id="ms" type="range" min="0" max="4" step="0.5" value="1"></label>
   <label class="rng"><span>Final loudness <b id="tv"></b></span><input id="ts" type="range" min="-12" max="-6" step="0.5" value="-8"></label>
   <div class="rng"><span>Clip shape</span><div class="seg" role="group" aria-label="Clip shape"><button id="kh" aria-pressed="true">Hard</button><button id="kf" aria-pressed="false">Soft</button></div></div>
@@ -135,24 +136,38 @@
  <ul class="where">
   <li><strong>Start on the drum group</strong>Drums make the tallest peaks and hide distortion best. Take 1 to 3 dB off, then clip less if you hear it.</li>
   <li><strong>Then a little on the mix</strong>Half a dB to 1 dB catches spots where the kick and bass peak together. Put the clipper directly before the limiter.</li>
-  <li><strong>Keep it off sub, pads and vocals</strong>Held notes give the added harmonics nowhere to hide. On a sine sub you hear it as fuzz straight away.</li>
+  <li><strong>Or use a kick and bass bus</strong>Route kick and bass to one group, glue them lightly, then clip 1 to 2 dB. In the EDM Tips example the bus drops from −10 to −12 dB peak and sounds just as loud. Do this near the end of the mix.</li>
+  <li><strong>Only touch the peaks</strong>Held notes give added harmonics nowhere to hide. If the clipper works between kicks, it is chewing the sub, so back off. Leave pads and vocals alone.</li>
   <li><strong>Clip in Live with Saturator</strong>Choose the Digital Clip curve. It clips at 0 dB, so a drum group peaking at −10 needs +10 Drive just to touch it. For 2 dB of clipping use +12 Drive and −12 Output.</li>
   <li><strong>Mind Glue Compressor's Soft Clip</strong>It caps the output at −0.5 dB, so at the levels on this page it does nothing unless you use Makeup to drive the signal up to it.</li>
   <li><strong>Read the limiter to know if you need it</strong>If it only moves 1 or 2 dB, clipping has little to give you. If it dips 4 dB or more on every kick, share the work.</li>
  </ul>
 </div></section>
 
-<section id="checklist" class="band"><div class="in">
+<section id="habits" class="band"><div class="in">
+ <h2>Five habits that speed up every mix</h2>
+ <ul class="where">
+  <li><strong>Mix quietly</strong>At low volume, balance problems show. At high volume everything sounds good. Turn up your monitors for a moment, never the faders.</li>
+  <li><strong>Know why before how</strong>Say what you want to fix and why. Only then pick a plugin, and learn the stock ones before buying more.</li>
+  <li><strong>Go too far, then come back</strong>Push an effect until you can hear exactly what it does, set its controls, then lower the amount.</li>
+  <li><strong>Work fast and take breaks</strong>You lose perspective on a loop within an hour or two. Walk away, or play other music.</li>
+  <li><strong>Watch the level into analog-style plugins</strong>A hot signal drives them before you touch a control. Lower the input so the Drive knob does the work.</li>
+ </ul>
+</div></section>
+
+<section id="checklist" class="band" style="background:var(--pn)"><div class="in">
  <h2>The checklist</h2>
  <p class="lead">Work from top to bottom on the busiest section, usually about eight bars into the last drop. If that part holds together, the breaks mostly look after themselves. Ticks are saved in this browser.</p>
  <div class="bar"><b id="cnt" aria-live="polite"></b><div class="pg"><i id="pgb"></i></div><button id="cp">Copy as text</button><button id="rs">Clear for a new track</button></div>
  <div id="cl">
  <div class="stage"><div><h3>Set up the session</h3><p>Ten minutes here saves guessing later.</p></div><ul>
+  <li><label><input type="checkbox"><strong>Replace weak sounds first</strong><span>Shortlist five or six options while the track plays, compare them, and cross out the worst until one is left. No mix move beats a better sample.</span></label></li>
   <li><label><input type="checkbox"><strong>Group and colour the tracks</strong><span>Drums, bass, instruments, vocals, atmosphere, effects.</span></label></li>
   <li><label><input type="checkbox"><strong>Split sub from mid bass</strong><span>Two tracks: one below about 100 Hz, one above.</span></label></li>
   <li><label><input type="checkbox"><strong>Set every group fader to 0 dB</strong><span>Track levels then mean what they say on the master.</span></label></li>
-  <li><label><input type="checkbox"><strong>Load a reference that resembles this track</strong><span>Similar sounds and density, not just the same genre. Turn it down to match your level and route it around your master chain.</span></label></li>
-  <li><label><input type="checkbox"><strong>Put a mono switch on the master</strong><span>Utility with Mono on, mapped to a key.</span></label></li>
+  <li><label><input type="checkbox"><strong>Load a reference that resembles this track</strong><span>Similar sounds and density, not just the same genre. Turn it down about 12 dB, because it is already mastered, and route it around your master chain.</span></label></li>
+  <li><label><input type="checkbox"><strong>Draw the reference's energy</strong><span>On a silent track below it, automate a gain line that rises and falls with the song. Use it to see where your mix should be fullest.</span></label></li>
+  <li><label><input type="checkbox"><strong>Put a mono switch on the master</strong><span>Utility with Mono on, mapped to a key. Press it every few minutes.</span></label></li>
  </ul></div>
  <div class="stage"><div><h3>Balance in order of importance</h3><p>In mono. Bring parts in one at a time.</p></div><ul>
   <li><label><input type="checkbox"><strong>Kick at −12 dB peak</strong><span>Read it on the kick's own meter with nothing else playing.</span></label></li>
@@ -163,33 +178,35 @@
   <li><label><input type="checkbox"><strong>Mid bass, then lead or vocal, by ear</strong><span>Pull each one right down and bring it up until it sits. It usually ends up quieter than you expected.</span></label></li>
  </ul></div>
  <div class="stage"><div><h3>Give the kick its space</h3><p>One sound owns the sub at any moment. <a href="../low-end/">Practise it here</a>.</p></div><ul>
-  <li><label><input type="checkbox"><strong>Duck the sub fully under the kick</strong><span>A volume shaper gives you exact control of the curve.</span></label></li>
+  <li><label><input type="checkbox"><strong>Duck the sub fully under the kick</strong><span>Use a volume shaper, or a compressor keyed from a short, silent click track set to Sends Only. A click triggers more cleanly than the kick itself.</span></label></li>
   <li><label><input type="checkbox"><strong>Duck mid bass and instruments by about 50 to 60%</strong><span>Go further for a pumping style, less for a gentle one.</span></label></li>
   <li><label><input type="checkbox"><strong>Leave kick, clap, risers and drum rolls unducked</strong><span>Give percussion its own light duck if the groove wants it.</span></label></li>
-  <li><label><input type="checkbox"><strong>High-pass what doesn't need low end</strong><span>Instruments around 100 Hz, mid bass around 80 to 100 Hz. Stop earlier if the warmth goes.</span></label></li>
+  <li><label><input type="checkbox"><strong>High-pass what doesn't need low end</strong><span>Around 100 Hz for most things, including mid bass and hats. Lower for male vocals (70 to 80 Hz) and toms. Stop earlier if the warmth goes.</span></label></li>
  </ul></div>
  <div class="stage"><div><h3>Shape the sounds</h3><p>Name the problem before you add a plugin.</p></div><ul>
-  <li><label><input type="checkbox"><strong>Match the level after every change</strong><span>Louder nearly always sounds better, so compare at the same level.</span></label></li>
+  <li><label><input type="checkbox"><strong>Match the level after every change</strong><span>Louder nearly always sounds better. Match, close your eyes, toggle the plugin until you lose track, then choose.</span></label></li>
   <li><label><input type="checkbox"><strong>Add harmonics to the mid bass if it disappears</strong><span>Saturation or overdrive. The sub stays clean because it's on its own track.</span></label></li>
-  <li><label><input type="checkbox"><strong>Glue the drum group</strong><span>A touch of saturation, then 2:1 compression, 30 ms attack, fast release, 1 to 2 dB of reduction.</span></label></li>
+  <li><label><input type="checkbox"><strong>Glue the drum group</strong><span>A touch of saturation, then compression at 2:1 or 4:1, 30 ms attack, fast release, 1 to 3 dB of reduction.</span></label></li>
+  <li><label><input type="checkbox"><strong>Glue the kick and bass together</strong><span>Send both to one bus with the same gentle settings, so they move as one low end.</span></label></li>
   <li><label><input type="checkbox"><strong>Compare the spectrum with your reference</strong><span>You're looking for big gaps or bumps, not a perfect match.</span></label></li>
  </ul></div>
- <div class="stage"><div><h3>Add space</h3><p>Use return tracks, so one reverb serves many parts.</p></div><ul>
+ <div class="stage"><div><h3>Add space</h3><p>Use return tracks set to 100% wet. The dry sound keeps its level and one reverb serves many parts.</p></div><ul>
   <li><label><input type="checkbox"><strong>Short room on the drums</strong><span>Under half a second, just enough to put them in one place.</span></label></li>
   <li><label><input type="checkbox"><strong>Hall on the instruments</strong><span>Push it too far so you can hear it, then bring it back.</span></label></li>
   <li><label><input type="checkbox"><strong>Cut both reverbs below 120 Hz</strong><span>Low reverb is a common cause of mud.</span></label></li>
-  <li><label><input type="checkbox"><strong>Move the hall out of the lead's way</strong><span>Duck the reverb from the dry instruments, or use a dynamic EQ keyed from them.</span></label></li>
+  <li><label><input type="checkbox"><strong>Duck the reverb under the vocal or lead</strong><span>Put a compressor after the reverb, keyed from the dry sound. The tail then fills the gaps between phrases.</span></label></li>
  </ul></div>
  <div class="stage"><div><h3>Gain headroom, then loudness</h3><p>Only after the balance is right. <a href="#clipping">Hear why</a>.</p></div><ul>
-  <li><label><input type="checkbox"><strong>Clip 1 to 3 dB off the drum group</strong><span>Match the level, then switch it on and off. If you notice it, use less.</span></label></li>
+  <li><label><input type="checkbox"><strong>Check the mix peaks near −6 dB</strong><span>With the kick at −12 and the master fader at 0. Much higher means something crept up.</span></label></li>
+  <li><label><input type="checkbox"><strong>Clip 1 to 2 dB off the kick and bass bus, or 1 to 3 dB off the drums</strong><span>Pick one to start. Match the level and switch it on and off. If you notice it, use less.</span></label></li>
   <li><label><input type="checkbox"><strong>Clip 0.5 to 1 dB off the mix, before the limiter</strong><span>Skip this if the limiter is already barely moving.</span></label></li>
   <li><label><input type="checkbox"><strong>Set the limiter ceiling to −1 dB</strong><span>Use true peak mode if your limiter has one. It leaves room for streaming conversion.</span></label></li>
   <li><label><input type="checkbox"><strong>Push the limiter until it dips 1 to 3 dB</strong><span>If you need more to reach your reference, return to the drum peaks and the low end first.</span></label></li>
  </ul></div>
  <div class="stage"><div><h3>Check it away from the session</h3><p>Fix what fails twice. Ignore what bothers you once. <a href="../translation/">Try the translation check</a>.</p></div><ul>
   <li><label><input type="checkbox"><strong>Mono</strong><span>The lead and bass should still be there.</span></label></li>
-  <li><label><input type="checkbox"><strong>Very quiet</strong><span>You should still pick out kick, clap and lead.</span></label></li>
-  <li><label><input type="checkbox"><strong>Phone, headphones and car</strong><span>On a phone the bassline should read through its harmonics.</span></label></li>
+  <li><label><input type="checkbox"><strong>Barely audible</strong><span>Kick, bass, clap and lead should all still be there, and in balance. Then check it once at a loud level.</span></label></li>
+  <li><label><input type="checkbox"><strong>Phone, headphones and car</strong><span>Play the reference on each one too, so you judge the mix and not the speaker. On a phone the bassline should read through its harmonics.</span></label></li>
   <li><label><input type="checkbox"><strong>Against the reference at matched loudness</strong><span>By ear, or bounce it and compare the two in <a href="https://sightsinsound.com/mixref-site/">MixRef</a>.</span></label></li>
   <li><label><input type="checkbox"><strong>Tomorrow morning</strong><span>Write down three fixes at most, make them, and call it finished.</span></label></li>
  </ul></div>
@@ -197,7 +214,7 @@
 </div></section>
 </main>
 <footer class="band" style="padding-block:24px"><div class="in">
- <p>The starting levels, mixing order, ducking amounts and reverb settings are adapted from the mixing tutorials by EDM Tips (<a href="https://www.youtube.com/watch?v=wH_zKddiQdU">watch EDM Tips on YouTube</a>). This page is not affiliated with EDM Tips.</p>
+ <p>The kick anchor, starting levels, mixing order, kick and bass bus and many of the habits are adapted from two EDM Tips videos: <a href="https://www.youtube.com/watch?v=wH_zKddiQdU">30 mixing tips</a> and a walkthrough of a student's melodic house mix. This page is not affiliated with EDM Tips.</p>
  <p>On clipping: <a href="https://www.izotope.com/en/learn/clipping-in-mixing">iZotope on clipping in mixing</a>, <a href="https://www.newfangledaudio.com/post/when-to-clip-vs-when-to-limit-and-why-order-matters">Newfangled Audio on clipping before limiting</a>, <a href="https://www.soundonsound.com/sound-advice/q-there-difference-between-clipping-and-limiting">Sound On Sound on the difference</a>.</p>
  <p>The demo loop, clipper and limiter are computed in your browser. Loudness is measured over the two-bar loop without gating. Ableton and Live are trademarks of Ableton AG.</p>
 </div></footer>
@@ -217,13 +234,13 @@ function levels(){
   r.children[1].innerHTML=`<i class="${c}" style="width:${P(lo)}%"></i>${hi>lo?`<i class="z ${c}" style="left:${P(lo)}%;width:${P(hi)-P(lo)}%"></i>`:''}`;
   r.children[2].innerHTML=`<b>${lo===hi?f0(hi):f0(lo)+' to '+f0(hi)} dB</b>${r.dataset.m}`;
  });
- $('kn').textContent=k>-7?'Up here the full mix goes past 0 dB on the master, so a clipper or limiter is always on and you judge the balance through it.':k>=-14?'Around −12 the full mix usually peaks a few dB below 0. The master stays clean while you balance, and loudness comes later.':'This works too, but everything is quiet. Turn your speakers up, not the faders.';
+ $('kn').textContent=k>-7?'Up here the full mix goes past 0 dB on the master, so a clipper or limiter is always on and you judge the balance through it.':k>=-14?'Around −12 a balanced mix usually peaks near −6 dB. The master stays clean while you balance, and loudness comes later.':'This works too, but everything is quiet. Turn your speakers up, not the faders.';
 }
 $('ks').oninput=levels;levels();
 
 /* demo */
-let stems,R,ctx,src,mode=null,t0=0,knee=0,timer;
-const par=()=>({drumClip:+$('ds').value,mixClip:+$('ms').value,target:+$('ts').value,knee});
+let stems,R,ctx,src,mode=null,t0=0,knee=0,bus='drums',timer;
+const par=()=>({drumClip:+$('ds').value,mixClip:+$('ms').value,target:+$('ts').value,knee,on:bus});
 const labels=()=>{const p=par();$('dv').textContent=p.drumClip?p.drumClip+' dB':'Off';$('mv').textContent=p.mixClip?p.mixClip+' dB':'Off';$('tv').textContent=f0(p.target)+' LUFS'};
 function draw(cv,x,r,top){
  const w=cv.clientWidth,h=210,dpr=Math.min(2,devicePixelRatio||1);cv.width=w*dpr;cv.height=h*dpr;
@@ -248,13 +265,14 @@ function calc(){
  $('ca').setAttribute('aria-label',`Limiter only: up to ${f1(a.max)} dB of limiting`);$('cb').setAttribute('aria-label',`Clip then limit: up to ${f1(b.max)} dB of limiting`);
  const head=R.dryPeak-R.mixPeak,lost=R.dryLoud-R.mixLoud,sv=a.max-b.max,off=!p.drumClip&&!p.mixClip;
  $('pc').disabled=off;
- $('say').textContent=off?'Both clippers are off, so the two versions are the same. Raise the drum clip and watch the red peaks shrink.'
+ $('say').textContent=off?'Both clippers are off, so the two versions are the same. Raise the first clipper and watch the red peaks shrink.'
   :a.max<.5?`At ${f0(p.target)} LUFS the limiter hardly works, so clipping has nothing to fix here. Raise the final loudness to hear the difference.`
-  :`Clipping lowered the peaks by ${f1(head)} dB and the loudness by only ${f1(lost)} dB. The limiter now turns down ${f1(sv)} dB less for the same finished loudness.`+(p.drumClip>4||p.mixClip>2?' That is a lot of clipping, though. Play what was clipped off, then listen for the kick losing its click.':'');
+  :(p.drumClip?`The ${bus==='kb'?'kick and bass bus':'drum group'} now peaks at ${f1(R.cutPeak)} dB instead of ${f1(R.busPeak)} dB. `:'')+`Clipping lowered the mix peaks by ${f1(head)} dB and the loudness by only ${f1(lost)} dB. The limiter now turns down ${f1(sv)} dB less for the same finished loudness.`+(bus==='kb'&&p.drumClip?' The tallest peaks in this loop are kick and clap together, so clipping the drum group saves more here.':'')+(p.drumClip>4||p.mixClip>2?' That is a lot of clipping, though. Play what was clipped off, then listen for the kick losing its click.':'');
  paint();if(mode)start(mode,true);
 }
 const redo=()=>{labels();clearTimeout(timer);timer=setTimeout(calc,160)};
 ['ds','ms','ts'].forEach(i=>$(i).oninput=redo);
+[['od','drums'],['ok','kb']].forEach(([i,v])=>$(i).onclick=()=>{bus=v;$('od').setAttribute('aria-pressed',v==='drums');$('ok').setAttribute('aria-pressed',v==='kb');$('dn').textContent=v==='kb'?'Clip the kick and bass bus':'Clip the drum group';if(v==='kb'&&+$('ds').value>2)$('ds').value=2;redo()});
 [['kh',0],['kf',1]].forEach(([i,v])=>$(i).onclick=()=>{knee=v;$('kh').setAttribute('aria-pressed',v===0);$('kf').setAttribute('aria-pressed',v===1);redo()});
 const ui=()=>{[['pa','a'],['pb','b'],['pc','c']].forEach(([i,m])=>$(i).setAttribute('aria-pressed',mode===m));$('ps').disabled=!mode;$('fa').classList.toggle('on',mode==='a');$('fb').classList.toggle('on',mode==='b')};
 function halt(){if(src){const s=src;s.g.gain.setTargetAtTime(0,ctx.currentTime,.006);s.stop(ctx.currentTime+.05);src=null}}

@@ -42,9 +42,10 @@ function makeStems() {
   let pad = filt(lay(chord.flatMap((c, k) => c.map((m, j) => at(k * 8, STEP * 8, t => saw(hz(m) * (1 + (j - 1.5) * .0012), t) * Math.min(1, t / .02) * Math.min(1, (STEP * 8 - t) / .03))))), 'lp', 1800);
   pad = filt(pad, 'hp', 150).map((v, i) => v * duck(i / SR));
   const toPeak = (x, d) => scale(x, lin(d) / peak(x)), toRms = (x, d) => scale(x, lin(d) / rms(x));
+  const kickL = toPeak(kick, -12), top = add(toPeak(clap, -14), toPeak(hat, -16), toRms(tops, -36));
   const subL = toRms(sub, -20), rest = add(toRms(mid, -28), toRms(pad, -28));
   return {
-    drums: add(toPeak(kick, -12), toPeak(clap, -14), toPeak(hat, -16), toRms(tops, -36)),
+    drums: add(kickL, top), kick: kickL, top,
     music: add(subL, rest), sub: subL, rest
   };
 }
@@ -96,13 +97,15 @@ function toLoudness(x, target, ceiling) {
   r.max = -db(mx); r.busy = busy / r.gr.length; return r;
 }
 
-/* The two chains being compared: limiter alone, and drum clip + mix clip + limiter. */
-function render(st, { drumClip, mixClip, knee, target, ceiling = lin(-1) }) {
+/* The two chains being compared: limiter alone, and bus clip + mix clip + limiter.
+   on: 'drums' clips the drum group, 'kb' clips kick and sub together. */
+function render(st, { drumClip, mixClip, knee, target, on = 'drums', ceiling = lin(-1) }) {
   const dry = add(st.drums, st.music);
-  const drums = drumClip > 0 ? clip(st.drums, peak(st.drums) * lin(-drumClip), knee) : st.drums;
-  let mix = add(drums, st.music); if (mixClip > 0) mix = clip(mix, peak(mix) * lin(-mixClip), knee);
+  const bus = on === 'kb' ? add(st.kick, st.sub) : st.drums, others = on === 'kb' ? add(st.top, st.rest) : st.music;
+  const cut = drumClip > 0 ? clip(bus, peak(bus) * lin(-drumClip), knee) : bus;
+  let mix = add(cut, others); if (mixClip > 0) mix = clip(mix, peak(mix) * lin(-mixClip), knee);
   const a = toLoudness(dry, target, ceiling), b = toLoudness(mix, target, ceiling);
-  return { dry, mix, a, b, removed: dry.map((v, i) => v - mix[i]), dryPeak: db(peak(dry)), mixPeak: db(peak(mix)), dryLoud: lufs(dry), mixLoud: lufs(mix) };
+  return { dry, mix, a, b, busPeak: db(peak(bus)), cutPeak: db(peak(cut)), removed: dry.map((v, i) => v - mix[i]), dryPeak: db(peak(dry)), mixPeak: db(peak(mix)), dryLoud: lufs(dry), mixLoud: lufs(mix) };
 }
 const api = { SR, N, STEP, db, lin, peak, rms, add, filt, makeStems, clip, limit, lufs, render };
 if (typeof module !== 'undefined') module.exports = api; else root.ClipDSP = api;
