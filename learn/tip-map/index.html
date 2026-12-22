@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip map | Sights in Sound</title>
+<meta name="description" content="Over 200 electronic music production tips on a searchable map, from first idea to final master.">
+<meta property="og:title" content="Tip map">
+<meta property="og:description" content="Over 200 electronic music production tips on a searchable map, from first idea to final master.">
+<meta property="og:url" content="https://sightsinsound.com/learn/tip-map/">
+<meta property="og:image" content="https://sightsinsound.com/assets/cover.png">
+<link rel="canonical" href="https://sightsinsound.com/learn/tip-map/">
+<link rel="icon" type="image/png" href="../../assets/icon-256.png">
+<meta name="claude:search" content="A searchable mind map of electronic music production tips. Search or choose a problem such as a muddy low end or a flat drop, or follow a branch from harmony, drums and low end to mixing and mastering, and matching tips appear beside the map. Tips can be pinned for a session, and conflicting advice is shown as two takes. Dark studio look with coloured branches; a tip library, cheat sheet or knowledge map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../learn.css">
+<style>
+:root{--b:#7ea2ff;--dk:#0a1230}
+p{margin:0}
+main.in{max-width:1360px;padding-inline:max(2.5vw,16px)}
+.top.band{padding-block:clamp(18px,2vw,28px)}
+.find{display:flex;gap:8px;flex-wrap:wrap}
+#q{flex:1 1 260px;min-height:52px;border:0;border-radius:12px;background:var(--dk);color:var(--ink);padding:0 18px;font-size:18px}
+#q::placeholder{color:#a9b4d6}
+header button{min-height:44px;border-radius:10px;border:1px solid #0a123055;background:none;padding:0 11px;font-weight:600;font-size:14px}
+.find button{min-height:52px;border-radius:12px}
+header button:hover{background:#ffffff40}
+header button[aria-pressed=true]{background:var(--dk);color:var(--ink)}
+header :focus-visible{outline-color:var(--dk)}
+#probs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#probs span{font-weight:600;margin-right:4px}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(360px,1fr);gap:28px;padding-block:22px 48px;align-items:start}
+#map{position:relative;display:grid;grid-template-columns:auto auto minmax(76px,1fr) auto auto;column-gap:clamp(18px,2.2vw,34px);align-items:center}
+#map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.side{display:grid;gap:12px;grid-column:1/3}
+.side.r{grid-column:4/6}
+.br{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:clamp(18px,2.2vw,34px);align-items:center;transition:opacity .15s}
+.r .br{grid-template-columns:118px minmax(0,1fr)}
+.r .subs{order:2;justify-items:start}
+.subs{display:grid;gap:3px;justify-items:end}
+.b,.s{position:relative;border:1px solid var(--c);line-height:1.2}
+.b{background:var(--c);color:#131419;font-weight:600;font-size:15px;border-radius:12px;padding:10px;min-height:48px;width:100%}
+.s{justify-content:flex-start;font-weight:400;background:var(--bg);border-color:transparent;font-size:14px;border-radius:8px;padding:5px 8px;min-height:29px;text-align:inherit;white-space:nowrap}
+.s i{font-style:normal;color:var(--c);margin-left:6px;font-size:13px}
+.s:hover{border-color:var(--c)}
+.s[aria-pressed=true]{background:var(--c);color:#131419}.s[aria-pressed=true] i{color:inherit}
+.b[aria-pressed=true]{background:var(--c);color:#131419;outline:3px solid var(--ink);outline-offset:2px}
+.no{opacity:.35}.br.no .no{opacity:1}
+#hub{padding:0;grid-column:3;grid-row:1;justify-self:center;width:92px;height:92px;border-radius:50%;background:var(--ink);color:var(--bg);border:0;font:700 16px/1.1 Syne,sans-serif;position:relative}
+#res{position:sticky;top:16px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:var(--pn);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.rh{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--ln)}
+.rh h2{font-size:21px;flex:1}
+.rh button{background:none;border:1px solid var(--ln);border-radius:9px;min-height:40px;padding:0 12px;font-size:14px}
+#list{overflow-y:auto;padding:4px 18px 18px;overscroll-behavior:auto}
+#list h3{font:600 14px Inter,sans-serif;color:var(--c);padding:18px 0 4px}
+#list h3 a{color:var(--mu);font-weight:500;margin-left:8px}
+.tip{border-bottom:1px solid var(--ln);padding:12px 44px 14px 0;position:relative}
+.tip h4{margin:0 0 3px;font-size:16px;line-height:1.3;font-weight:600}
+.tip p{font-size:15px;color:#cfccc5}
+.src{font-size:13px;color:var(--mu);margin-top:5px;display:block}
+.pin{padding:0;position:absolute;right:-6px;top:4px;width:44px;height:44px;border:0;background:none;color:var(--mu)}
+.pin svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.pin[aria-pressed=true]{color:var(--b);background:none}.pin[aria-pressed=true] svg{fill:currentColor}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px -44px 8px 0}
+.two div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.two b{font-size:13px;color:var(--c)}
+mark{background:var(--b);color:var(--dk);border-radius:3px}
+#none{padding:28px 0;color:var(--mu)}
+@media(max-width:1180px){main{grid-template-columns:minmax(0,1fr)}#res{position:static;max-height:none}}
+@media(max-width:760px){
+ #map{display:block;border-left:3px solid var(--ln);margin-left:6px;padding-left:14px}
+ #map svg,#hub{display:none}
+ .side+.side,.side{display:grid;gap:14px}.side.r{margin-top:14px}
+ .br,.r .br{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+ .b{order:-1;width:auto;text-align:left;padding:10px 16px;min-height:44px}
+ .subs,.r .subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+ .s{border-color:var(--ln);min-height:44px;padding:8px 12px}
+ .hit .no{display:none}
+ #probs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;padding-block:3px}#probs *{flex:none}
+ .two{grid-template-columns:1fr}
+ #q{flex-basis:100%}.find button{flex:1;min-height:44px}
+ .labsw{flex-wrap:nowrap;overflow-x:auto}.labsw a{flex:none}
+}
+</style>
+</head>
+<body>
+<header class="top band"><div class="in">
+ <a class="home" href="../">All lessons</a>
+ <div class="ttl"><h1>Tip map</h1><nav class="labsw" aria-label="Lessons"><a href="../labs/#bassline">Bass</a><a href="../labs/#lead">Lead</a><a href="../chords/">Chords</a><a href="../drums/">Drums</a><a href="../low-end/">Kick and bass</a><a href="../arrangement/">Arrange</a><a href="../mixing/">Mix</a><a href="../translation/">Translate</a><a href="../tip-map/" aria-current="page">Tip map</a></nav></div>
+ <div class="find">
+  <input id="q" type="search" placeholder="Search tips: sidechain, reverb, 100 Hz…" aria-label="Search tips" autocomplete="off">
+  <button id="pins" aria-pressed="false">Pinned</button>
+  <button id="rand">Surprise me</button>
+ </div>
+ <div id="probs" role="group" aria-label="What’s wrong?"><span>What’s wrong?</span></div>
+</div></header>
+<main class="in">
+ <nav id="map" aria-label="Tip map"></nav>
+ <section id="res" aria-label="Tips"><div class="rh"><h2 id="ttl" aria-live="polite"></h2><button id="clear">Show all</button></div><div id="list"></div></section>
+</main>
+<script>
+// Data for the tip map. Each tip: [subtopic, title, detail, source, problems it helps with, optional link]
+// A tip with two takes: {sub, title, a:[text, source], b:[text, source], use, fix}
+const BRANCHES=[
+ ['start','Start a track','#f4d35e',[['idea','First idea'],['stages','Work in stages'],['habits','Habits']]],
+ ['harmony','Harmony and melody','#ff9f6b',[['scales','Scales and moods'],['chords','Chords'],['progs','Progressions'],['melody','Melody and hooks'],['drone','Drones']]],
+ ['sound','Sound design','#ff7fa8',[['synth','Synth recipes'],['move','Movement'],['texture','Warmth and texture']]],
+ ['drums','Drums','#ff5f4a',[['kick','Kick'],['clap','Clap and snare'],['hats','Hats and top loops'],['groove','Groove'],['fills','Fills']]],
+ ['low','Low end','#d98cff',[['bass','Bass sound'],['bassline','Basslines'],['fit','Kick and bass together'],['lowclean','Sub cleanup']]],
+ ['vocals','Vocals','#8fb4ff',[['vproc','Processing'],['vspace','Space and width'],['vmix','Sitting in the mix'],['chops','Chops and stutters']]],
+ ['arr','Arrangement','#5cc8f2',[['shape','Structure and pacing'],['build','Breakdown and build'],['drop','Drop'],['trans','Transitions'],['fresh','Keep it interesting']]],
+ ['mix','Mixing','#5fd9b5',[['levels','Starting levels'],['ref','Reference and mono'],['eq','EQ and resonance'],['comp','Compression'],['space','Reverb and delay'],['sat','Saturation and energy']]],
+ ['master','Mastering','#b5dc6a',[['chain','Chain'],['loud','Loudness'],['check','Final checks']]]
+];
+const PROBLEMS=[['s','Blank page'],['b','Boring loop'],['d','Flat drop'],['m','Muddy low end'],['h','Too harsh'],['t','Thin or flat'],['c','Sounds robotic'],['v','Vocal won’t sit'],['q','Too quiet']];
+// Lessons on this site that go with a subtopic or a whole branch
+const LESSONS={harmony:['Chord lab','../chords/'],melody:['Lead lab','../labs/#lead'],bassline:['Bassline lab','../labs/#bassline'],drums:['Drum lab','../drums/'],low:['Kick and bass lab','../low-end/'],arr:['Arrangement map','../arrangement/'],mix:['Mix lab','../mixing/'],loud:['Clipping demo','../mixing/#clipping'],check:['Translation check','../translation/']};
+const Y='https://www.youtube.com/watch?v=';
+const SOURCES={
+ sys:['EDM Tips: new mixing system',Y+'sfExwIiji7o'],low1:['EDM Tips: rock-solid low end'],bal:['EDM Tips: balanced mix'],emm:['EDM Tips: mixing and mastering'],
+ zoo:['Balancing your track (Zookeeper)'],oz:['Ozone 12 mastering',Y+'_UPMNQfWlT4'],fomo:['Mix and master tips (FOMO)'],hatf:['Workflow tips (FOMO)'],
+ we:['Westend workflow'],wet:['Westend tech house'],pml:['PML mixing course'],crs:['Music production course'],ses:['Studio session'],
+ fb:['Track feedback'],afb:['Arrangement feedback'],fred:['Fred again.. techniques'],glass:['Tape Notes: Glass Animals'],chop:['Vocal chops and stutter'],
+ l8:['Lane 8 analysis'],l8v:['Lane 8 track walkthrough',Y+'8_uvbvmAHc8'],bd:['Lane 8 deep analysis (Bound to Divide)',Y+'rQyS6gcB5Kk'],l8e:['Making music like Lane 8',Y+'Wm1op2pnzmM'],l8k:['Lane 8 session video',Y+'DKA4mn4vcG8'],
+ l8vx:['Lane 8 vocal notes'],cho:['Chords and notes'],th:['Music theory'],sd:['Sound design'],tech:['Techno notes'],mel:['Creating a melodic house track'],arr:['Less boring arrangements'],shp:['ShaperBox on drums'],crk:['Loose notes'],learn:['Advanced Ableton topics']
+};
+const TIPS=[
+// START
+{sub:'idea',title:'What to put down first',a:['Get a groove going. Drag in the kick and drums from an earlier track so you don’t lose 40 minutes browsing samples, then work on the bassline and a vocal or stab.','we'],b:['Start with a drone, pad or atmosphere that sets the mood, add texture and a hook, let the bass make the progression, and bring drums in last.','mel'],use:'Groove first suits tech house and club tracks. Atmosphere first suits melodic house.',fix:'s'},
+['idea','Start from something that inspires you','Use a vocal, an acapella, one striking sound, or a song you want to remix and split into stems. A blank slate with only drums is the hardest place to begin.','we','s'],
+['idea','Build the track around one element','Pick the vocal, the bassline or the melody as the main groove, and make everything else accent it. You don’t need to fill every space.','crs','sb'],
+['idea','Choose the emotion before the sounds','Decide whether it’s uplifting, melancholic, dreamy or nostalgic. That choice guides key, tempo and sounds. Melodic house usually sits around 120 to 125 BPM.','l8','s'],
+['idea','Melody first or chords first','Both work. With a melody, write chords that support it. With chords, set the harmonic bed and write the melody around it.','l8','s'],
+['idea','Sing along to your track','Try singing over the vocals and synths. If you can’t hold a rhythm, the idea may need simplifying.','crs','s'],
+['stages','Stage 1: sketch the idea','No effects and no automation. Just the groove, the bassline, and a vocal, synth or stab.','we','s'],
+['stages','Stage 2: arrange the main elements','Use a reference track to find the peaks and valleys. Ignore fills for now. Give drop 2 and build 2 something new.','we','b'],
+['stages','Stage 3: sauce it up','Swap in drums that fit the song. Add fills, percussion, crashes, reverses, glitches, stabs and ad libs. Change something every 4 to 8 bars.','we','b'],
+['stages','Stage 4: polish','Leave risers, sweeps and noise until now, so the tension and release already work without them. Then build-up automation, snare rolls, panning, delays and the mix.','we','d'],
+{sub:'stages',title:'When to start mixing',a:['Rough mix as you go, while you’re arranging.','we'],b:['Lock the structure first. Don’t tweak the mix in isolation, because arrangement changes often fix mix problems on their own.','afb'],use:'Set rough levels while you write. Save the detailed work until the structure is locked.',fix:''},
+['habits','Heart before head','Get the idea out fast and tweak later. Leave the technical side until you’re happy with the main feeling.','fred','s'],
+['habits','Make more parts than you need','Add plenty of channels with sound ideas. You may use one or all of them, but you’ll have choices when you arrange.','crs','sb'],
+['habits','Record sequencers to MIDI','When a sequencer makes a good bass pattern, record its MIDI instead of audio so you can still edit it.','wet',''],
+['habits','Lock automation before swapping clips','With automation locked, you can change the MIDI or audio without moving the automation.','wet',''],
+['habits','Consolidate after audio edits','Join the pieces into one clip once you’ve finished cutting.','wet',''],
+['habits','Topics still to learn','Warp modes, automation versus modulation, Meld, Instrument Racks, advanced drum programming, Groove Pool, MIDI transformations, MIDI Effect Racks, MPE, alternate tunings, and using a reference track in Ozone.','learn',''],
+// HARMONY
+['scales','Seven scales and how they feel','Major: bright, triumphant. Minor: sad, serious. Dorian: smooth, soulful. Phrygian: dark, exotic. Lydian: dreamy, floating. Mixolydian: bluesy, relaxed. Harmonic minor: dramatic, intense.','cho','s'],
+['scales','Phrygian for deep, dark house','Stick to notes 1, 2, 5 and 6 of the scale. Key-detection software usually labels tracks only as major or minor, so it misses this.','crs','s'],
+['scales','Scale step patterns','Major is W W H W W W H. Natural minor is W H W W H W W. A relative minor uses the same notes as its major: C major and A minor are both all white keys.','th',''],
+['scales','Find home, then check you return to it','Know which note is the tonic and whether the phrase resolves to it. Try the same idea in Dorian to hear what changes.','cho',''],
+['scales','Check the key of your samples','Kicks, effects and other main samples have a pitch too. Check they fit the track.','cho','m'],
+{sub:'scales',title:'Is Lane 8 major or minor?',a:['Mostly natural minor or Dorian, for a melancholic but uplifting feel.','l8'],b:['8 of his 10 most popular songs are in major keys, which is where the hopeful, nostalgic feeling comes from.','bd'],use:'A major key and its relative minor share the same notes, so try both home notes under the same melody.',fix:''},
+['chords','Extend your chords','Add 7ths, 9ths or 11ths for a dreamy, nostalgic sound. Vary them as the track runs by adding or removing a note.','l8','bt'],
+['chords','Use sus and add9 chords for openness','Sus2 and sus4 replace the 3rd, so the chord is neither major nor minor. They add gentle tension when they resolve slowly.','th','b'],
+['chords','Use power chords when the sound is busy','Keep only notes 1 and 5. With distortion or a dense mix, dropping the 3rd keeps things clean. Common for tech house chords and pads.','crs','m'],
+['chords','Spread pad voicings wide','Sparse notes with wide gaps sound more ambient than a tight triad.','cho','t'],
+['chords','Make chord hits human','Vary velocity and timing slightly between notes, as fingers would on a piano. Try pushing up the velocity of the added tones.','th','c'],
+['chords','A iii7 chord for spice','Drop it into a progression that has become too predictable.','fred','b'],
+['chords','Keep the full chords as a guide','Use the main chords as a reference. You don’t have to play every note of them.','l8v',''],
+['chords','Moving Scaler chords to a bass part','Don’t just shift the bottom row down. Look up what the chord is called and move that root note down.','crs',''],
+['progs','Melodic house progressions','i iv VI VII (Am Dm F G) or i III VII VI (Am C G F). Start with a four-bar loop and repeat it with small variations.','l8','s'],
+['progs','Bright and uplifting progressions','I IV V (C F G) for triumphant. I vi IV V (C Am F G) for catchy. I IV vi V (C F Am G) for energetic.','cho','s'],
+['progs','Bittersweet progressions','I V vi IV (C G Am F) for nostalgia. vi IV I V (Am F C G) for longing that turns to hope. i VI III VII (Am F C G) for drama.','cho','s'],
+['progs','Dark and smooth progressions','i iv v (Am Dm Em) stays dark and unresolved. ii V I (Dm G C) sounds jazzy and resolves smoothly.','cho','s'],
+['progs','Keep the motif, move the bass','Loop one motif or arp for the whole song and change only the bass notes or chords beneath it. The harmony keeps moving while the hook stays put.','bd','b'],
+{sub:'melody',title:'Call and response, or one long phrase?',a:['Use call and response between elements over short phrases of 2 or 4 bars. It makes the track hookier than melodies that never stop.','fb'],b:['The melody doesn’t have to be call and response. It can develop across 8 bars.','l8v'],use:'Short answers suit club drops. A long phrase suits a hypnotic, melodic track.',fix:'bd'},
+['melody','Move mostly in steps','Use small intervals and save leaps for emphasis. Build on chord tones 1, 3 and 5, then add passing notes for pull.','l8','s'],
+['melody','Turn 4 bars into 8','Change the top notes slightly in bars 5 to 8, with higher accents at the end of bars 4 and 8.','l8v','b'],
+['melody','Change one note every 4 or 8 bars','Pair it with small moves in filter cutoff, reverb send or delay feedback. Listeners feel progress even if they can’t name it.','afb','bc'],
+['melody','Add a few off notes','A little variation outside the pattern stops a melody from sounding repetitive.','ses','bc'],
+['melody','Put a melody on dotted 8ths','A dotted-8th rhythm that changes slightly each bar gives a rolling, Atlas-style feel.','l8e','b'],
+['melody','Syncopate','Place some notes just off the main beats for groove.','l8','bc'],
+['melody','Layer octaves and counter-melodies','Double the melody an octave away with small rhythm changes, or add an extra line about twice every 4 bars.','l8','bt'],
+['melody','Support the hook with arps','Arps add rhythm and harmony together. Vary the velocities so they stay alive.','mel','bc'],
+['melody','Give a bare melody some chords','Add a simple 2 to 4 chord loop with pads, plucks or washed-out piano. It gives the melody emotional context and is less tiring to hear.','afb','t'],
+['drone','Hold the 3rd or 5th as a drone','Start with a held 3rd or 5th. The 5th is the sweet spot. A drone can be a whole atmosphere, not only a note.','fred','s'],
+['drone','Build chords from a reverbed vocal','Drench a vocal in reverb, read the strongest notes on a spectrum analyzer, and build chords from them.','fred','s'],
+// SOUND
+['synth','Fuller chord sound from one note','Set one oscillator an octave down and another up 7 semitones (a fifth).','sd','t'],
+['synth','Simple waves go a long way','Lane 8’s sounds are mostly plain saws and squares, plus soft plucks and electric pianos. Character comes from imperfections.','bd','s'],
+['synth','Soft pluck','Fast attack, medium sustain, and a gentle filter envelope.','l8',''],
+['synth','Route an envelope to cutoff','In Serum, drag ENV 1 or ENV 2 onto the filter cutoff so each note has its own movement. The Juno-style table is a good saw starting point.','sd','c'],
+['synth','Smooth the highs with a second filter','Add another filter at the end of the effects chain, MG Low 24 with a very high cutoff.','sd','h'],
+['synth','Clean lines with mono and legato','Mono and legato stop notes overlapping. Add portamento and overlap the notes to make a bass slide.','sd',''],
+['synth','Serum pluck melody walkthrough','A pluck idea worth copying, at 4:05.','sd','s',Y+'woNtFzXYB5Y'],
+['synth','Acid and techno shots','Make a decent starting sound, push it through several distortion plugins, and wait for a happy accident.','tech','s',Y+'QbCqe-Dgm-0'],
+['move','Automate one to three things at most','Pick filter cutoff, decay, attack or octave. More than three gets busy. You can hold the darker, more exciting version until the second drop.','l8e','bc'],
+['move','Random modulation sounds organic','In Serum, use Note On random or an LFO in the matrix and adjust the amount.','sd','c',Y+'FV_dWCfPZyc'],
+['move','Formant filters for vowel sounds','Use a vowel filter, Kilohearts Formant Filter, or a formant table in Wavetable with an LFO moving through it.','tech','b'],
+['move','Polymeters: stable but never boring','Loop parts of different lengths against each other.','tech','b',Y+'oJOZnpePRzA'],
+['move','Give a texture a groove','Use a morph plugin to blend a drum rhythm with a strange, airy sound, so the atmosphere takes on the groove.','fred','b'],
+['texture','Drift the pitch','Subtle pitch drift makes a synth sound recorded to old tape. Add glide, pitch bends or slight detune between layers.','bd','c'],
+['texture','RC-20 for an analog edge','Start from the Vinyl 1 preset with only distortion on, at about 20%.','sd','tc'],
+['texture','Record your own sounds','A lot of Fred again..’s sounds are organic phone recordings. Drop them into a sampler.','fred','c'],
+['texture','Quiet ambience adds space','Mix vinyl crackle, rain, a river or people talking very low. Make sure it isn’t adding mud.','bd','ct'],
+['texture','Atmosphere from bells','Drench bells in reverb and give them their own melody.','l8e','t'],
+['texture','Add noise to arps and plucks','A small amount of noise softens a clean synth.','bd','c'],
+// DRUMS
+['kick','Soft kick for melodic house','Keep the lows and highs, take out some middle, then compress lightly. It should feel muffled and gentle, with a subby tail and no sharp click.','l8e','h'],
+['kick','Check the kick has a real low note','If it sounds boxy and mid-heavy, it lacks a defined fundamental. Swap the sample before you reach for EQ.','fb','mt'],
+['kick','Tighten with a transient shaper','Reduce sustain on kick and bass, for example with Neutron’s Transient Shaper.','ses','m'],
+['kick','Phase-align layered kicks','Layering three kicks or snares works only if they’re lined up. Otherwise they cancel each other.','glass','tm'],
+['kick','Double kicks','If you double the kick, lower the second hit when it’s too loud.','crs',''],
+['clap','Check clap layers one pair at a time','Ask whether each layer adds something or fights. Flip phase with Utility and keep the setting with more body.','pml','t'],
+['clap','The clap should never change the kick','If the kick’s low end shifts when the clap hits, the clap has lows or phase you need to remove.','pml','m'],
+{sub:'clap',title:'How organic should the clap be?',a:['Soft and organic: real handclaps with claves, woodblock or rimshot.','bd'],b:['Too organic can sound late and splashy, like the wrong sample for the groove.','fb'],use:'Soft layers suit melodic house. For a harder groove, use a tighter sample and check it isn’t landing late.',fix:'d'},
+['clap','Grow the clap through the track','Save the biggest, loudest clap for the climax. Most producers miss this.','bd','db'],
+['clap','Accent every other snare','Layer a clap with a long reverb tail on every second snare, perhaps panned slightly left.','l8v','b'],
+['clap','Tame a harsh snare quickly','Try the standard preset on Ableton’s Multiband Dynamics. The default settings reduce harshness.','fomo','h'],
+['hats','Turn one top loop into many','Set the clip to Beats mode, preserve Transients, choose the loop-off arrow, and move the envelope from 0 to 100. It gates different parts of the loop.','wet','b'],
+['hats','Shorter, tighter drums','Use the trim envelope in ShaperBox on hats and drums. Handy while auditioning samples.','shp','m'],
+['hats','Warm up the hats','Add a quiet hat pitched down a little, with some delay.','ses','hc'],
+['hats','Soften a loud top loop','A bit of reverb or delay pushes it back. OTT can compress it.','ses','h'],
+['hats','Simple melodic house hats','Open hat on the off-beat 8ths, with a shaker or closed hat on 16ths.','bd','s'],
+['hats','Make the closed hat stand alone','It should carry the track without the open hat, so the pace holds when the open hat drops out.','bal','t'],
+['groove','Steal the groove from a loop that moves you','Extract the groove from a top loop, put it on a MIDI track, and line up new parts with it.','crs','c',Y+'JpADreip4LY'],
+['groove','Shorten the first hat','Trim the tail of the first hat slightly for a groovier pattern.','wet','c'],
+['groove','Push into the kick','Stress the weak note right before a kick and the end of a 4-bar loop. It drives you into the next phrase.','fred','bc'],
+['fills','Fills from a pile of one-shots','Dump a bunch of closed hats and snares on a track, and switch it on and off for fills.','hatf','b'],
+['fills','Roll into the next loop','Add an extra snare or clap on the off-beat after 4 bars.','l8v','b'],
+['fills','Fill before the rides','Put a fill before new cymbals so they don’t just appear. Try cutting the kick for one of them.','ses','b'],
+['fills','Panned clap roll','Send some hits left and some right on the 8th or 16th bar.','crs','b'],
+// LOW
+['bass','Pick a bass type by feel','Saw: gritty. Sine: low and smooth. FM or square: bouncy “donk”. Reese: wide and vibrating.','crs','s'],
+['bass','Layer a clean sine sub','Put it under a brighter bass, and cut the lows from the top layer so they don’t clash.','crs','mt'],
+['bass','Make a bass from a tom','Take a percussive sound and low-pass all the highs.','crs','s'],
+['bass','Simple melodic house bass','Low-pass a basic saw, and let other instruments own the low mids.','bd','m'],
+['bass','Detune a sine a few cents','It makes a plain bass a little stranger. Then add a second sound on the same notes to spread it across the spectrum.','glass','ct'],
+['bass','Gliding bass','Go mono, turn on portamento, and extend the notes so they slide. Then saturate.','l8e','c'],
+['bass','Techno rumble','Video walkthrough for a rumble under the kick.','tech','t',Y+'oUbACkekJZ8&t=802s'],
+['bass','Better low end, short clip','A saved reel on low end.','crk','m','https://www.instagram.com/reel/DLkwtx6SQTk/'],
+['bassline','Write bass on a piano first','Find the notes with a plain piano sound, then choose a preset that fits the line.','crs','s'],
+['bassline','Tech house rhythm','Notes on nearly every 8th, with only one or two syncopated.','crs','s'],
+['bassline','Keep it to 1 to 3 notes','Follow the chord roots with a syncopated rhythm. Simple and repetitive is fine if it grooves.','l8','s'],
+['bassline','Change the last note','Altering only the final bass note refreshes the loop. A reversed bass just before it also works.','l8e','b'],
+['fit','Choose a bass that works before ducking','Audition basses with the kick and no sidechain, and pick the best. Then add ducking.','low1','m'],
+['fit','Balance the sub in 5 moves','1. Kick peaks at −12 dB. 2. Low-pass the bass at 100 Hz. 3. Set that sub to average about −20 dB. 4. Remove the EQ. 5. Duck the bass, bus it with the kick, and compress or limit no more than 2 dB.','low1','mq'],
+['fit','Bass must not raise the kick’s peak','Watch the meter as you add bass. If the peak goes up, the sidechain isn’t right yet.','zoo','mq'],
+['fit','If the kick gets quieter, check phase','Use an analyzer or oscilloscope. Flip left and right in Utility, or turn the phase knob in Serum.','cho','mt'],
+['fit','Duck only the lows','In ShaperBox, duck the bass on every kick, then limit the band to the lows so some bass still comes through.','bal','mt'],
+['fit','See both on one screen','Put Pro-Q 4 on the kick and bass groups and view both spectrums to find the overlap.','ses','m'],
+['fit','Two basses fighting','Use spectral dynamic EQ so the long, sustained bass ducks under the rhythmic one.','sys','m'],
+['lowclean','Cut below about 25 Hz','You can’t use it, and it muddies the mix and eats loudness. Do it on the bass, and perhaps the kick.','crs','mq'],
+['lowclean','Keep the lows mono','Remove stereo below about 80 Hz.','crs','m'],
+['lowclean','Clear lows from everything else','Cut unused low end on leads and vocals as far as you can without sounding tinny.','bal','m'],
+// VOCALS
+['vproc','Vocal chain','EQ out unused lows and ringing, de-ess, then level with an LA-2A style compressor at about 2 dB of reduction, and add the gain back.','crs','v'],
+['vproc','De-ess before compression','That way sharp S sounds don’t trigger the compressor and limiter.','crs','vh'],
+['vproc','Careful around 5 kHz','Remove ringing there gently. The hats live in the same area.','crs','vh'],
+['vproc','Linear phase when you stack EQs','Several EQs in one rack can cause phase problems. Use linear phase, and bounce to audio if latency builds up.','crs','v'],
+{sub:'vproc',title:'Bright or dark vocal?',a:['Dull the vocal and take out the highs, Finneas style.','crk'],b:['Add air: a gentle boost around 8 to 10 kHz for shine.','oz'],use:'Go dark for intimate or already sharp vocals. Add air when the vocal gets lost behind synths.',fix:'vh'},
+['vspace','Compress the delay from the vocal','Sidechain a heavy vocal delay to the dry vocal. The words stay clear and the gaps fill up.','glass','v'],
+['vspace','Dreamy melodic house vocal','Long plate or hall, 40 to 60 ms pre-delay, 6 to 10 s decay, light 2:1 compression, a little slapback, and a subtle sidechain to the kick.','l8vx','v'],
+['vspace','Room or hall','A short room can stay on throughout. A hall takes up more space and usually doesn’t suit the main section.','crs','vm'],
+['vspace','Width','Try Soundtoys MicroShift, or doubles panned out with the lead in the centre and harmonies further back in reverb.','crs','vt'],
+['vspace','Reverse reverb into a phrase','Record about a bar of reverb from the first word, reverse it, and place it just before the vocal.','crs','vb'],
+['vmix','Vocal starting level','Peak around −12 dB, average (RMS) around −24 dB, balanced in mono. If the gap is bigger, compress more.','sys','v'],
+['vmix','Set the vocal over the drop','Temporarily move it onto the loudest part of the track. If it works there, it works everywhere.','zoo','v'],
+['vmix','Make synths step aside','Use spectral dynamic EQ or a multiband compressor to duck the synth’s mids only when the vocal is there.','sys','vm'],
+['vmix','Present, not on top','The vocal should sit in the mix, not float over everything.','zoo','v'],
+['vmix','Find a vocal in key','Or pitch it. Use half-bar loops or full phrases.','crs','s'],
+['chops','Easy stutter with Auto Pan','On a long note, set phase to 0, sync on, rate 1/16. Then nudge phase to about 53° for width.','chop','b',Y+'Kvkh4ivBBo8'],
+['chops','Stutter with SerumFX','Turn on noise and note latch, put LFO 1 on the noise level, set it to 16ths. Move the LFO point left for a saw cut, right for a reverse stutter.','chop','b'],
+['chops','Granular vocal instrument','Reverse a vocal, run it through a granulator, resample while moving position and grain size, then slice it in a sampler and play it.','chop','sb'],
+['chops','Fred again.. style chop','Granulate at 1/16, add effects, sidechain so it pumps, and chop it into a melody.','chop','b'],
+['chops','Jungle vocal lead','Extract a vocal, slice it by transients, try it a semitone up, then add Vintage Verb and OTT.','chop','b'],
+['chops','Blurred vocal atmosphere','Spectrally blur an ad lib, pitch it to the track, low cut, add delay, and gate it. Good for drops.','chop','bd'],
+// ARRANGEMENT
+['shape','Give the track a direction','Plan intro, break and build 1, drop 1, break and build 2, drop 2. A string of events that just happen feels like wandering.','fb','d'],
+['shape','Bring low end in early','If the bass arrives late, hint at it around 0:45 to 1:00: filtered to about 120 to 200 Hz, mono and simple. Then open it at the drop.','afb','bd'],
+['shape','Hint at bass without playing it','Use low toms, a sub hit every 2 bars, or pulsing low noise.','afb','b'],
+['shape','The skip test','If you skip a section and don’t miss it, cut it by 8 bars or remove it. Nothing should stay the same for longer than 8 to 16 bars.','afb','b'],
+['shape','Take something away, add something else','If you remove the bass and add nothing, the listener gets an emptier version of what they just heard.','crs','b'],
+['shape','Mix short and long phrases','Set short phrasing against long phrasing.','arr','b'],
+['shape','Don’t overstuff','Organic, chilled tracks leave room. Dropping parts also cleans up the mix.','l8e','m'],
+['build','What a breakdown is for','Make people forget the main section, let them rest, then build tension for the drop.','crs','d'],
+['build','Keep a groove for the dancers','Don’t strip everything in a breakdown. Leave hats or some pulse to follow.','crs','d'],
+['build','Raise tension with filters','Filter out highs or lows while slowly raising resonance, or open the bass cutoff.','crs','d'],
+['build','Hold a high string','A single sustained high note creates a lot of tension.','crs','d'],
+['build','Hesitation','Curated randomness taken from the main motif, for hypnotic builds.','tech','db',Y+'RXnTgcu1U4s'],
+['build','Triple break','Video on how to climax a track.','tech','d',Y+'dGGMbqe4QYQ'],
+['build','Don’t fully hide the kick','A subdued kick before the drop doesn’t have to be filtered out completely.','l8v',''],
+['build','Pan the arps in the build','Movement across the stereo field lifts the section.','th','b'],
+['drop','Go bigger, or strip back for a fake','After a strong build, a medium drop disappoints. Add real energy, or cut right down for a false drop.','fb','d'],
+['drop','Pause before the drop','A short silence surprises people. Fill it with one snare hit in heavy reverb, or a vocal that interrupts everything.','l8v','d'],
+['drop','Hit the drop with a synth','Place a synth sound right on the first beat, maybe in triplets, and accent the hats only in drops.','wet','d'],
+['drop','Start the drop simple','It’s fine to have only kick, bass and melody for the first 4 bars.','l8v','d'],
+['drop','Second drop trick','Cut the drums for 4 bars while the drop synth plays, then bring them back with a double clap.','wet','db'],
+['drop','Cool down afterwards','Go to kick, bass and main hats, with maybe an atmosphere and a downlifter. Then start growing the vocals with a filter.','wet','b'],
+['trans','Endless Smile in place of a riser','Ramp it up quickly, then let a long tail release across the change. Works on melody and chords in the build.','crs','d'],
+['trans','Drop the last 4 kicks','Remove them from a 16-bar section to mark the change.','l8v','b'],
+['trans','Introduce parts through a low-pass','Bring new elements in filtered and open them gradually.','fred','b'],
+['trans','Formant dip','A quick formant dip on hats, rides or synths flags that something new is coming.','ses','b'],
+['trans','Trim riser tails','A riser that rings too long clouds the next section. Pull back snare rolls that are too hot.','ses','mh'],
+['fresh','Ear candy on bar 8 or 16','Reverse kick, clap roll, micro effects or a reversed vocal.','crs','b'],
+['fresh','Stab in the gaps','Fill the space between vocal lines with a synth stab. When two main parts stack, let them take turns.','crs','bv'],
+['fresh','Automate throughout','Constant small automation can carry a whole song.','glass','bc'],
+['fresh','Add a background lead','A wide, low-passed lead pushed back in reverb adds harmony without asking for attention.','bd','bt'],
+// MIX
+{sub:'levels',title:'Kick level to mix around',a:['Kick peaks at −12 dB, and everything else is set from there.','sys'],b:['Kick at −6 dB, with bass about 6 dB below it.','zoo'],use:'Both put the bass about 6 dB under the kick. Only the headroom changes, so choose one and stay with it.',fix:'q'},
+['levels','Starting levels around a −12 dB kick','Sub averages −20 after ducking. Mid bass about 6 dB under the kick. Clap peaks −15 to −12. Main hat −16 to −15. Top loops average −36 to −30. Then adjust by ear.','sys','q'],
+['levels','Mix in order of importance','Kick, bass, clap, hats, vocal, lead, other synths, then the rest.','sys',''],
+['levels','Move in big steps','Overshoot both ways and close in. Your ears barely notice single dB moves, and they tire quickly.','zoo',''],
+['levels','Turn down to judge hats and claps','Quiet listening makes their level easier to compare with a reference.','zoo','h'],
+['levels','Snare until your head snaps','Raise it until you feel it, then set the hats and percussion the same way.','bal','d'],
+['levels','Pink noise when you’re stuck','Play pink noise and raise each track alone until it’s barely audible over it. That gives you a basic balance.','emm',''],
+['levels','The OTT test','Put OTT on the master and crank it. If you still hear every important element, the balance is good. Then take it off.','zoo',''],
+['ref','Turn the reference down 12 dB','It has been through a limiter, so lower it with Utility to compare fairly. Leave its own levels alone.','bal',''],
+['ref','Compare by band','Solo below 100 Hz on both tracks and match the bass by ear. SPAN or Metric AB helps.','bal','m'],
+['ref','Start in mono, then switch back and forth','Mono shows level and frequency clashes. Moving between mono and stereo keeps your ears from getting confused.','bal','m'],
+['ref','Listen loud and quiet','At each volume, ask what sticks out and what’s too loud.','emm','h'],
+['eq','Signal flow','Cut with EQ, saturate, cut again, compress, then boost with EQ. Put reverb and delay on sends.','emm',''],
+['eq','Clean up first','Cut resonances and unused low end before you boost anything.','bal','mh'],
+['eq','Turn off filters you aren’t using','Parking a filter at the bottom can still change the signal and cause clipping. Switch it off.','fomo','q'],
+['eq','Pianos and organic sounds','Duck the lows briefly, take out resonance, saturate the high mids, and add a slight bright room with its lows removed.','bal','mc'],
+['comp','Fast attack for fatter','It tames the transient and brings up the tail, so the sound feels more sustained.','emm','t'],
+['comp','Slow attack for punchier','It lets the transient through, then squeezes the tail. Good on percussion.','emm','td'],
+['comp','Glue for groups','Light compression across a synth group makes it feel like one part. It also stops high melody notes jumping out.','emm','h'],
+['comp','Parallel compression','Compress hard on a send and blend a little in. You get excitement and keep the original sound.','emm','tq'],
+['comp','Sidechain pads, chords and melody','A little ducking makes them breathe with the kick. Skip it where the kick isn’t playing.','l8v','m'],
+{sub:'space',title:'Reverb on drums?',a:['Add a room reverb to each drum except the kick, so nothing sounds dry.','bal'],b:['Keep reverb low on percussion. If it gets too big, it crowds the mix.','l8e'],use:'Use one short, quiet room, and turn it down when the mix feels crowded.',fix:'m'},
+{sub:'space',title:'Dry or wet lead?',a:['Keep main leads dry so they stay up front.','l8e'],b:['Use long reverb and ping-pong delay so the melody floats.','l8'],use:'Keep the main lead mostly dry, and let the background leads float.',fix:'m'},
+['space','Reverb sets distance','Wet sounds sit further back and dry ones come forward. Push supporting synths back a little.','bal','m'],
+['space','EQ the reverb','Cut its lows to avoid mud and some highs to lose the wispy edge.','glass','mh'],
+['space','Duck the reverb send','Put reverbs on a send and sidechain them slightly. It glues them together and keeps the kick punchy.','fomo','m'],
+['space','Gate long tails','A gate shortens a reverb that clashes, and adds snap to snares.','emm','m'],
+['space','Pre-delay','It’s the time before the first reflection. More of it keeps the dry sound clear.','emm','v'],
+['space','Two delays, two sides','Use different rates and pan them apart for a sound that swells around your head.','glass','t'],
+['space','Width beyond Utility','Try a Haas effect in parallel so some dry signal remains. Shakers sound good wide.','wet','t'],
+['space','Split a synth left and right','Duplicate it in an Instrument Rack, give low notes to one and high notes to the other, and pan them apart.','l8k','t'],
+['sat','Saturate thin sounds','It fills them out by adding harmonics. Match the gain so louder doesn’t fool you.','emm','t'],
+['sat','Overdrive send for flat tracks','Keep an overdrive return in your template and blend it in for clarity and crispness.','fomo','t'],
+['sat','Excite after balancing','Once levels are right, add a little Ozone Exciter or other saturation for energy, slowly and to taste.','zoo','tq'],
+// MASTER
+['chain','Simple master chain','Utility with a mono switch, gentle saturation, mid/side EQ with a small high shelf, then glue compression: 30 ms attack, 0.6 release, 2:1, soft clip on, about 2 dB reduction. A touch of tape at the end.','emm','q'],
+['chain','Leave room before mastering','Bring the mix peak to about −6 dB before the master chain.','emm','q'],
+['chain','Ozone: set the Maximizer first','Set your loudness target before anything else, so you make every decision at the final volume. Learn the threshold again after EQ changes.','oz','q'],
+['chain','Ozone: low end next','Use Bass Control before the Maximizer with gain match on: 1 to 2 dB of lows if needed, some punch, and peak control. When the lows are right, the highs tend to follow.','oz','m'],
+['chain','Dynamic EQ moves to try','Cut at 20 to 30 Hz, expand near 60 Hz for punch, reduce 170 to 180 Hz for mud, expand near 300 Hz for warmth.','oz','mt'],
+['chain','Clarity, then watch the highs','10 to 30% with a faster release. If the top takes over, rebalance the bass.','oz','th'],
+['chain','Tulip-shaped stereo','Mono sub, steady mids, wider highs. Use Recover Sides so the lows don’t thin out.','oz','tm'],
+['chain','Buried vocal in the master','Stem EQ can lift the vocal, with about 1 dB extra near 1 kHz. A big boost means the mix needs fixing.','oz','v'],
+['chain','Finishing touches','High shelf at 10 to 16 kHz for 0.5 to 2 dB, soft clip and transient emphasis in the Maximizer, and Stabilizer on EDM at about 20% before it.','oz','tq'],
+{sub:'loud',title:'How loud should the master be?',a:['Aim for −8 LUFS at the loudest part, with the ceiling at −0.1 dB and True Peak off.','oz'],b:['Push the limiter to −6 RMS, with slow attack, quick release and the Modern style.','crs'],use:'−8 LUFS is the safer start. For streaming uploads, a −1 dB true-peak ceiling is the common advice, because file conversion can add peaks.',fix:'q'},
+['loud','Loudness comes from the mix','Trim below 25 Hz and above 17 kHz, saturate, control peaks with compression and surgical EQ, then add parallel compression on the master.','emm','q'],
+['loud','Small moves only','Keep master EQ to 1 or 2 dB.','crs','h'],
+['check','Match levels before you judge','Compare before and after at the same volume. It should sound cleaner, punchier and more open, not just louder.','oz','q'],
+['check','Listen everywhere','Try small speakers, headphones, car and phone. Vocals clear, low end tight, highs not piercing.','oz','h'],
+['check','Check the clap on a phone','Harsh claps show up there first.','fb','h']
+];
+
+{
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SUB={};BRANCHES.forEach(b=>b[3].forEach(s=>SUB[s[0]]={name:s[1],b}));
+// Different words for the same thing, so either one finds the tip
+const SAME=[['sidechain','side chain','side-chain','duck','ducking','pump'],['hihat','hi-hat','hi hat','hats','hat'],['vox','vocal','vocals'],['snare','clap'],['riser','build','buildup','build-up'],['wide','width','stereo'],['volume','level','levels'],['muddy','mud'],['harsh','harshness','piercing'],['lufs','loudness'],['hook','motif','melody'],['sub','low end','lows'],['lowpass','low-pass','low pass'],['reference','ref']];
+const norm=s=>s.toLowerCase().replace(/−/g,'-').replace(/’/g,"'").replace(/(\d)\s+(hz|khz|db|ms|lufs|rms)\b/g,'$1$2');
+const T=TIPS.map((t,i)=>{
+ const o=Array.isArray(t)?{sub:t[0],title:t[1],body:t[2],src:[t[3]],fix:t[4],link:t[5]}:{...t,src:[t.a[1],t.b[1]],body:t.a[0]+' '+t.b[0]+' '+t.use};
+ o.id=o.sub+'-'+o.title.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+ const S=SUB[o.sub];o.nt=norm(o.title);
+ o.hay=norm([o.title,o.body,S.name,S.b[1],...o.src.map(s=>SOURCES[s][0])].join(' '));return o});
+let pins=new Set;try{pins=new Set(JSON.parse(localStorage.getItem('tipmap-pins')||'[]'))}catch{}
+let st={br:'',sub:'',fix:'',pin:false,one:''};
+
+const node=b=>`<div class="br" style="--c:${b[2]}" data-b="${b[0]}"><div class="subs">${b[3].map(s=>`<button class="s" data-s="${s[0]}">${s[1]}<i></i></button>`).join('')}</div><button class="b" data-b="${b[0]}">${b[1]}</button></div>`;
+const R=BRANCHES.slice(0,5),L=BRANCHES.slice(5);
+// phones read top to bottom, so branches 1 to 5 come first in the page and sit on the left
+$('map').innerHTML='<svg aria-hidden="true"></svg><div class="side">'+R.map(node).join('')+'</div><button id="hub">Your<br>track</button><div class="side r">'+L.map(node).join('')+'</div>';
+$('probs').insertAdjacentHTML('beforeend',PROBLEMS.map(p=>`<button data-f="${p[0]}">${p[1]}</button>`).join(''));
+
+const terms=()=>{let q=norm($('q').value.trim());const out=[];
+ for(const g of SAME)for(const w of [...g].sort((a,b)=>b.length-a.length))if(w.includes(' ')&&q.includes(w)){out.push(g);q=q.replace(w,' ')}
+ q.split(/\s+/).filter(Boolean).forEach(w=>out.push(SAME.find(g=>g.includes(w))||[w]));return out};
+const has=(h,w)=>w.length<4&&/^[a-z]+$/.test(w)?new RegExp('\\b'+w).test(h):h.includes(w);
+const mk=(s,ts)=>{s=esc(s);const w=ts.flat().filter(x=>x.length>1).sort((a,b)=>b.length-a.length).map(x=>esc(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/^-/,'[-−]').replace(/(\d)(hz|khz|db|ms|lufs|rms)$/,'$1\\s*$2'));
+ return w.length?s.replace(new RegExp('(&[a-z]+;)|(^|[^a-z0-9])('+w.join('|')+')','gi'),(m,e,p,x)=>e||p+'<mark>'+x+'</mark>'):s};
+const src=k=>{const s=SOURCES[k];return s[1]?`<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`:esc(s[0])};
+const les=(s,b)=>{const l=LESSONS[s]||LESSONS[b];return l?`<a href="${l[1]}">Try the ${l[0]}</a>`:''};
+const card=(t,ts)=>`<article class="tip"><h4>${mk(t.title,ts)}</h4>${t.a?`<div class="two"><div><b>One take</b><p>${mk(t.a[0],ts)}</p><span class="src">${src(t.a[1])}</span></div><div><b>Another take</b><p>${mk(t.b[0],ts)}</p><span class="src">${src(t.b[1])}</span></div></div><p>${mk(t.use,ts)}</p>`:`<p>${mk(t.body,ts)}</p><span class="src">${src(t.src[0])}${t.link?` · <a href="${esc(t.link)}" target="_blank" rel="noopener">Watch</a>`:''}</span>`}<button class="pin" data-p="${t.id}" aria-pressed="${pins.has(t.id)}" aria-label="Pin: ${esc(t.title)}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></article>`;
+
+function show(){
+ const ts=terms(),any=ts.length||st.fix||st.pin||st.one;
+ const base=T.filter(t=>st.one?t.id===st.one:(!st.fix||t.fix.includes(st.fix))&&(!st.pin||pins.has(t.id))&&ts.every(g=>g.some(w=>has(t.hay,w))));
+ const n={};base.forEach(t=>n[t.sub]=(n[t.sub]||0)+1);
+ const list=base.filter(t=>(!st.sub||t.sub===st.sub)&&(!st.br||SUB[t.sub].b[0]===st.br));
+ // the map shows where the matches are
+ $('map').classList.toggle('hit',!!any);
+ document.querySelectorAll('#map .br').forEach(e=>e.classList.toggle('no',!BRANCHES.find(b=>b[0]===e.dataset.b)[3].some(s=>n[s[0]])));
+ document.querySelectorAll('.s').forEach(e=>{const c=n[e.dataset.s]||0;e.lastChild.textContent=c||'';e.classList.toggle('no',!c);e.setAttribute('aria-pressed',st.sub===e.dataset.s)});
+ document.querySelectorAll('.b').forEach(e=>e.setAttribute('aria-pressed',st.br===e.dataset.b&&!st.sub));
+ document.querySelectorAll('[data-f]').forEach(e=>e.setAttribute('aria-pressed',st.fix===e.dataset.f));
+ $('pins').setAttribute('aria-pressed',st.pin);$('pins').textContent='Pinned'+(pins.size?' '+pins.size:'');
+ const where=st.sub?SUB[st.sub].name:st.br?BRANCHES.find(b=>b[0]===st.br)[1]:'';
+ $('ttl').textContent=st.one?'Try this':(where||(st.pin?'Pinned':st.fix?PROBLEMS.find(p=>p[0]===st.fix)[1]:any?'Matches':'All tips'))+' · '+list.length;
+ $('clear').hidden=!(any||where);
+ const score=t=>ts.reduce((a,g)=>a+(g.some(w=>has(t.nt,w))?1:0),0);
+ let html='';
+ for(const b of BRANCHES)for(const s of b[3]){const l=list.filter(t=>t.sub===s[0]);if(!l.length)continue;
+  l.sort((x,y)=>score(y)-score(x));
+  html+=`<div style="--c:${b[2]}" data-w="${Math.max(...l.map(score))}"><h3>${b[1]}: ${s[1]}${les(s[0],b[0])}</h3>${l.map(t=>card(t,ts)).join('')}</div>`}
+ $('list').innerHTML=html||`<p id="none">${st.pin&&!pins.size?'Nothing pinned yet. Use the bookmark on any tip to keep it here while you work.':'No tips match. Try a shorter word or choose Show all.'}</p>`;
+ if(ts.length)[...$('list').children].sort((x,y)=>(y.dataset.w||0)-(x.dataset.w||0)).forEach(e=>$('list').append(e));
+ $('list').scrollTop=0;lines();
+}
+function lines(){
+ const m=$('map'),svg=m.querySelector('svg');if(getComputedStyle(svg).display==='none')return;
+ const o=m.getBoundingClientRect(),box=e=>{const r=e.getBoundingClientRect();return{l:r.left-o.left,r:r.right-o.left,y:r.top-o.top+r.height/2}};
+ const h=box($('hub')),hx=(h.l+h.r)/2;let d='';
+ const cur=(x1,y1,x2,y2,c,w,dim)=>`<path d="M${x1} ${y1}C${(x1+x2)/2} ${y1} ${(x1+x2)/2} ${y2} ${x2} ${y2}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${dim?' opacity=".25"':''}/>`;
+ m.querySelectorAll('.br').forEach(e=>{const c=e.style.getPropertyValue('--c'),right=!!e.closest('.r'),b=box(e.querySelector('.b'));
+  d+=cur(hx,h.y,right?b.l:b.r,b.y,c,5,e.classList.contains('no'));
+  e.querySelectorAll('.s').forEach(s=>{const k=box(s);d+=cur(right?b.r:b.l,b.y,right?k.l:k.r,k.y,c,1.5,s.classList.contains('no')||e.classList.contains('no'))})});
+ svg.innerHTML=d}
+const reset=k=>{st={br:'',sub:'',fix:'',pin:false,one:'',...k}};
+const jump=()=>{if(matchMedia('(max-width:1180px)').matches)$('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const hash=()=>{const h=st.sub||st.br;history.replaceState(null,'',h?'#'+h:location.pathname+location.search)};
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.p){pins.has(d.p)?pins.delete(d.p):pins.add(d.p);try{localStorage.setItem('tipmap-pins',JSON.stringify([...pins]))}catch{}
+  t.setAttribute('aria-pressed',pins.has(d.p));$('pins').textContent='Pinned'+(pins.size?' '+pins.size:'');return}
+ if(d.s){const on=st.sub===d.s;st.one='';st.sub=on?'':d.s;st.br=on?'':SUB[d.s].b[0];show();hash();if(!on)jump();return}
+ if(d.b){const on=st.br===d.b&&!st.sub;st.one='';st.sub='';st.br=on?'':d.b;show();hash();if(!on)jump();return}
+ if(d.f){reset({fix:st.fix===d.f?'':d.f})}
+ else if(t.id==='pins')reset({pin:!st.pin});
+ else if(t.id==='rand'){$('q').value='';let r;do r=T[Math.floor(Math.random()*T.length)];while(r.id===st.one);reset({one:r.id})}
+ else if(t.id==='clear'||t.id==='hub'){$('q').value='';reset()}
+ else return;
+ show();hash();if((d.f&&st.fix)||(t.id==='pins'&&st.pin)||t.id==='rand')jump();
+});
+$('q').addEventListener('input',()=>{reset({fix:st.fix});show();hash()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('q').value='';reset();show();hash()}if(e.key==='Enter')jump()});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('q')){e.preventDefault();$('q').focus()}});
+const go=()=>{const h=location.hash.slice(1);if(SUB[h])reset({sub:h,br:SUB[h].b[0]});else if(BRANCHES.some(b=>b[0]===h))reset({br:h});show()};
+addEventListener('hashchange',go);
+go();document.querySelector('.labsw [aria-current]').parentNode.scrollLeft=999;new ResizeObserver(lines).observe($('map'));document.fonts?.ready.then(lines);lines();
+addEventListener('claude:export',e=>e.detail.setRows('#list',T.map(t=>({Topic:SUB[t.sub].b[1]+': '+SUB[t.sub].name,Tip:t.title,Detail:t.body,Source:t.src.map(s=>SOURCES[s][0]).join('; ')}))));
+}
+</script>
+</body>
+</html>
