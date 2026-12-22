@@ -89,7 +89,7 @@
     <div data-lo="-16" data-hi="-12" data-m="peak"><strong>Main clap or snare</strong><div class="tr"></div><em></em></div>
     <div data-lo="-16" data-hi="-15" data-m="peak"><strong>Main hat</strong><div class="tr"></div><em></em></div>
     <div data-lo="-36" data-hi="-30" data-m="RMS"><strong>Top percussion</strong><div class="tr"></div><em></em></div>
-    <div><strong>Mid bass</strong><div class="tr"></div><em><b>By ear</b>against kick and sub</em></div>
+    <div data-hi="-18" data-m="peak" data-n="peak to start, then by ear"><strong>Mid bass</strong><div class="tr"></div><em></em></div>
     <div><strong>Lead or vocal</strong><div class="tr"></div><em><b>By ear</b>last, coming up from quiet</em></div>
    </div>
    <p class="key">Solid bars are peak level, striped bars are average (RMS) level, and the faded end is the range. The scale runs from −48 to 0 dB.</p>
@@ -176,7 +176,8 @@
   <li><label><input type="checkbox"><strong>Clap or snare between −16 and −12 dB peak</strong><span>Raise it until your head nods, go too far, then come back.</span></label></li>
   <li><label><input type="checkbox"><strong>Main hat around −16 to −15 dB peak</strong><span>Harsh before it is loud enough? Cut the harsh band, or layer a short closed hat under it.</span></label></li>
   <li><label><input type="checkbox"><strong>Top percussion averaging −36 to −30 dB RMS</strong><span>If single hits stick out, compress those peaks lightly.</span></label></li>
-  <li><label><input type="checkbox"><strong>Mid bass, then lead or vocal, by ear</strong><span>Pull each one right down and bring it up until it sits. It usually ends up quieter than you expected.</span></label></li>
+  <li><label><input type="checkbox"><strong>Mid bass about 6 dB under the kick, then by ear</strong><span>That is around −18 dB peak with the kick at −12. A gritty bass cuts through at a lower level than a round one, so adjust until it sits with the kick and sub.</span></label></li>
+  <li><label><input type="checkbox"><strong>Lead or vocal by ear</strong><span>Pull it right down and bring it up until it sits. It usually ends up quieter than you expected.</span></label></li>
  </ul></div>
  <div class="stage"><div><h3>Give the kick its space</h3><p>One sound owns the sub at any moment. <a href="../low-end/">Practise it here</a>.</p></div><ul>
   <li><label><input type="checkbox"><strong>Duck the sub fully under the kick</strong><span>Use a volume shaper, or a compressor keyed from a short, silent click track set to Sends Only. A click triggers more cleanly than the kick itself.</span></label></li>
@@ -215,7 +216,7 @@
 </div></section>
 </main>
 <footer class="band" style="padding-block:24px"><div class="in">
- <p>The kick anchor, starting levels, mixing order, kick and bass bus and many of the habits are adapted from two EDM Tips videos: <a href="https://www.youtube.com/watch?v=wH_zKddiQdU">30 mixing tips</a> and a walkthrough of a student's melodic house mix. This page is not affiliated with EDM Tips.</p>
+ <p>The kick anchor, starting levels, mixing order, kick and bass bus and many of the habits are adapted from two EDM Tips videos: <a href="https://www.youtube.com/watch?v=wH_zKddiQdU">30 mixing tips</a> and a walkthrough of a student's melodic house mix. The mid bass starting level is our own rule of thumb; the videos set it by ear. This page is not affiliated with EDM Tips.</p>
  <p>On clipping: <a href="https://www.izotope.com/en/learn/clipping-in-mixing">iZotope on clipping in mixing</a>, <a href="https://www.newfangledaudio.com/post/when-to-clip-vs-when-to-limit-and-why-order-matters">Newfangled Audio on clipping before limiting</a>, <a href="https://www.soundonsound.com/sound-advice/q-there-difference-between-clipping-and-limiting">Sound On Sound on the difference</a>.</p>
  <p>The demo loop, clipper and limiter are computed in your browser. Loudness is measured over the two-bar loop without gating. Ableton and Live are trademarks of Ableton AG.</p>
 </div></footer>
@@ -233,7 +234,7 @@ function levels(){
  document.querySelectorAll('#lv [data-hi]').forEach(r=>{
   const hi=+r.dataset.hi+d,lo=(r.dataset.lo?+r.dataset.lo:+r.dataset.hi)+d,c=r.dataset.m==='RMS'?'r':'';
   r.children[1].innerHTML=`<i class="${c}" style="width:${P(lo)}%"></i>${hi>lo?`<i class="z ${c}" style="left:${P(lo)}%;width:${P(hi)-P(lo)}%"></i>`:''}`;
-  r.children[2].innerHTML=`<b>${lo===hi?f0(hi):f0(lo)+' to '+f0(hi)} dB</b>${r.dataset.m}`;
+  r.children[2].innerHTML=`<b>${lo===hi?f0(hi):f0(lo)+' to '+f0(hi)} dB</b>${r.dataset.n||r.dataset.m}`;
  });
  $('kn').textContent=k>-7?'Up here the full mix goes past 0 dB on the master, so a clipper or limiter is always on and you judge the balance through it.':k>=-14?'Around −12 a balanced mix usually peaks near −6 dB. The master stays clean while you balance, and loudness comes later.':'This works too, but everything is quiet. Turn your speakers up, not the faders.';
 }
