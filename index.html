@@ -33,6 +33,14 @@
   nav .links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
   nav .links a { text-decoration: none; }
   nav .links a:hover { color: var(--text); }
+  .more { position: relative; }
+  .more summary { list-style: none; cursor: pointer; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::after { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 2px 3px 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .more summary:hover, .more[open] summary { color: var(--text); }
+  .more .menu { position: absolute; right: 0; top: calc(100% + 10px); z-index: 10; min-width: 190px; padding: 6px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 12px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+  .more .menu a { display: block; padding: 8px 12px; border-radius: 8px; white-space: nowrap; }
+  .more .menu a:hover { background: var(--line); }
 
   .hero { padding: 70px 0 56px; text-align: center; }
   .hero h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 20px; font-weight: 800; text-wrap: balance; }
@@ -113,6 +121,13 @@
       <a href="https://sightsinsound.com/rekit-site/">Rekit</a>
       <a href="https://sightsinsound.com/arrangement-labeler-site/">Arrangement Labeler</a>
       <a href="https://sightsinsound.com/mixref-site/">MixRef</a>
+      <details class="more">
+        <summary>Other</summary>
+        <div class="menu">
+          <a href="https://sightsinsound.com/breath-hold-trainer-site/">Breath Hold Trainer</a>
+          <a href="https://sightsinsound.com/dosomethingelse-site/">DoSomethingElse</a>
+        </div>
+      </details>
     </div>
   </nav>
 
@@ -212,11 +227,21 @@
         <a href="https://sightsinsound.com/rekit-site/">Rekit</a>
         <a href="https://sightsinsound.com/arrangement-labeler-site/">Arrangement Labeler</a>
         <a href="https://sightsinsound.com/mixref-site/">MixRef</a>
+        <a href="https://sightsinsound.com/breath-hold-trainer-site/">Breath Hold Trainer</a>
+        <a href="https://sightsinsound.com/dosomethingelse-site/">DoSomethingElse</a>
         <a href="https://sightsound.gumroad.com/">Gumroad store</a>
       </span>
     </div>
     <div>Ableton and Live are trademarks of Ableton AG. Ozone is a trademark of iZotope. These tools are not affiliated with or endorsed by either.</div>
   </footer>
 </div>
+<script>
+  // Close the "Other" menu on an outside click or Escape.
+  const more = document.querySelector('.more');
+  document.addEventListener('click', e => { if (!more.contains(e.target)) more.open = false; });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && more.open) { more.open = false; more.querySelector('summary').focus(); }
+  });
+</script>
 </body>
 </html>
